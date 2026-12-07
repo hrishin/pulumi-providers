@@ -27,7 +27,7 @@ class GetMysteryboxV1SecretResult:
     """
     A collection of values returned by getMysteryboxV1Secret.
     """
-    def __init__(__self__, created_at=None, description=None, id=None, labels=None, metadata=None, name=None, parent_id=None, primary_version_id=None, resource_version=None, status=None, updated_at=None):
+    def __init__(__self__, created_at=None, description=None, id=None, kms_key_id=None, labels=None, metadata=None, name=None, parent_id=None, primary_version_id=None, resource_version=None, status=None, updated_at=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -37,6 +37,9 @@ class GetMysteryboxV1SecretResult:
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if kms_key_id and not isinstance(kms_key_id, str):
+            raise TypeError("Expected argument 'kms_key_id' to be a str")
+        pulumi.set(__self__, "kms_key_id", kms_key_id)
         if labels and not isinstance(labels, dict):
             raise TypeError("Expected argument 'labels' to be a dict")
         pulumi.set(__self__, "labels", labels)
@@ -76,6 +79,11 @@ class GetMysteryboxV1SecretResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="kmsKeyId")
+    def kms_key_id(self) -> _builtins.str:
+        return pulumi.get(self, "kms_key_id")
 
     @_builtins.property
     @pulumi.getter
@@ -127,6 +135,7 @@ class AwaitableGetMysteryboxV1SecretResult(GetMysteryboxV1SecretResult):
             created_at=self.created_at,
             description=self.description,
             id=self.id,
+            kms_key_id=self.kms_key_id,
             labels=self.labels,
             metadata=self.metadata,
             name=self.name,
@@ -155,6 +164,7 @@ def get_mysterybox_v1_secret(id: Optional[_builtins.str] = None,
         created_at=pulumi.get(__ret__, 'created_at'),
         description=pulumi.get(__ret__, 'description'),
         id=pulumi.get(__ret__, 'id'),
+        kms_key_id=pulumi.get(__ret__, 'kms_key_id'),
         labels=pulumi.get(__ret__, 'labels'),
         metadata=pulumi.get(__ret__, 'metadata'),
         name=pulumi.get(__ret__, 'name'),
@@ -180,6 +190,7 @@ def get_mysterybox_v1_secret_output(id: pulumi.Input[Optional[Optional[_builtins
         created_at=pulumi.get(__response__, 'created_at'),
         description=pulumi.get(__response__, 'description'),
         id=pulumi.get(__response__, 'id'),
+        kms_key_id=pulumi.get(__response__, 'kms_key_id'),
         labels=pulumi.get(__response__, 'labels'),
         metadata=pulumi.get(__response__, 'metadata'),
         name=pulumi.get(__response__, 'name'),
