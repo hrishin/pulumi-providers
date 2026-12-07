@@ -27,13 +27,16 @@ class GetIamV1FederationResult:
     """
     A collection of values returned by getIamV1Federation.
     """
-    def __init__(__self__, active=None, created_at=None, id=None, labels=None, metadata=None, name=None, parent_id=None, resource_version=None, saml_settings=None, status=None, updated_at=None, user_account_auto_creation=None):
+    def __init__(__self__, active=None, created_at=None, default_group_ids=None, id=None, labels=None, metadata=None, name=None, parent_id=None, resource_version=None, saml_settings=None, status=None, updated_at=None, user_account_auto_creation=None):
         if active and not isinstance(active, bool):
             raise TypeError("Expected argument 'active' to be a bool")
         pulumi.set(__self__, "active", active)
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
+        if default_group_ids and not isinstance(default_group_ids, list):
+            raise TypeError("Expected argument 'default_group_ids' to be a list")
+        pulumi.set(__self__, "default_group_ids", default_group_ids)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -75,6 +78,11 @@ class GetIamV1FederationResult:
     @pulumi.getter(name="createdAt")
     def created_at(self) -> _builtins.str:
         return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultGroupIds")
+    def default_group_ids(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "default_group_ids")
 
     @_builtins.property
     @pulumi.getter
@@ -135,6 +143,7 @@ class AwaitableGetIamV1FederationResult(GetIamV1FederationResult):
         return GetIamV1FederationResult(
             active=self.active,
             created_at=self.created_at,
+            default_group_ids=self.default_group_ids,
             id=self.id,
             labels=self.labels,
             metadata=self.metadata,
@@ -164,6 +173,7 @@ def get_iam_v1_federation(id: Optional[_builtins.str] = None,
     return AwaitableGetIamV1FederationResult(
         active=pulumi.get(__ret__, 'active'),
         created_at=pulumi.get(__ret__, 'created_at'),
+        default_group_ids=pulumi.get(__ret__, 'default_group_ids'),
         id=pulumi.get(__ret__, 'id'),
         labels=pulumi.get(__ret__, 'labels'),
         metadata=pulumi.get(__ret__, 'metadata'),
@@ -190,6 +200,7 @@ def get_iam_v1_federation_output(id: pulumi.Input[Optional[Optional[_builtins.st
     return __ret__.apply(lambda __response__: GetIamV1FederationResult(
         active=pulumi.get(__response__, 'active'),
         created_at=pulumi.get(__response__, 'created_at'),
+        default_group_ids=pulumi.get(__response__, 'default_group_ids'),
         id=pulumi.get(__response__, 'id'),
         labels=pulumi.get(__response__, 'labels'),
         metadata=pulumi.get(__response__, 'metadata'),

@@ -22,6 +22,7 @@ __all__ = ['IamV1FederationArgs', 'IamV1Federation']
 class IamV1FederationArgs:
     def __init__(__self__, *,
                  active: pulumi.Input[Optional[_builtins.bool]] = None,
+                 default_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional['IamV1FederationMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -32,6 +33,13 @@ class IamV1FederationArgs:
         The set of arguments for constructing a IamV1Federation resource.
 
         :param pulumi.Input[_builtins.bool] active: Specifies if the federation in active state
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] default_group_ids: :
+               
+                  IDs of groups that new users of this federation join automatically.
+                  When <span pulumi-lang-nodejs="`userAccountAutoCreation`" pulumi-lang-dotnet="`UserAccountAutoCreation`" pulumi-lang-go="`userAccountAutoCreation`" pulumi-lang-python="`user_account_auto_creation`" pulumi-lang-yaml="`userAccountAutoCreation`" pulumi-lang-java="`userAccountAutoCreation`" pulumi-lang-hcl="`user_account_auto_creation`">`userAccountAutoCreation`</span> is enabled, IAM adds users to these groups as it creates their accounts at first sign-in.
+                  Only existing tenant-level groups in the same tenant as the federation are allowed.
+                  This setting does not apply to existing users or manually created accounts.
+                  Updating this list does not modify existing (previously automatically created according to the previous policy) group memberships.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input['IamV1FederationMetadataArgs'] metadata: :
                
@@ -40,7 +48,7 @@ class IamV1FederationArgs:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
         :param pulumi.Input['IamV1FederationSamlSettingsArgs'] saml_settings: SAML federation settings.
         :param pulumi.Input[_builtins.bool] user_account_auto_creation: :
@@ -53,6 +61,8 @@ class IamV1FederationArgs:
             pulumi.log.warn("""active is deprecated: Deprecated""")
         if active is not None:
             pulumi.set(__self__, "active", active)
+        if default_group_ids is not None:
+            pulumi.set(__self__, "default_group_ids", default_group_ids)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
         if metadata is not None:
@@ -78,6 +88,24 @@ class IamV1FederationArgs:
     @active.setter
     def active(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "active", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultGroupIds")
+    def default_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        :
+
+           IDs of groups that new users of this federation join automatically.
+           When <span pulumi-lang-nodejs="`userAccountAutoCreation`" pulumi-lang-dotnet="`UserAccountAutoCreation`" pulumi-lang-go="`userAccountAutoCreation`" pulumi-lang-python="`user_account_auto_creation`" pulumi-lang-yaml="`userAccountAutoCreation`" pulumi-lang-java="`userAccountAutoCreation`" pulumi-lang-hcl="`user_account_auto_creation`">`userAccountAutoCreation`</span> is enabled, IAM adds users to these groups as it creates their accounts at first sign-in.
+           Only existing tenant-level groups in the same tenant as the federation are allowed.
+           This setting does not apply to existing users or manually created accounts.
+           Updating this list does not modify existing (previously automatically created according to the previous policy) group memberships.
+        """
+        return pulumi.get(self, "default_group_ids")
+
+    @default_group_ids.setter
+    def default_group_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "default_group_ids", value)
 
     @_builtins.property
     @pulumi.getter
@@ -113,7 +141,7 @@ class IamV1FederationArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -166,6 +194,7 @@ class _IamV1FederationState:
     def __init__(__self__, *,
                  active: pulumi.Input[Optional[_builtins.bool]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 default_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional['IamV1FederationMetadataArgs']] = None,
@@ -185,6 +214,13 @@ class _IamV1FederationState:
                   Timestamp indicating when the resource was created.
                
                   A string representing a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.SSS±HH:MM`
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] default_group_ids: :
+               
+                  IDs of groups that new users of this federation join automatically.
+                  When <span pulumi-lang-nodejs="`userAccountAutoCreation`" pulumi-lang-dotnet="`UserAccountAutoCreation`" pulumi-lang-go="`userAccountAutoCreation`" pulumi-lang-python="`user_account_auto_creation`" pulumi-lang-yaml="`userAccountAutoCreation`" pulumi-lang-java="`userAccountAutoCreation`" pulumi-lang-hcl="`user_account_auto_creation`">`userAccountAutoCreation`</span> is enabled, IAM adds users to these groups as it creates their accounts at first sign-in.
+                  Only existing tenant-level groups in the same tenant as the federation are allowed.
+                  This setting does not apply to existing users or manually created accounts.
+                  Updating this list does not modify existing (previously automatically created according to the previous policy) group memberships.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels_all: Effective labels sent to the API after merging provider <span pulumi-lang-nodejs="`defaultLabels`" pulumi-lang-dotnet="`DefaultLabels`" pulumi-lang-go="`defaultLabels`" pulumi-lang-python="`default_labels`" pulumi-lang-yaml="`defaultLabels`" pulumi-lang-java="`defaultLabels`" pulumi-lang-hcl="`default_labels`">`defaultLabels`</span> with resource <span pulumi-lang-nodejs="`labels`" pulumi-lang-dotnet="`Labels`" pulumi-lang-go="`labels`" pulumi-lang-python="`labels`" pulumi-lang-yaml="`labels`" pulumi-lang-java="`labels`" pulumi-lang-hcl="`labels`">`labels`</span>.
         :param pulumi.Input['IamV1FederationMetadataArgs'] metadata: :
@@ -194,7 +230,7 @@ class _IamV1FederationState:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
         :param pulumi.Input[_builtins.float] resource_version: :
                
@@ -221,6 +257,8 @@ class _IamV1FederationState:
             pulumi.set(__self__, "active", active)
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
+        if default_group_ids is not None:
+            pulumi.set(__self__, "default_group_ids", default_group_ids)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
         if labels_all is not None:
@@ -272,6 +310,24 @@ class _IamV1FederationState:
         pulumi.set(self, "created_at", value)
 
     @_builtins.property
+    @pulumi.getter(name="defaultGroupIds")
+    def default_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        :
+
+           IDs of groups that new users of this federation join automatically.
+           When <span pulumi-lang-nodejs="`userAccountAutoCreation`" pulumi-lang-dotnet="`UserAccountAutoCreation`" pulumi-lang-go="`userAccountAutoCreation`" pulumi-lang-python="`user_account_auto_creation`" pulumi-lang-yaml="`userAccountAutoCreation`" pulumi-lang-java="`userAccountAutoCreation`" pulumi-lang-hcl="`user_account_auto_creation`">`userAccountAutoCreation`</span> is enabled, IAM adds users to these groups as it creates their accounts at first sign-in.
+           Only existing tenant-level groups in the same tenant as the federation are allowed.
+           This setting does not apply to existing users or manually created accounts.
+           Updating this list does not modify existing (previously automatically created according to the previous policy) group memberships.
+        """
+        return pulumi.get(self, "default_group_ids")
+
+    @default_group_ids.setter
+    def default_group_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "default_group_ids", value)
+
+    @_builtins.property
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -317,7 +373,7 @@ class _IamV1FederationState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -417,6 +473,7 @@ class IamV1Federation(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  active: pulumi.Input[Optional[_builtins.bool]] = None,
+                 default_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional[Union['IamV1FederationMetadataArgs', 'IamV1FederationMetadataArgsDict', 'outputs.IamV1FederationMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -430,6 +487,13 @@ class IamV1Federation(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] active: Specifies if the federation in active state
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] default_group_ids: :
+               
+                  IDs of groups that new users of this federation join automatically.
+                  When <span pulumi-lang-nodejs="`userAccountAutoCreation`" pulumi-lang-dotnet="`UserAccountAutoCreation`" pulumi-lang-go="`userAccountAutoCreation`" pulumi-lang-python="`user_account_auto_creation`" pulumi-lang-yaml="`userAccountAutoCreation`" pulumi-lang-java="`userAccountAutoCreation`" pulumi-lang-hcl="`user_account_auto_creation`">`userAccountAutoCreation`</span> is enabled, IAM adds users to these groups as it creates their accounts at first sign-in.
+                  Only existing tenant-level groups in the same tenant as the federation are allowed.
+                  This setting does not apply to existing users or manually created accounts.
+                  Updating this list does not modify existing (previously automatically created according to the previous policy) group memberships.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Union['IamV1FederationMetadataArgs', 'IamV1FederationMetadataArgsDict', 'outputs.IamV1FederationMetadata']] metadata: :
                
@@ -438,7 +502,7 @@ class IamV1Federation(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
         :param pulumi.Input[Union['IamV1FederationSamlSettingsArgs', 'IamV1FederationSamlSettingsArgsDict', 'outputs.IamV1FederationSamlSettings']] saml_settings: SAML federation settings.
         :param pulumi.Input[_builtins.bool] user_account_auto_creation: :
@@ -471,6 +535,7 @@ class IamV1Federation(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  active: pulumi.Input[Optional[_builtins.bool]] = None,
+                 default_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional[Union['IamV1FederationMetadataArgs', 'IamV1FederationMetadataArgsDict', 'outputs.IamV1FederationMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -487,6 +552,7 @@ class IamV1Federation(pulumi.CustomResource):
             __props__ = IamV1FederationArgs.__new__(IamV1FederationArgs)
 
             __props__.__dict__["active"] = active
+            __props__.__dict__["default_group_ids"] = default_group_ids
             __props__.__dict__["labels"] = labels
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["name"] = name
@@ -511,6 +577,7 @@ class IamV1Federation(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             active: pulumi.Input[Optional[_builtins.bool]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            default_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             metadata: pulumi.Input[Optional[Union['IamV1FederationMetadataArgs', 'IamV1FederationMetadataArgsDict', 'outputs.IamV1FederationMetadata']]] = None,
@@ -534,6 +601,13 @@ class IamV1Federation(pulumi.CustomResource):
                   Timestamp indicating when the resource was created.
                
                   A string representing a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.SSS±HH:MM`
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] default_group_ids: :
+               
+                  IDs of groups that new users of this federation join automatically.
+                  When <span pulumi-lang-nodejs="`userAccountAutoCreation`" pulumi-lang-dotnet="`UserAccountAutoCreation`" pulumi-lang-go="`userAccountAutoCreation`" pulumi-lang-python="`user_account_auto_creation`" pulumi-lang-yaml="`userAccountAutoCreation`" pulumi-lang-java="`userAccountAutoCreation`" pulumi-lang-hcl="`user_account_auto_creation`">`userAccountAutoCreation`</span> is enabled, IAM adds users to these groups as it creates their accounts at first sign-in.
+                  Only existing tenant-level groups in the same tenant as the federation are allowed.
+                  This setting does not apply to existing users or manually created accounts.
+                  Updating this list does not modify existing (previously automatically created according to the previous policy) group memberships.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels_all: Effective labels sent to the API after merging provider <span pulumi-lang-nodejs="`defaultLabels`" pulumi-lang-dotnet="`DefaultLabels`" pulumi-lang-go="`defaultLabels`" pulumi-lang-python="`default_labels`" pulumi-lang-yaml="`defaultLabels`" pulumi-lang-java="`defaultLabels`" pulumi-lang-hcl="`default_labels`">`defaultLabels`</span> with resource <span pulumi-lang-nodejs="`labels`" pulumi-lang-dotnet="`Labels`" pulumi-lang-go="`labels`" pulumi-lang-python="`labels`" pulumi-lang-yaml="`labels`" pulumi-lang-java="`labels`" pulumi-lang-hcl="`labels`">`labels`</span>.
         :param pulumi.Input[Union['IamV1FederationMetadataArgs', 'IamV1FederationMetadataArgsDict', 'outputs.IamV1FederationMetadata']] metadata: :
@@ -543,7 +617,7 @@ class IamV1Federation(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
         :param pulumi.Input[_builtins.float] resource_version: :
                
@@ -569,6 +643,7 @@ class IamV1Federation(pulumi.CustomResource):
 
         __props__.__dict__["active"] = active
         __props__.__dict__["created_at"] = created_at
+        __props__.__dict__["default_group_ids"] = default_group_ids
         __props__.__dict__["labels"] = labels
         __props__.__dict__["labels_all"] = labels_all
         __props__.__dict__["metadata"] = metadata
@@ -580,6 +655,38 @@ class IamV1Federation(pulumi.CustomResource):
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["user_account_auto_creation"] = user_account_auto_creation
         return IamV1Federation(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            active: pulumi.Input[Optional[_builtins.bool]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            default_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            metadata: pulumi.Input[Optional[Union['IamV1FederationMetadataArgs', 'IamV1FederationMetadataArgsDict', 'outputs.IamV1FederationMetadata']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_version: pulumi.Input[Optional[_builtins.float]] = None,
+            saml_settings: pulumi.Input[Optional[Union['IamV1FederationSamlSettingsArgs', 'IamV1FederationSamlSettingsArgsDict', 'outputs.IamV1FederationSamlSettings']]] = None,
+            status: pulumi.Input[Optional[Union['IamV1FederationStatusArgs', 'IamV1FederationStatusArgsDict', 'outputs.IamV1FederationStatus']]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            user_account_auto_creation: pulumi.Input[Optional[_builtins.bool]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["active"] = active
+        __props__["createdAt"] = created_at
+        __props__["defaultGroupIds"] = default_group_ids
+        __props__["labels"] = labels
+        __props__["labelsAll"] = labels_all
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["parentId"] = parent_id
+        __props__["resourceVersion"] = resource_version
+        __props__["samlSettings"] = saml_settings
+        __props__["status"] = status
+        __props__["updatedAt"] = updated_at
+        __props__["userAccountAutoCreation"] = user_account_auto_creation
+        return pulumi.runtime.exists_resource(None, 'nebius:index/iamV1Federation:IamV1Federation', id, __props__, opts or pulumi.ResourceOptions(), package_ref=_utilities.get_package())
 
     @_builtins.property
     @pulumi.getter
@@ -601,6 +708,20 @@ class IamV1Federation(pulumi.CustomResource):
            A string representing a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.SSS±HH:MM`
         """
         return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultGroupIds")
+    def default_group_ids(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        :
+
+           IDs of groups that new users of this federation join automatically.
+           When <span pulumi-lang-nodejs="`userAccountAutoCreation`" pulumi-lang-dotnet="`UserAccountAutoCreation`" pulumi-lang-go="`userAccountAutoCreation`" pulumi-lang-python="`user_account_auto_creation`" pulumi-lang-yaml="`userAccountAutoCreation`" pulumi-lang-java="`userAccountAutoCreation`" pulumi-lang-hcl="`user_account_auto_creation`">`userAccountAutoCreation`</span> is enabled, IAM adds users to these groups as it creates their accounts at first sign-in.
+           Only existing tenant-level groups in the same tenant as the federation are allowed.
+           This setting does not apply to existing users or manually created accounts.
+           Updating this list does not modify existing (previously automatically created according to the previous policy) group memberships.
+        """
+        return pulumi.get(self, "default_group_ids")
 
     @_builtins.property
     @pulumi.getter
@@ -636,7 +757,7 @@ class IamV1Federation(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
