@@ -27,7 +27,7 @@ class GetComputeV1InstanceResult:
     """
     A collection of values returned by getComputeV1Instance.
     """
-    def __init__(__self__, boot_disk=None, cloud_init_user_data=None, created_at=None, filesystems=None, follows_spot_price=None, gpu_cluster=None, hostname=None, id=None, labels=None, local_disks=None, metadata=None, name=None, network_interfaces=None, nvl_instance_group_id=None, on_demand=None, parent_id=None, preemptible=None, recovery_policy=None, reservation_policy=None, resource_version=None, resources=None, secondary_disks=None, service_account_id=None, spot_pricing_policy=None, status=None, stopped=None, updated_at=None):
+    def __init__(__self__, boot_disk=None, cloud_init_user_data=None, created_at=None, filesystems=None, follows_spot_price=None, gpu_cluster=None, hostname=None, id=None, labels=None, local_disks=None, metadata=None, name=None, network_interfaces=None, nvl_instance_group_id=None, on_demand=None, parent_id=None, preemptible=None, recovery_policy=None, region=None, reservation_policy=None, resource_version=None, resources=None, secondary_disks=None, service_account_id=None, spot_pricing_policy=None, status=None, stopped=None, updated_at=None):
         if boot_disk and not isinstance(boot_disk, dict):
             raise TypeError("Expected argument 'boot_disk' to be a dict")
         pulumi.set(__self__, "boot_disk", boot_disk)
@@ -82,6 +82,9 @@ class GetComputeV1InstanceResult:
         if recovery_policy and not isinstance(recovery_policy, str):
             raise TypeError("Expected argument 'recovery_policy' to be a str")
         pulumi.set(__self__, "recovery_policy", recovery_policy)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if reservation_policy and not isinstance(reservation_policy, dict):
             raise TypeError("Expected argument 'reservation_policy' to be a dict")
         pulumi.set(__self__, "reservation_policy", reservation_policy)
@@ -201,6 +204,11 @@ class GetComputeV1InstanceResult:
         return pulumi.get(self, "recovery_policy")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="reservationPolicy")
     def reservation_policy(self) -> 'outputs.GetComputeV1InstanceReservationPolicyResult':
         return pulumi.get(self, "reservation_policy")
@@ -270,6 +278,7 @@ class AwaitableGetComputeV1InstanceResult(GetComputeV1InstanceResult):
             parent_id=self.parent_id,
             preemptible=self.preemptible,
             recovery_policy=self.recovery_policy,
+            region=self.region,
             reservation_policy=self.reservation_policy,
             resource_version=self.resource_version,
             resources=self.resources,
@@ -284,6 +293,7 @@ class AwaitableGetComputeV1InstanceResult(GetComputeV1InstanceResult):
 def get_compute_v1_instance(id: Optional[_builtins.str] = None,
                             name: Optional[_builtins.str] = None,
                             parent_id: Optional[_builtins.str] = None,
+                            region: Optional[_builtins.str] = None,
                             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetComputeV1InstanceResult:
     """
     Use this data source to access information about an existing resource.
@@ -292,6 +302,7 @@ def get_compute_v1_instance(id: Optional[_builtins.str] = None,
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getComputeV1Instance:getComputeV1Instance', __args__, opts=opts, typ=GetComputeV1InstanceResult, package_ref=_utilities.get_package()).value
 
@@ -314,6 +325,7 @@ def get_compute_v1_instance(id: Optional[_builtins.str] = None,
         parent_id=pulumi.get(__ret__, 'parent_id'),
         preemptible=pulumi.get(__ret__, 'preemptible'),
         recovery_policy=pulumi.get(__ret__, 'recovery_policy'),
+        region=pulumi.get(__ret__, 'region'),
         reservation_policy=pulumi.get(__ret__, 'reservation_policy'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         resources=pulumi.get(__ret__, 'resources'),
@@ -326,6 +338,7 @@ def get_compute_v1_instance(id: Optional[_builtins.str] = None,
 def get_compute_v1_instance_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeV1InstanceResult]:
     """
     Use this data source to access information about an existing resource.
@@ -334,6 +347,7 @@ def get_compute_v1_instance_output(id: pulumi.Input[Optional[Optional[_builtins.
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getComputeV1Instance:getComputeV1Instance', __args__, opts=opts, typ=GetComputeV1InstanceResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetComputeV1InstanceResult(
@@ -355,6 +369,7 @@ def get_compute_v1_instance_output(id: pulumi.Input[Optional[Optional[_builtins.
         parent_id=pulumi.get(__response__, 'parent_id'),
         preemptible=pulumi.get(__response__, 'preemptible'),
         recovery_policy=pulumi.get(__response__, 'recovery_policy'),
+        region=pulumi.get(__response__, 'region'),
         reservation_policy=pulumi.get(__response__, 'reservation_policy'),
         resource_version=pulumi.get(__response__, 'resource_version'),
         resources=pulumi.get(__response__, 'resources'),

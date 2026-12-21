@@ -27,7 +27,7 @@ class GetMspPostgresqlV1alpha1ClusterResult:
     """
     A collection of values returned by getMspPostgresqlV1alpha1Cluster.
     """
-    def __init__(__self__, backup=None, bootstrap=None, config=None, created_at=None, description=None, id=None, labels=None, metadata=None, name=None, network_id=None, parent_id=None, resource_version=None, status=None, updated_at=None):
+    def __init__(__self__, backup=None, bootstrap=None, config=None, created_at=None, description=None, id=None, labels=None, metadata=None, name=None, network_id=None, parent_id=None, region=None, resource_version=None, status=None, updated_at=None):
         if backup and not isinstance(backup, dict):
             raise TypeError("Expected argument 'backup' to be a dict")
         pulumi.set(__self__, "backup", backup)
@@ -61,6 +61,9 @@ class GetMspPostgresqlV1alpha1ClusterResult:
         if parent_id and not isinstance(parent_id, str):
             raise TypeError("Expected argument 'parent_id' to be a str")
         pulumi.set(__self__, "parent_id", parent_id)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if resource_version and not isinstance(resource_version, float):
             raise TypeError("Expected argument 'resource_version' to be a float")
         pulumi.set(__self__, "resource_version", resource_version)
@@ -127,6 +130,11 @@ class GetMspPostgresqlV1alpha1ClusterResult:
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> _builtins.float:
         return pulumi.get(self, "resource_version")
@@ -159,6 +167,7 @@ class AwaitableGetMspPostgresqlV1alpha1ClusterResult(GetMspPostgresqlV1alpha1Clu
             name=self.name,
             network_id=self.network_id,
             parent_id=self.parent_id,
+            region=self.region,
             resource_version=self.resource_version,
             status=self.status,
             updated_at=self.updated_at)
@@ -167,6 +176,7 @@ class AwaitableGetMspPostgresqlV1alpha1ClusterResult(GetMspPostgresqlV1alpha1Clu
 def get_msp_postgresql_v1alpha1_cluster(id: Optional[_builtins.str] = None,
                                         name: Optional[_builtins.str] = None,
                                         parent_id: Optional[_builtins.str] = None,
+                                        region: Optional[_builtins.str] = None,
                                         opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetMspPostgresqlV1alpha1ClusterResult:
     """
     Use this data source to access information about an existing resource.
@@ -175,6 +185,7 @@ def get_msp_postgresql_v1alpha1_cluster(id: Optional[_builtins.str] = None,
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getMspPostgresqlV1alpha1Cluster:getMspPostgresqlV1alpha1Cluster', __args__, opts=opts, typ=GetMspPostgresqlV1alpha1ClusterResult, package_ref=_utilities.get_package()).value
 
@@ -190,12 +201,14 @@ def get_msp_postgresql_v1alpha1_cluster(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         network_id=pulumi.get(__ret__, 'network_id'),
         parent_id=pulumi.get(__ret__, 'parent_id'),
+        region=pulumi.get(__ret__, 'region'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         status=pulumi.get(__ret__, 'status'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_msp_postgresql_v1alpha1_cluster_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                               region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMspPostgresqlV1alpha1ClusterResult]:
     """
     Use this data source to access information about an existing resource.
@@ -204,6 +217,7 @@ def get_msp_postgresql_v1alpha1_cluster_output(id: pulumi.Input[Optional[Optiona
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getMspPostgresqlV1alpha1Cluster:getMspPostgresqlV1alpha1Cluster', __args__, opts=opts, typ=GetMspPostgresqlV1alpha1ClusterResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetMspPostgresqlV1alpha1ClusterResult(
@@ -218,6 +232,7 @@ def get_msp_postgresql_v1alpha1_cluster_output(id: pulumi.Input[Optional[Optiona
         name=pulumi.get(__response__, 'name'),
         network_id=pulumi.get(__response__, 'network_id'),
         parent_id=pulumi.get(__response__, 'parent_id'),
+        region=pulumi.get(__response__, 'region'),
         resource_version=pulumi.get(__response__, 'resource_version'),
         status=pulumi.get(__response__, 'status'),
         updated_at=pulumi.get(__response__, 'updated_at')))

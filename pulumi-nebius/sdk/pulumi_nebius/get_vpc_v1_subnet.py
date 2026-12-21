@@ -27,7 +27,7 @@ class GetVpcV1SubnetResult:
     """
     A collection of values returned by getVpcV1Subnet.
     """
-    def __init__(__self__, created_at=None, id=None, ipv4_private_pools=None, ipv4_public_pools=None, labels=None, metadata=None, name=None, network_id=None, parent_id=None, resource_version=None, route_table_id=None, status=None, updated_at=None):
+    def __init__(__self__, created_at=None, id=None, ipv4_private_pools=None, ipv4_public_pools=None, labels=None, metadata=None, name=None, network_id=None, parent_id=None, region=None, resource_version=None, route_table_id=None, status=None, updated_at=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -55,6 +55,9 @@ class GetVpcV1SubnetResult:
         if parent_id and not isinstance(parent_id, str):
             raise TypeError("Expected argument 'parent_id' to be a str")
         pulumi.set(__self__, "parent_id", parent_id)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if resource_version and not isinstance(resource_version, float):
             raise TypeError("Expected argument 'resource_version' to be a float")
         pulumi.set(__self__, "resource_version", resource_version)
@@ -114,6 +117,11 @@ class GetVpcV1SubnetResult:
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> _builtins.float:
         return pulumi.get(self, "resource_version")
@@ -149,6 +157,7 @@ class AwaitableGetVpcV1SubnetResult(GetVpcV1SubnetResult):
             name=self.name,
             network_id=self.network_id,
             parent_id=self.parent_id,
+            region=self.region,
             resource_version=self.resource_version,
             route_table_id=self.route_table_id,
             status=self.status,
@@ -158,6 +167,7 @@ class AwaitableGetVpcV1SubnetResult(GetVpcV1SubnetResult):
 def get_vpc_v1_subnet(id: Optional[_builtins.str] = None,
                       name: Optional[_builtins.str] = None,
                       parent_id: Optional[_builtins.str] = None,
+                      region: Optional[_builtins.str] = None,
                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetVpcV1SubnetResult:
     """
     Use this data source to access information about an existing resource.
@@ -166,6 +176,7 @@ def get_vpc_v1_subnet(id: Optional[_builtins.str] = None,
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getVpcV1Subnet:getVpcV1Subnet', __args__, opts=opts, typ=GetVpcV1SubnetResult, package_ref=_utilities.get_package()).value
 
@@ -179,6 +190,7 @@ def get_vpc_v1_subnet(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         network_id=pulumi.get(__ret__, 'network_id'),
         parent_id=pulumi.get(__ret__, 'parent_id'),
+        region=pulumi.get(__ret__, 'region'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         route_table_id=pulumi.get(__ret__, 'route_table_id'),
         status=pulumi.get(__ret__, 'status'),
@@ -186,6 +198,7 @@ def get_vpc_v1_subnet(id: Optional[_builtins.str] = None,
 def get_vpc_v1_subnet_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                              name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                              parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVpcV1SubnetResult]:
     """
     Use this data source to access information about an existing resource.
@@ -194,6 +207,7 @@ def get_vpc_v1_subnet_output(id: pulumi.Input[Optional[Optional[_builtins.str]]]
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getVpcV1Subnet:getVpcV1Subnet', __args__, opts=opts, typ=GetVpcV1SubnetResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetVpcV1SubnetResult(
@@ -206,6 +220,7 @@ def get_vpc_v1_subnet_output(id: pulumi.Input[Optional[Optional[_builtins.str]]]
         name=pulumi.get(__response__, 'name'),
         network_id=pulumi.get(__response__, 'network_id'),
         parent_id=pulumi.get(__response__, 'parent_id'),
+        region=pulumi.get(__response__, 'region'),
         resource_version=pulumi.get(__response__, 'resource_version'),
         route_table_id=pulumi.get(__response__, 'route_table_id'),
         status=pulumi.get(__response__, 'status'),

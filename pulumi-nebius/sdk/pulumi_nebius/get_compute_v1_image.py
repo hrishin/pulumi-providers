@@ -27,7 +27,7 @@ class GetComputeV1ImageResult:
     """
     A collection of values returned by getComputeV1Image.
     """
-    def __init__(__self__, cpu_architecture=None, created_at=None, description=None, id=None, image_family=None, image_family_human_readable=None, labels=None, metadata=None, name=None, parent_id=None, recommended_platforms=None, resource_version=None, source_disk_id=None, source_disk_snapshot_id=None, source_storage=None, status=None, unsupported_platforms=None, unsupported_presets=None, updated_at=None, version=None):
+    def __init__(__self__, cpu_architecture=None, created_at=None, description=None, id=None, image_family=None, image_family_human_readable=None, labels=None, metadata=None, name=None, parent_id=None, recommended_platforms=None, region=None, resource_version=None, source_disk_id=None, source_disk_snapshot_id=None, source_storage=None, status=None, unsupported_platforms=None, unsupported_presets=None, updated_at=None, version=None):
         if cpu_architecture and not isinstance(cpu_architecture, str):
             raise TypeError("Expected argument 'cpu_architecture' to be a str")
         pulumi.set(__self__, "cpu_architecture", cpu_architecture)
@@ -61,6 +61,9 @@ class GetComputeV1ImageResult:
         if recommended_platforms and not isinstance(recommended_platforms, list):
             raise TypeError("Expected argument 'recommended_platforms' to be a list")
         pulumi.set(__self__, "recommended_platforms", recommended_platforms)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if resource_version and not isinstance(resource_version, float):
             raise TypeError("Expected argument 'resource_version' to be a float")
         pulumi.set(__self__, "resource_version", resource_version)
@@ -145,6 +148,11 @@ class GetComputeV1ImageResult:
         return pulumi.get(self, "recommended_platforms")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> _builtins.float:
         return pulumi.get(self, "resource_version")
@@ -207,6 +215,7 @@ class AwaitableGetComputeV1ImageResult(GetComputeV1ImageResult):
             name=self.name,
             parent_id=self.parent_id,
             recommended_platforms=self.recommended_platforms,
+            region=self.region,
             resource_version=self.resource_version,
             source_disk_id=self.source_disk_id,
             source_disk_snapshot_id=self.source_disk_snapshot_id,
@@ -221,6 +230,7 @@ class AwaitableGetComputeV1ImageResult(GetComputeV1ImageResult):
 def get_compute_v1_image(id: Optional[_builtins.str] = None,
                          name: Optional[_builtins.str] = None,
                          parent_id: Optional[_builtins.str] = None,
+                         region: Optional[_builtins.str] = None,
                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetComputeV1ImageResult:
     """
     Use this data source to access information about an existing resource.
@@ -229,6 +239,7 @@ def get_compute_v1_image(id: Optional[_builtins.str] = None,
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getComputeV1Image:getComputeV1Image', __args__, opts=opts, typ=GetComputeV1ImageResult, package_ref=_utilities.get_package()).value
 
@@ -244,6 +255,7 @@ def get_compute_v1_image(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         parent_id=pulumi.get(__ret__, 'parent_id'),
         recommended_platforms=pulumi.get(__ret__, 'recommended_platforms'),
+        region=pulumi.get(__ret__, 'region'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         source_disk_id=pulumi.get(__ret__, 'source_disk_id'),
         source_disk_snapshot_id=pulumi.get(__ret__, 'source_disk_snapshot_id'),
@@ -256,6 +268,7 @@ def get_compute_v1_image(id: Optional[_builtins.str] = None,
 def get_compute_v1_image_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                 name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                 parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeV1ImageResult]:
     """
     Use this data source to access information about an existing resource.
@@ -264,6 +277,7 @@ def get_compute_v1_image_output(id: pulumi.Input[Optional[Optional[_builtins.str
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getComputeV1Image:getComputeV1Image', __args__, opts=opts, typ=GetComputeV1ImageResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetComputeV1ImageResult(
@@ -278,6 +292,7 @@ def get_compute_v1_image_output(id: pulumi.Input[Optional[Optional[_builtins.str
         name=pulumi.get(__response__, 'name'),
         parent_id=pulumi.get(__response__, 'parent_id'),
         recommended_platforms=pulumi.get(__response__, 'recommended_platforms'),
+        region=pulumi.get(__response__, 'region'),
         resource_version=pulumi.get(__response__, 'resource_version'),
         source_disk_id=pulumi.get(__response__, 'source_disk_id'),
         source_disk_snapshot_id=pulumi.get(__response__, 'source_disk_snapshot_id'),

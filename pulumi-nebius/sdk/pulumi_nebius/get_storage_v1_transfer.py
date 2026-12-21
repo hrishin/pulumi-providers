@@ -27,7 +27,7 @@ class GetStorageV1TransferResult:
     """
     A collection of values returned by getStorageV1Transfer.
     """
-    def __init__(__self__, after_n_empty_iterations=None, after_one_iteration=None, created_at=None, destination=None, enable_deletes_in_destination=None, id=None, infinite=None, inter_iteration_interval=None, labels=None, limiters=None, metadata=None, name=None, overwrite_strategy=None, parent_id=None, resource_version=None, source=None, status=None, touch_unmanaged=None, updated_at=None):
+    def __init__(__self__, after_n_empty_iterations=None, after_one_iteration=None, created_at=None, destination=None, enable_deletes_in_destination=None, id=None, infinite=None, inter_iteration_interval=None, labels=None, limiters=None, metadata=None, name=None, overwrite_strategy=None, parent_id=None, region=None, resource_version=None, source=None, status=None, touch_unmanaged=None, updated_at=None):
         if after_n_empty_iterations and not isinstance(after_n_empty_iterations, dict):
             raise TypeError("Expected argument 'after_n_empty_iterations' to be a dict")
         pulumi.set(__self__, "after_n_empty_iterations", after_n_empty_iterations)
@@ -70,6 +70,9 @@ class GetStorageV1TransferResult:
         if parent_id and not isinstance(parent_id, str):
             raise TypeError("Expected argument 'parent_id' to be a str")
         pulumi.set(__self__, "parent_id", parent_id)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if resource_version and not isinstance(resource_version, float):
             raise TypeError("Expected argument 'resource_version' to be a float")
         pulumi.set(__self__, "resource_version", resource_version)
@@ -157,6 +160,11 @@ class GetStorageV1TransferResult:
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> _builtins.float:
         return pulumi.get(self, "resource_version")
@@ -202,6 +210,7 @@ class AwaitableGetStorageV1TransferResult(GetStorageV1TransferResult):
             name=self.name,
             overwrite_strategy=self.overwrite_strategy,
             parent_id=self.parent_id,
+            region=self.region,
             resource_version=self.resource_version,
             source=self.source,
             status=self.status,
@@ -212,6 +221,7 @@ class AwaitableGetStorageV1TransferResult(GetStorageV1TransferResult):
 def get_storage_v1_transfer(id: Optional[_builtins.str] = None,
                             name: Optional[_builtins.str] = None,
                             parent_id: Optional[_builtins.str] = None,
+                            region: Optional[_builtins.str] = None,
                             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetStorageV1TransferResult:
     """
     Use this data source to access information about an existing resource.
@@ -220,6 +230,7 @@ def get_storage_v1_transfer(id: Optional[_builtins.str] = None,
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getStorageV1Transfer:getStorageV1Transfer', __args__, opts=opts, typ=GetStorageV1TransferResult, package_ref=_utilities.get_package()).value
 
@@ -238,6 +249,7 @@ def get_storage_v1_transfer(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         overwrite_strategy=pulumi.get(__ret__, 'overwrite_strategy'),
         parent_id=pulumi.get(__ret__, 'parent_id'),
+        region=pulumi.get(__ret__, 'region'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         source=pulumi.get(__ret__, 'source'),
         status=pulumi.get(__ret__, 'status'),
@@ -246,6 +258,7 @@ def get_storage_v1_transfer(id: Optional[_builtins.str] = None,
 def get_storage_v1_transfer_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStorageV1TransferResult]:
     """
     Use this data source to access information about an existing resource.
@@ -254,6 +267,7 @@ def get_storage_v1_transfer_output(id: pulumi.Input[Optional[Optional[_builtins.
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getStorageV1Transfer:getStorageV1Transfer', __args__, opts=opts, typ=GetStorageV1TransferResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetStorageV1TransferResult(
@@ -271,6 +285,7 @@ def get_storage_v1_transfer_output(id: pulumi.Input[Optional[Optional[_builtins.
         name=pulumi.get(__response__, 'name'),
         overwrite_strategy=pulumi.get(__response__, 'overwrite_strategy'),
         parent_id=pulumi.get(__response__, 'parent_id'),
+        region=pulumi.get(__response__, 'region'),
         resource_version=pulumi.get(__response__, 'resource_version'),
         source=pulumi.get(__response__, 'source'),
         status=pulumi.get(__response__, 'status'),

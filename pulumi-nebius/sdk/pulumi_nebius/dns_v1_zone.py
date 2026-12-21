@@ -26,6 +26,7 @@ class DnsV1ZoneArgs:
                  metadata: pulumi.Input[Optional['DnsV1ZoneMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  soa_spec: pulumi.Input[Optional['DnsV1ZoneSoaSpecArgs']] = None,
                  vpc: pulumi.Input[Optional['DnsV1ZoneVpcArgs']] = None):
         """
@@ -44,8 +45,13 @@ class DnsV1ZoneArgs:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input['DnsV1ZoneSoaSpecArgs'] soa_spec: :
                
                   Custom SOA (Start of Authority) record specification for the zone
@@ -70,6 +76,8 @@ class DnsV1ZoneArgs:
             pulumi.set(__self__, "name", name)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if soa_spec is not None:
             pulumi.set(__self__, "soa_spec", soa_spec)
         if vpc is not None:
@@ -125,7 +133,7 @@ class DnsV1ZoneArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -144,6 +152,22 @@ class DnsV1ZoneArgs:
     @parent_id.setter
     def parent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter(name="soaSpec")
@@ -192,6 +216,7 @@ class _DnsV1ZoneState:
                  metadata: pulumi.Input[Optional['DnsV1ZoneMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_version: pulumi.Input[Optional[_builtins.float]] = None,
                  soa_spec: pulumi.Input[Optional['DnsV1ZoneSoaSpecArgs']] = None,
                  status: pulumi.Input[Optional['DnsV1ZoneStatusArgs']] = None,
@@ -219,14 +244,18 @@ class _DnsV1ZoneState:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input['DnsV1ZoneSoaSpecArgs'] soa_spec: :
                
                   Custom SOA (Start of Authority) record specification for the zone
@@ -268,6 +297,8 @@ class _DnsV1ZoneState:
             pulumi.set(__self__, "name", name)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if resource_version is not None:
             pulumi.set(__self__, "resource_version", resource_version)
         if soa_spec is not None:
@@ -357,7 +388,7 @@ class _DnsV1ZoneState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -378,6 +409,22 @@ class _DnsV1ZoneState:
         pulumi.set(self, "parent_id", value)
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
@@ -386,7 +433,6 @@ class _DnsV1ZoneState:
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 
@@ -476,6 +522,7 @@ class DnsV1Zone(pulumi.CustomResource):
                  metadata: pulumi.Input[Optional[Union['DnsV1ZoneMetadataArgs', 'DnsV1ZoneMetadataArgsDict', 'outputs.DnsV1ZoneMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  soa_spec: pulumi.Input[Optional[Union['DnsV1ZoneSoaSpecArgs', 'DnsV1ZoneSoaSpecArgsDict', 'outputs.DnsV1ZoneSoaSpec']]] = None,
                  vpc: pulumi.Input[Optional[Union['DnsV1ZoneVpcArgs', 'DnsV1ZoneVpcArgsDict', 'outputs.DnsV1ZoneVpc']]] = None,
                  __props__=None):
@@ -497,8 +544,13 @@ class DnsV1Zone(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[Union['DnsV1ZoneSoaSpecArgs', 'DnsV1ZoneSoaSpecArgsDict', 'outputs.DnsV1ZoneSoaSpec']] soa_spec: :
                
                   Custom SOA (Start of Authority) record specification for the zone
@@ -543,6 +595,7 @@ class DnsV1Zone(pulumi.CustomResource):
                  metadata: pulumi.Input[Optional[Union['DnsV1ZoneMetadataArgs', 'DnsV1ZoneMetadataArgsDict', 'outputs.DnsV1ZoneMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  soa_spec: pulumi.Input[Optional[Union['DnsV1ZoneSoaSpecArgs', 'DnsV1ZoneSoaSpecArgsDict', 'outputs.DnsV1ZoneSoaSpec']]] = None,
                  vpc: pulumi.Input[Optional[Union['DnsV1ZoneVpcArgs', 'DnsV1ZoneVpcArgsDict', 'outputs.DnsV1ZoneVpc']]] = None,
                  __props__=None):
@@ -561,6 +614,7 @@ class DnsV1Zone(pulumi.CustomResource):
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["name"] = name
             __props__.__dict__["parent_id"] = parent_id
+            __props__.__dict__["region"] = region
             __props__.__dict__["soa_spec"] = soa_spec
             __props__.__dict__["vpc"] = vpc
             __props__.__dict__["created_at"] = None
@@ -586,6 +640,7 @@ class DnsV1Zone(pulumi.CustomResource):
             metadata: pulumi.Input[Optional[Union['DnsV1ZoneMetadataArgs', 'DnsV1ZoneMetadataArgsDict', 'outputs.DnsV1ZoneMetadata']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
             resource_version: pulumi.Input[Optional[_builtins.float]] = None,
             soa_spec: pulumi.Input[Optional[Union['DnsV1ZoneSoaSpecArgs', 'DnsV1ZoneSoaSpecArgsDict', 'outputs.DnsV1ZoneSoaSpec']]] = None,
             status: pulumi.Input[Optional[Union['DnsV1ZoneStatusArgs', 'DnsV1ZoneStatusArgsDict', 'outputs.DnsV1ZoneStatus']]] = None,
@@ -617,14 +672,18 @@ class DnsV1Zone(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input[Union['DnsV1ZoneSoaSpecArgs', 'DnsV1ZoneSoaSpecArgsDict', 'outputs.DnsV1ZoneSoaSpec']] soa_spec: :
                
                   Custom SOA (Start of Authority) record specification for the zone
@@ -663,12 +722,45 @@ class DnsV1Zone(pulumi.CustomResource):
         __props__.__dict__["metadata"] = metadata
         __props__.__dict__["name"] = name
         __props__.__dict__["parent_id"] = parent_id
+        __props__.__dict__["region"] = region
         __props__.__dict__["resource_version"] = resource_version
         __props__.__dict__["soa_spec"] = soa_spec
         __props__.__dict__["status"] = status
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["vpc"] = vpc
         return DnsV1Zone(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            domain_name: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            metadata: pulumi.Input[Optional[Union['DnsV1ZoneMetadataArgs', 'DnsV1ZoneMetadataArgsDict', 'outputs.DnsV1ZoneMetadata']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_version: pulumi.Input[Optional[_builtins.float]] = None,
+            soa_spec: pulumi.Input[Optional[Union['DnsV1ZoneSoaSpecArgs', 'DnsV1ZoneSoaSpecArgsDict', 'outputs.DnsV1ZoneSoaSpec']]] = None,
+            status: pulumi.Input[Optional[Union['DnsV1ZoneStatusArgs', 'DnsV1ZoneStatusArgsDict', 'outputs.DnsV1ZoneStatus']]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            vpc: pulumi.Input[Optional[Union['DnsV1ZoneVpcArgs', 'DnsV1ZoneVpcArgsDict', 'outputs.DnsV1ZoneVpc']]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["createdAt"] = created_at
+        __props__["domainName"] = domain_name
+        __props__["labels"] = labels
+        __props__["labelsAll"] = labels_all
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["parentId"] = parent_id
+        __props__["region"] = region
+        __props__["resourceVersion"] = resource_version
+        __props__["soaSpec"] = soa_spec
+        __props__["status"] = status
+        __props__["updatedAt"] = updated_at
+        __props__["vpc"] = vpc
+        return pulumi.runtime.exists_resource(None, 'nebius:index/dnsV1Zone:DnsV1Zone', id, __props__, opts or pulumi.ResourceOptions(), package_ref=_utilities.get_package())
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -728,7 +820,7 @@ class DnsV1Zone(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -741,6 +833,18 @@ class DnsV1Zone(pulumi.CustomResource):
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Output[_builtins.str]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Output[_builtins.float]:
         """
@@ -749,7 +853,6 @@ class DnsV1Zone(pulumi.CustomResource):
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 

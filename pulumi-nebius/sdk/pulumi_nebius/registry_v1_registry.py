@@ -21,14 +21,23 @@ __all__ = ['RegistryV1RegistryArgs', 'RegistryV1Registry']
 @pulumi.input_type
 class RegistryV1RegistryArgs:
     def __init__(__self__, *,
+                 cleanup_policy: pulumi.Input[Optional['RegistryV1RegistryCleanupPolicyArgs']] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional['RegistryV1RegistryMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 parent_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a RegistryV1Registry resource.
 
+        :param pulumi.Input['RegistryV1RegistryCleanupPolicyArgs'] cleanup_policy: :
+               
+                  Controls automatic image cleanup. The service keeps all images if this field is not set.
+               
+               #### Inner value description
+               
+                  Defines automatic cleanup for images in the registry.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input['RegistryV1RegistryMetadataArgs'] metadata: :
                
@@ -38,9 +47,16 @@ class RegistryV1RegistryArgs:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         """
+        if cleanup_policy is not None:
+            pulumi.set(__self__, "cleanup_policy", cleanup_policy)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if labels is not None:
@@ -51,6 +67,26 @@ class RegistryV1RegistryArgs:
             pulumi.set(__self__, "name", name)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
+
+    @_builtins.property
+    @pulumi.getter(name="cleanupPolicy")
+    def cleanup_policy(self) -> pulumi.Input[Optional['RegistryV1RegistryCleanupPolicyArgs']]:
+        """
+        :
+
+           Controls automatic image cleanup. The service keeps all images if this field is not set.
+
+        #### Inner value description
+
+           Defines automatic cleanup for images in the registry.
+        """
+        return pulumi.get(self, "cleanup_policy")
+
+    @cleanup_policy.setter
+    def cleanup_policy(self, value: pulumi.Input[Optional['RegistryV1RegistryCleanupPolicyArgs']]):
+        pulumi.set(self, "cleanup_policy", value)
 
     @_builtins.property
     @pulumi.getter
@@ -96,7 +132,7 @@ class RegistryV1RegistryArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -116,10 +152,27 @@ class RegistryV1RegistryArgs:
     def parent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_id", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
 
 @pulumi.input_type
 class _RegistryV1RegistryState:
     def __init__(__self__, *,
+                 cleanup_policy: pulumi.Input[Optional['RegistryV1RegistryCleanupPolicyArgs']] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  images_count: pulumi.Input[Optional[_builtins.float]] = None,
@@ -128,18 +181,25 @@ class _RegistryV1RegistryState:
                  metadata: pulumi.Input[Optional['RegistryV1RegistryMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_version: pulumi.Input[Optional[_builtins.float]] = None,
                  status: pulumi.Input[Optional['RegistryV1RegistryStatusArgs']] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering RegistryV1Registry resources.
 
+        :param pulumi.Input['RegistryV1RegistryCleanupPolicyArgs'] cleanup_policy: :
+               
+                  Controls automatic image cleanup. The service keeps all images if this field is not set.
+               
+               #### Inner value description
+               
+                  Defines automatic cleanup for images in the registry.
         :param pulumi.Input[_builtins.str] created_at: :
                
                   Timestamp indicating when the resource was created.
                
                   A string representing a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.SSS±HH:MM`
-        :param pulumi.Input[_builtins.float] images_count: Registry.Type type = 2;
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels_all: Effective labels sent to the API after merging provider <span pulumi-lang-nodejs="`defaultLabels`" pulumi-lang-dotnet="`DefaultLabels`" pulumi-lang-go="`defaultLabels`" pulumi-lang-python="`default_labels`" pulumi-lang-yaml="`defaultLabels`" pulumi-lang-java="`defaultLabels`" pulumi-lang-hcl="`default_labels`">`defaultLabels`</span> with resource <span pulumi-lang-nodejs="`labels`" pulumi-lang-dotnet="`Labels`" pulumi-lang-go="`labels`" pulumi-lang-python="`labels`" pulumi-lang-yaml="`labels`" pulumi-lang-java="`labels`" pulumi-lang-hcl="`labels`">`labels`</span>.
         :param pulumi.Input['RegistryV1RegistryMetadataArgs'] metadata: :
@@ -150,14 +210,18 @@ class _RegistryV1RegistryState:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input['RegistryV1RegistryStatusArgs'] status: This is filled in by the server and reports the current state of the system.
         :param pulumi.Input[_builtins.str] updated_at: :
                
@@ -165,6 +229,8 @@ class _RegistryV1RegistryState:
                
                   A string representing a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.SSS±HH:MM`
         """
+        if cleanup_policy is not None:
+            pulumi.set(__self__, "cleanup_policy", cleanup_policy)
         if created_at is not None:
             pulumi.set(__self__, "created_at", created_at)
         if description is not None:
@@ -181,12 +247,32 @@ class _RegistryV1RegistryState:
             pulumi.set(__self__, "name", name)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if resource_version is not None:
             pulumi.set(__self__, "resource_version", resource_version)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if updated_at is not None:
             pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="cleanupPolicy")
+    def cleanup_policy(self) -> pulumi.Input[Optional['RegistryV1RegistryCleanupPolicyArgs']]:
+        """
+        :
+
+           Controls automatic image cleanup. The service keeps all images if this field is not set.
+
+        #### Inner value description
+
+           Defines automatic cleanup for images in the registry.
+        """
+        return pulumi.get(self, "cleanup_policy")
+
+    @cleanup_policy.setter
+    def cleanup_policy(self, value: pulumi.Input[Optional['RegistryV1RegistryCleanupPolicyArgs']]):
+        pulumi.set(self, "cleanup_policy", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -216,9 +302,6 @@ class _RegistryV1RegistryState:
     @_builtins.property
     @pulumi.getter(name="imagesCount")
     def images_count(self) -> pulumi.Input[Optional[_builtins.float]]:
-        """
-        Registry.Type type = 2;
-        """
         return pulumi.get(self, "images_count")
 
     @images_count.setter
@@ -272,7 +355,7 @@ class _RegistryV1RegistryState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -293,6 +376,22 @@ class _RegistryV1RegistryState:
         pulumi.set(self, "parent_id", value)
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
@@ -301,7 +400,6 @@ class _RegistryV1RegistryState:
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 
@@ -344,17 +442,26 @@ class RegistryV1Registry(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 cleanup_policy: pulumi.Input[Optional[Union['RegistryV1RegistryCleanupPolicyArgs', 'RegistryV1RegistryCleanupPolicyArgsDict', 'outputs.RegistryV1RegistryCleanupPolicy']]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional[Union['RegistryV1RegistryMetadataArgs', 'RegistryV1RegistryMetadataArgsDict', 'outputs.RegistryV1RegistryMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Create a RegistryV1Registry resource with the given unique name, props, and options.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['RegistryV1RegistryCleanupPolicyArgs', 'RegistryV1RegistryCleanupPolicyArgsDict', 'outputs.RegistryV1RegistryCleanupPolicy']] cleanup_policy: :
+               
+                  Controls automatic image cleanup. The service keeps all images if this field is not set.
+               
+               #### Inner value description
+               
+                  Defines automatic cleanup for images in the registry.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Union['RegistryV1RegistryMetadataArgs', 'RegistryV1RegistryMetadataArgsDict', 'outputs.RegistryV1RegistryMetadata']] metadata: :
                
@@ -364,8 +471,13 @@ class RegistryV1Registry(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         """
         ...
     @overload
@@ -391,11 +503,13 @@ class RegistryV1Registry(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 cleanup_policy: pulumi.Input[Optional[Union['RegistryV1RegistryCleanupPolicyArgs', 'RegistryV1RegistryCleanupPolicyArgsDict', 'outputs.RegistryV1RegistryCleanupPolicy']]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional[Union['RegistryV1RegistryMetadataArgs', 'RegistryV1RegistryMetadataArgsDict', 'outputs.RegistryV1RegistryMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -405,11 +519,13 @@ class RegistryV1Registry(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = RegistryV1RegistryArgs.__new__(RegistryV1RegistryArgs)
 
+            __props__.__dict__["cleanup_policy"] = cleanup_policy
             __props__.__dict__["description"] = description
             __props__.__dict__["labels"] = labels
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["name"] = name
             __props__.__dict__["parent_id"] = parent_id
+            __props__.__dict__["region"] = region
             __props__.__dict__["created_at"] = None
             __props__.__dict__["images_count"] = None
             __props__.__dict__["labels_all"] = None
@@ -427,6 +543,7 @@ class RegistryV1Registry(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            cleanup_policy: pulumi.Input[Optional[Union['RegistryV1RegistryCleanupPolicyArgs', 'RegistryV1RegistryCleanupPolicyArgsDict', 'outputs.RegistryV1RegistryCleanupPolicy']]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             images_count: pulumi.Input[Optional[_builtins.float]] = None,
@@ -435,6 +552,7 @@ class RegistryV1Registry(pulumi.CustomResource):
             metadata: pulumi.Input[Optional[Union['RegistryV1RegistryMetadataArgs', 'RegistryV1RegistryMetadataArgsDict', 'outputs.RegistryV1RegistryMetadata']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
             resource_version: pulumi.Input[Optional[_builtins.float]] = None,
             status: pulumi.Input[Optional[Union['RegistryV1RegistryStatusArgs', 'RegistryV1RegistryStatusArgsDict', 'outputs.RegistryV1RegistryStatus']]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'RegistryV1Registry':
@@ -445,12 +563,18 @@ class RegistryV1Registry(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['RegistryV1RegistryCleanupPolicyArgs', 'RegistryV1RegistryCleanupPolicyArgsDict', 'outputs.RegistryV1RegistryCleanupPolicy']] cleanup_policy: :
+               
+                  Controls automatic image cleanup. The service keeps all images if this field is not set.
+               
+               #### Inner value description
+               
+                  Defines automatic cleanup for images in the registry.
         :param pulumi.Input[_builtins.str] created_at: :
                
                   Timestamp indicating when the resource was created.
                
                   A string representing a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.SSS±HH:MM`
-        :param pulumi.Input[_builtins.float] images_count: Registry.Type type = 2;
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels_all: Effective labels sent to the API after merging provider <span pulumi-lang-nodejs="`defaultLabels`" pulumi-lang-dotnet="`DefaultLabels`" pulumi-lang-go="`defaultLabels`" pulumi-lang-python="`default_labels`" pulumi-lang-yaml="`defaultLabels`" pulumi-lang-java="`defaultLabels`" pulumi-lang-hcl="`default_labels`">`defaultLabels`</span> with resource <span pulumi-lang-nodejs="`labels`" pulumi-lang-dotnet="`Labels`" pulumi-lang-go="`labels`" pulumi-lang-python="`labels`" pulumi-lang-yaml="`labels`" pulumi-lang-java="`labels`" pulumi-lang-hcl="`labels`">`labels`</span>.
         :param pulumi.Input[Union['RegistryV1RegistryMetadataArgs', 'RegistryV1RegistryMetadataArgsDict', 'outputs.RegistryV1RegistryMetadata']] metadata: :
@@ -461,14 +585,18 @@ class RegistryV1Registry(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input[Union['RegistryV1RegistryStatusArgs', 'RegistryV1RegistryStatusArgsDict', 'outputs.RegistryV1RegistryStatus']] status: This is filled in by the server and reports the current state of the system.
         :param pulumi.Input[_builtins.str] updated_at: :
                
@@ -480,6 +608,7 @@ class RegistryV1Registry(pulumi.CustomResource):
 
         __props__ = _RegistryV1RegistryState.__new__(_RegistryV1RegistryState)
 
+        __props__.__dict__["cleanup_policy"] = cleanup_policy
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["description"] = description
         __props__.__dict__["images_count"] = images_count
@@ -488,10 +617,57 @@ class RegistryV1Registry(pulumi.CustomResource):
         __props__.__dict__["metadata"] = metadata
         __props__.__dict__["name"] = name
         __props__.__dict__["parent_id"] = parent_id
+        __props__.__dict__["region"] = region
         __props__.__dict__["resource_version"] = resource_version
         __props__.__dict__["status"] = status
         __props__.__dict__["updated_at"] = updated_at
         return RegistryV1Registry(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            cleanup_policy: pulumi.Input[Optional[Union['RegistryV1RegistryCleanupPolicyArgs', 'RegistryV1RegistryCleanupPolicyArgsDict', 'outputs.RegistryV1RegistryCleanupPolicy']]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            images_count: pulumi.Input[Optional[_builtins.float]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            metadata: pulumi.Input[Optional[Union['RegistryV1RegistryMetadataArgs', 'RegistryV1RegistryMetadataArgsDict', 'outputs.RegistryV1RegistryMetadata']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_version: pulumi.Input[Optional[_builtins.float]] = None,
+            status: pulumi.Input[Optional[Union['RegistryV1RegistryStatusArgs', 'RegistryV1RegistryStatusArgsDict', 'outputs.RegistryV1RegistryStatus']]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["cleanupPolicy"] = cleanup_policy
+        __props__["createdAt"] = created_at
+        __props__["description"] = description
+        __props__["imagesCount"] = images_count
+        __props__["labels"] = labels
+        __props__["labelsAll"] = labels_all
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["parentId"] = parent_id
+        __props__["region"] = region
+        __props__["resourceVersion"] = resource_version
+        __props__["status"] = status
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'nebius:index/registryV1Registry:RegistryV1Registry', id, __props__, opts or pulumi.ResourceOptions(), package_ref=_utilities.get_package())
+
+    @_builtins.property
+    @pulumi.getter(name="cleanupPolicy")
+    def cleanup_policy(self) -> pulumi.Output[Optional['outputs.RegistryV1RegistryCleanupPolicy']]:
+        """
+        :
+
+           Controls automatic image cleanup. The service keeps all images if this field is not set.
+
+        #### Inner value description
+
+           Defines automatic cleanup for images in the registry.
+        """
+        return pulumi.get(self, "cleanup_policy")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -513,9 +689,6 @@ class RegistryV1Registry(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="imagesCount")
     def images_count(self) -> pulumi.Output[_builtins.float]:
-        """
-        Registry.Type type = 2;
-        """
         return pulumi.get(self, "images_count")
 
     @_builtins.property
@@ -553,7 +726,7 @@ class RegistryV1Registry(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -566,6 +739,18 @@ class RegistryV1Registry(pulumi.CustomResource):
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Output[_builtins.str]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Output[_builtins.float]:
         """
@@ -574,7 +759,6 @@ class RegistryV1Registry(pulumi.CustomResource):
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 

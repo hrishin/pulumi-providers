@@ -27,7 +27,10 @@ class GetRegistryV1RegistryResult:
     """
     A collection of values returned by getRegistryV1Registry.
     """
-    def __init__(__self__, created_at=None, description=None, id=None, images_count=None, labels=None, metadata=None, name=None, parent_id=None, resource_version=None, status=None, updated_at=None):
+    def __init__(__self__, cleanup_policy=None, created_at=None, description=None, id=None, images_count=None, labels=None, metadata=None, name=None, parent_id=None, region=None, resource_version=None, status=None, updated_at=None):
+        if cleanup_policy and not isinstance(cleanup_policy, dict):
+            raise TypeError("Expected argument 'cleanup_policy' to be a dict")
+        pulumi.set(__self__, "cleanup_policy", cleanup_policy)
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -52,6 +55,9 @@ class GetRegistryV1RegistryResult:
         if parent_id and not isinstance(parent_id, str):
             raise TypeError("Expected argument 'parent_id' to be a str")
         pulumi.set(__self__, "parent_id", parent_id)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if resource_version and not isinstance(resource_version, float):
             raise TypeError("Expected argument 'resource_version' to be a float")
         pulumi.set(__self__, "resource_version", resource_version)
@@ -61,6 +67,11 @@ class GetRegistryV1RegistryResult:
         if updated_at and not isinstance(updated_at, str):
             raise TypeError("Expected argument 'updated_at' to be a str")
         pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="cleanupPolicy")
+    def cleanup_policy(self) -> 'outputs.GetRegistryV1RegistryCleanupPolicyResult':
+        return pulumi.get(self, "cleanup_policy")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -103,6 +114,11 @@ class GetRegistryV1RegistryResult:
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> _builtins.float:
         return pulumi.get(self, "resource_version")
@@ -124,6 +140,7 @@ class AwaitableGetRegistryV1RegistryResult(GetRegistryV1RegistryResult):
         if False:
             yield self
         return GetRegistryV1RegistryResult(
+            cleanup_policy=self.cleanup_policy,
             created_at=self.created_at,
             description=self.description,
             id=self.id,
@@ -132,6 +149,7 @@ class AwaitableGetRegistryV1RegistryResult(GetRegistryV1RegistryResult):
             metadata=self.metadata,
             name=self.name,
             parent_id=self.parent_id,
+            region=self.region,
             resource_version=self.resource_version,
             status=self.status,
             updated_at=self.updated_at)
@@ -140,6 +158,7 @@ class AwaitableGetRegistryV1RegistryResult(GetRegistryV1RegistryResult):
 def get_registry_v1_registry(id: Optional[_builtins.str] = None,
                              name: Optional[_builtins.str] = None,
                              parent_id: Optional[_builtins.str] = None,
+                             region: Optional[_builtins.str] = None,
                              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetRegistryV1RegistryResult:
     """
     Use this data source to access information about an existing resource.
@@ -148,10 +167,12 @@ def get_registry_v1_registry(id: Optional[_builtins.str] = None,
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getRegistryV1Registry:getRegistryV1Registry', __args__, opts=opts, typ=GetRegistryV1RegistryResult, package_ref=_utilities.get_package()).value
 
     return AwaitableGetRegistryV1RegistryResult(
+        cleanup_policy=pulumi.get(__ret__, 'cleanup_policy'),
         created_at=pulumi.get(__ret__, 'created_at'),
         description=pulumi.get(__ret__, 'description'),
         id=pulumi.get(__ret__, 'id'),
@@ -160,12 +181,14 @@ def get_registry_v1_registry(id: Optional[_builtins.str] = None,
         metadata=pulumi.get(__ret__, 'metadata'),
         name=pulumi.get(__ret__, 'name'),
         parent_id=pulumi.get(__ret__, 'parent_id'),
+        region=pulumi.get(__ret__, 'region'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         status=pulumi.get(__ret__, 'status'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_registry_v1_registry_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                     parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegistryV1RegistryResult]:
     """
     Use this data source to access information about an existing resource.
@@ -174,9 +197,11 @@ def get_registry_v1_registry_output(id: pulumi.Input[Optional[Optional[_builtins
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getRegistryV1Registry:getRegistryV1Registry', __args__, opts=opts, typ=GetRegistryV1RegistryResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetRegistryV1RegistryResult(
+        cleanup_policy=pulumi.get(__response__, 'cleanup_policy'),
         created_at=pulumi.get(__response__, 'created_at'),
         description=pulumi.get(__response__, 'description'),
         id=pulumi.get(__response__, 'id'),
@@ -185,6 +210,7 @@ def get_registry_v1_registry_output(id: pulumi.Input[Optional[Optional[_builtins
         metadata=pulumi.get(__response__, 'metadata'),
         name=pulumi.get(__response__, 'name'),
         parent_id=pulumi.get(__response__, 'parent_id'),
+        region=pulumi.get(__response__, 'region'),
         resource_version=pulumi.get(__response__, 'resource_version'),
         status=pulumi.get(__response__, 'status'),
         updated_at=pulumi.get(__response__, 'updated_at')))

@@ -27,7 +27,7 @@ class GetIamV1FederatedCredentialsResult:
     """
     A collection of values returned by getIamV1FederatedCredentials.
     """
-    def __init__(__self__, created_at=None, federated_subject_id=None, id=None, labels=None, metadata=None, name=None, oidc_provider=None, parent_id=None, resource_version=None, status=None, subject_id=None, updated_at=None):
+    def __init__(__self__, created_at=None, federated_subject_id=None, id=None, labels=None, metadata=None, name=None, oidc_provider=None, parent_id=None, region=None, resource_version=None, status=None, subject_id=None, updated_at=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -52,6 +52,9 @@ class GetIamV1FederatedCredentialsResult:
         if parent_id and not isinstance(parent_id, str):
             raise TypeError("Expected argument 'parent_id' to be a str")
         pulumi.set(__self__, "parent_id", parent_id)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if resource_version and not isinstance(resource_version, float):
             raise TypeError("Expected argument 'resource_version' to be a float")
         pulumi.set(__self__, "resource_version", resource_version)
@@ -106,6 +109,11 @@ class GetIamV1FederatedCredentialsResult:
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> _builtins.float:
         return pulumi.get(self, "resource_version")
@@ -140,6 +148,7 @@ class AwaitableGetIamV1FederatedCredentialsResult(GetIamV1FederatedCredentialsRe
             name=self.name,
             oidc_provider=self.oidc_provider,
             parent_id=self.parent_id,
+            region=self.region,
             resource_version=self.resource_version,
             status=self.status,
             subject_id=self.subject_id,
@@ -149,6 +158,7 @@ class AwaitableGetIamV1FederatedCredentialsResult(GetIamV1FederatedCredentialsRe
 def get_iam_v1_federated_credentials(id: Optional[_builtins.str] = None,
                                      name: Optional[_builtins.str] = None,
                                      parent_id: Optional[_builtins.str] = None,
+                                     region: Optional[_builtins.str] = None,
                                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIamV1FederatedCredentialsResult:
     """
     Use this data source to access information about an existing resource.
@@ -157,6 +167,7 @@ def get_iam_v1_federated_credentials(id: Optional[_builtins.str] = None,
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getIamV1FederatedCredentials:getIamV1FederatedCredentials', __args__, opts=opts, typ=GetIamV1FederatedCredentialsResult, package_ref=_utilities.get_package()).value
 
@@ -169,6 +180,7 @@ def get_iam_v1_federated_credentials(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         oidc_provider=pulumi.get(__ret__, 'oidc_provider'),
         parent_id=pulumi.get(__ret__, 'parent_id'),
+        region=pulumi.get(__ret__, 'region'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         status=pulumi.get(__ret__, 'status'),
         subject_id=pulumi.get(__ret__, 'subject_id'),
@@ -176,6 +188,7 @@ def get_iam_v1_federated_credentials(id: Optional[_builtins.str] = None,
 def get_iam_v1_federated_credentials_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                             parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIamV1FederatedCredentialsResult]:
     """
     Use this data source to access information about an existing resource.
@@ -184,6 +197,7 @@ def get_iam_v1_federated_credentials_output(id: pulumi.Input[Optional[Optional[_
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getIamV1FederatedCredentials:getIamV1FederatedCredentials', __args__, opts=opts, typ=GetIamV1FederatedCredentialsResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetIamV1FederatedCredentialsResult(
@@ -195,6 +209,7 @@ def get_iam_v1_federated_credentials_output(id: pulumi.Input[Optional[Optional[_
         name=pulumi.get(__response__, 'name'),
         oidc_provider=pulumi.get(__response__, 'oidc_provider'),
         parent_id=pulumi.get(__response__, 'parent_id'),
+        region=pulumi.get(__response__, 'region'),
         resource_version=pulumi.get(__response__, 'resource_version'),
         status=pulumi.get(__response__, 'status'),
         subject_id=pulumi.get(__response__, 'subject_id'),

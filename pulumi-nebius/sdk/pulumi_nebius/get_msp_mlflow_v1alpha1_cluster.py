@@ -27,7 +27,7 @@ class GetMspMlflowV1alpha1ClusterResult:
     """
     A collection of values returned by getMspMlflowV1alpha1Cluster.
     """
-    def __init__(__self__, admin_username=None, created_at=None, description=None, id=None, labels=None, metadata=None, name=None, network_id=None, parent_id=None, public_access=None, resource_version=None, service_account_id=None, size=None, status=None, storage_bucket_name=None, updated_at=None):
+    def __init__(__self__, admin_username=None, created_at=None, description=None, id=None, labels=None, metadata=None, name=None, network_id=None, parent_id=None, public_access=None, region=None, resource_version=None, service_account_id=None, size=None, status=None, storage_bucket_name=None, updated_at=None):
         if admin_username and not isinstance(admin_username, str):
             raise TypeError("Expected argument 'admin_username' to be a str")
         pulumi.set(__self__, "admin_username", admin_username)
@@ -58,6 +58,9 @@ class GetMspMlflowV1alpha1ClusterResult:
         if public_access and not isinstance(public_access, bool):
             raise TypeError("Expected argument 'public_access' to be a bool")
         pulumi.set(__self__, "public_access", public_access)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if resource_version and not isinstance(resource_version, float):
             raise TypeError("Expected argument 'resource_version' to be a float")
         pulumi.set(__self__, "resource_version", resource_version)
@@ -128,6 +131,11 @@ class GetMspMlflowV1alpha1ClusterResult:
         return pulumi.get(self, "public_access")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> _builtins.float:
         return pulumi.get(self, "resource_version")
@@ -174,6 +182,7 @@ class AwaitableGetMspMlflowV1alpha1ClusterResult(GetMspMlflowV1alpha1ClusterResu
             network_id=self.network_id,
             parent_id=self.parent_id,
             public_access=self.public_access,
+            region=self.region,
             resource_version=self.resource_version,
             service_account_id=self.service_account_id,
             size=self.size,
@@ -185,6 +194,7 @@ class AwaitableGetMspMlflowV1alpha1ClusterResult(GetMspMlflowV1alpha1ClusterResu
 def get_msp_mlflow_v1alpha1_cluster(id: Optional[_builtins.str] = None,
                                     name: Optional[_builtins.str] = None,
                                     parent_id: Optional[_builtins.str] = None,
+                                    region: Optional[_builtins.str] = None,
                                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetMspMlflowV1alpha1ClusterResult:
     """
     Use this data source to access information about an existing resource.
@@ -193,6 +203,7 @@ def get_msp_mlflow_v1alpha1_cluster(id: Optional[_builtins.str] = None,
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getMspMlflowV1alpha1Cluster:getMspMlflowV1alpha1Cluster', __args__, opts=opts, typ=GetMspMlflowV1alpha1ClusterResult, package_ref=_utilities.get_package()).value
 
@@ -207,6 +218,7 @@ def get_msp_mlflow_v1alpha1_cluster(id: Optional[_builtins.str] = None,
         network_id=pulumi.get(__ret__, 'network_id'),
         parent_id=pulumi.get(__ret__, 'parent_id'),
         public_access=pulumi.get(__ret__, 'public_access'),
+        region=pulumi.get(__ret__, 'region'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         service_account_id=pulumi.get(__ret__, 'service_account_id'),
         size=pulumi.get(__ret__, 'size'),
@@ -216,6 +228,7 @@ def get_msp_mlflow_v1alpha1_cluster(id: Optional[_builtins.str] = None,
 def get_msp_mlflow_v1alpha1_cluster_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                            parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMspMlflowV1alpha1ClusterResult]:
     """
     Use this data source to access information about an existing resource.
@@ -224,6 +237,7 @@ def get_msp_mlflow_v1alpha1_cluster_output(id: pulumi.Input[Optional[Optional[_b
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getMspMlflowV1alpha1Cluster:getMspMlflowV1alpha1Cluster', __args__, opts=opts, typ=GetMspMlflowV1alpha1ClusterResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetMspMlflowV1alpha1ClusterResult(
@@ -237,6 +251,7 @@ def get_msp_mlflow_v1alpha1_cluster_output(id: pulumi.Input[Optional[Optional[_b
         network_id=pulumi.get(__response__, 'network_id'),
         parent_id=pulumi.get(__response__, 'parent_id'),
         public_access=pulumi.get(__response__, 'public_access'),
+        region=pulumi.get(__response__, 'region'),
         resource_version=pulumi.get(__response__, 'resource_version'),
         service_account_id=pulumi.get(__response__, 'service_account_id'),
         size=pulumi.get(__response__, 'size'),

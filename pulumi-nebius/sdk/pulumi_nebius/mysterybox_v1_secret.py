@@ -22,26 +22,37 @@ __all__ = ['MysteryboxV1SecretArgs', 'MysteryboxV1Secret']
 class MysteryboxV1SecretArgs:
     def __init__(__self__, *,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional['MysteryboxV1SecretMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
                  primary_version_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_version: pulumi.Input[Optional['MysteryboxV1SecretSecretVersionArgs']] = None,
                  sensitive: pulumi.Input[Optional['MysteryboxV1SecretSensitiveArgs']] = None):
         """
         The set of arguments for constructing a MysteryboxV1Secret resource.
 
         :param pulumi.Input[_builtins.str] description: Description of the secret.
+        :param pulumi.Input[_builtins.str] kms_key_id: :
+               
+                  The KMS key to be used for encrypting the secret's payload. If not specified, the default KMS key will be used. This parameter must be
+                  specified only during create operations.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input['MysteryboxV1SecretMetadataArgs'] metadata: :
                
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
         :param pulumi.Input[_builtins.str] primary_version_id: Specifies the primary version of the secret to update its payload. This parameter should only be provided during update operations.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input['MysteryboxV1SecretSecretVersionArgs'] secret_version: :
                
                   Secret's version specification, defines the secret version, including its payload. This parameter must be specified only during create
@@ -50,6 +61,8 @@ class MysteryboxV1SecretArgs:
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if kms_key_id is not None:
+            pulumi.set(__self__, "kms_key_id", kms_key_id)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
         if metadata is not None:
@@ -60,6 +73,8 @@ class MysteryboxV1SecretArgs:
             pulumi.set(__self__, "parent_id", parent_id)
         if primary_version_id is not None:
             pulumi.set(__self__, "primary_version_id", primary_version_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if secret_version is not None:
             pulumi.set(__self__, "secret_version", secret_version)
         if sensitive is not None:
@@ -76,6 +91,21 @@ class MysteryboxV1SecretArgs:
     @description.setter
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="kmsKeyId")
+    def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           The KMS key to be used for encrypting the secret's payload. If not specified, the default KMS key will be used. This parameter must be
+           specified only during create operations.
+        """
+        return pulumi.get(self, "kms_key_id")
+
+    @kms_key_id.setter
+    def kms_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kms_key_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -109,7 +139,7 @@ class MysteryboxV1SecretArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -140,6 +170,22 @@ class MysteryboxV1SecretArgs:
     @primary_version_id.setter
     def primary_version_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "primary_version_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter(name="secretVersion")
@@ -174,12 +220,14 @@ class _MysteryboxV1SecretState:
     def __init__(__self__, *,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional['MysteryboxV1SecretMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
                  primary_version_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_version: pulumi.Input[Optional[_builtins.float]] = None,
                  secret_version: pulumi.Input[Optional['MysteryboxV1SecretSecretVersionArgs']] = None,
                  sensitive: pulumi.Input[Optional['MysteryboxV1SecretSensitiveArgs']] = None,
@@ -194,6 +242,10 @@ class _MysteryboxV1SecretState:
                
                   A string representing a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.SSS±HH:MM`
         :param pulumi.Input[_builtins.str] description: Description of the secret.
+        :param pulumi.Input[_builtins.str] kms_key_id: :
+               
+                  The KMS key to be used for encrypting the secret's payload. If not specified, the default KMS key will be used. This parameter must be
+                  specified only during create operations.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels_all: Effective labels sent to the API after merging provider <span pulumi-lang-nodejs="`defaultLabels`" pulumi-lang-dotnet="`DefaultLabels`" pulumi-lang-go="`defaultLabels`" pulumi-lang-python="`default_labels`" pulumi-lang-yaml="`defaultLabels`" pulumi-lang-java="`defaultLabels`" pulumi-lang-hcl="`default_labels`">`defaultLabels`</span> with resource <span pulumi-lang-nodejs="`labels`" pulumi-lang-dotnet="`Labels`" pulumi-lang-go="`labels`" pulumi-lang-python="`labels`" pulumi-lang-yaml="`labels`" pulumi-lang-java="`labels`" pulumi-lang-hcl="`labels`">`labels`</span>.
         :param pulumi.Input['MysteryboxV1SecretMetadataArgs'] metadata: :
@@ -201,15 +253,19 @@ class _MysteryboxV1SecretState:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
         :param pulumi.Input[_builtins.str] primary_version_id: Specifies the primary version of the secret to update its payload. This parameter should only be provided during update operations.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input['MysteryboxV1SecretSecretVersionArgs'] secret_version: :
                
                   Secret's version specification, defines the secret version, including its payload. This parameter must be specified only during create
@@ -226,6 +282,8 @@ class _MysteryboxV1SecretState:
             pulumi.set(__self__, "created_at", created_at)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if kms_key_id is not None:
+            pulumi.set(__self__, "kms_key_id", kms_key_id)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
         if labels_all is not None:
@@ -238,6 +296,8 @@ class _MysteryboxV1SecretState:
             pulumi.set(__self__, "parent_id", parent_id)
         if primary_version_id is not None:
             pulumi.set(__self__, "primary_version_id", primary_version_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if resource_version is not None:
             pulumi.set(__self__, "resource_version", resource_version)
         if secret_version is not None:
@@ -276,6 +336,21 @@ class _MysteryboxV1SecretState:
     @description.setter
     def description(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="kmsKeyId")
+    def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           The KMS key to be used for encrypting the secret's payload. If not specified, the default KMS key will be used. This parameter must be
+           specified only during create operations.
+        """
+        return pulumi.get(self, "kms_key_id")
+
+    @kms_key_id.setter
+    def kms_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kms_key_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -321,7 +396,7 @@ class _MysteryboxV1SecretState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -354,6 +429,22 @@ class _MysteryboxV1SecretState:
         pulumi.set(self, "primary_version_id", value)
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
@@ -362,7 +453,6 @@ class _MysteryboxV1SecretState:
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 
@@ -433,11 +523,13 @@ class MysteryboxV1Secret(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional[Union['MysteryboxV1SecretMetadataArgs', 'MysteryboxV1SecretMetadataArgsDict', 'outputs.MysteryboxV1SecretMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
                  primary_version_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_version: pulumi.Input[Optional[Union['MysteryboxV1SecretSecretVersionArgs', 'MysteryboxV1SecretSecretVersionArgsDict', 'outputs.MysteryboxV1SecretSecretVersion']]] = None,
                  sensitive: pulumi.Input[Optional[Union['MysteryboxV1SecretSensitiveArgs', 'MysteryboxV1SecretSensitiveArgsDict', 'outputs.MysteryboxV1SecretSensitive']]] = None,
                  __props__=None):
@@ -447,15 +539,24 @@ class MysteryboxV1Secret(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Description of the secret.
+        :param pulumi.Input[_builtins.str] kms_key_id: :
+               
+                  The KMS key to be used for encrypting the secret's payload. If not specified, the default KMS key will be used. This parameter must be
+                  specified only during create operations.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Union['MysteryboxV1SecretMetadataArgs', 'MysteryboxV1SecretMetadataArgsDict', 'outputs.MysteryboxV1SecretMetadata']] metadata: :
                
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
         :param pulumi.Input[_builtins.str] primary_version_id: Specifies the primary version of the secret to update its payload. This parameter should only be provided during update operations.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[Union['MysteryboxV1SecretSecretVersionArgs', 'MysteryboxV1SecretSecretVersionArgsDict', 'outputs.MysteryboxV1SecretSecretVersion']] secret_version: :
                
                   Secret's version specification, defines the secret version, including its payload. This parameter must be specified only during create
@@ -487,11 +588,13 @@ class MysteryboxV1Secret(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional[Union['MysteryboxV1SecretMetadataArgs', 'MysteryboxV1SecretMetadataArgsDict', 'outputs.MysteryboxV1SecretMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
                  primary_version_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_version: pulumi.Input[Optional[Union['MysteryboxV1SecretSecretVersionArgs', 'MysteryboxV1SecretSecretVersionArgsDict', 'outputs.MysteryboxV1SecretSecretVersion']]] = None,
                  sensitive: pulumi.Input[Optional[Union['MysteryboxV1SecretSensitiveArgs', 'MysteryboxV1SecretSensitiveArgsDict', 'outputs.MysteryboxV1SecretSensitive']]] = None,
                  __props__=None):
@@ -504,11 +607,13 @@ class MysteryboxV1Secret(pulumi.CustomResource):
             __props__ = MysteryboxV1SecretArgs.__new__(MysteryboxV1SecretArgs)
 
             __props__.__dict__["description"] = description
+            __props__.__dict__["kms_key_id"] = kms_key_id
             __props__.__dict__["labels"] = labels
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["name"] = name
             __props__.__dict__["parent_id"] = parent_id
             __props__.__dict__["primary_version_id"] = primary_version_id
+            __props__.__dict__["region"] = region
             __props__.__dict__["secret_version"] = secret_version
             __props__.__dict__["sensitive"] = None if sensitive is None else pulumi.Output.secret(sensitive)
             __props__.__dict__["created_at"] = None
@@ -531,12 +636,14 @@ class MysteryboxV1Secret(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             metadata: pulumi.Input[Optional[Union['MysteryboxV1SecretMetadataArgs', 'MysteryboxV1SecretMetadataArgsDict', 'outputs.MysteryboxV1SecretMetadata']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             parent_id: pulumi.Input[Optional[_builtins.str]] = None,
             primary_version_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
             resource_version: pulumi.Input[Optional[_builtins.float]] = None,
             secret_version: pulumi.Input[Optional[Union['MysteryboxV1SecretSecretVersionArgs', 'MysteryboxV1SecretSecretVersionArgsDict', 'outputs.MysteryboxV1SecretSecretVersion']]] = None,
             sensitive: pulumi.Input[Optional[Union['MysteryboxV1SecretSensitiveArgs', 'MysteryboxV1SecretSensitiveArgsDict', 'outputs.MysteryboxV1SecretSensitive']]] = None,
@@ -555,6 +662,10 @@ class MysteryboxV1Secret(pulumi.CustomResource):
                
                   A string representing a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.SSS±HH:MM`
         :param pulumi.Input[_builtins.str] description: Description of the secret.
+        :param pulumi.Input[_builtins.str] kms_key_id: :
+               
+                  The KMS key to be used for encrypting the secret's payload. If not specified, the default KMS key will be used. This parameter must be
+                  specified only during create operations.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels_all: Effective labels sent to the API after merging provider <span pulumi-lang-nodejs="`defaultLabels`" pulumi-lang-dotnet="`DefaultLabels`" pulumi-lang-go="`defaultLabels`" pulumi-lang-python="`default_labels`" pulumi-lang-yaml="`defaultLabels`" pulumi-lang-java="`defaultLabels`" pulumi-lang-hcl="`default_labels`">`defaultLabels`</span> with resource <span pulumi-lang-nodejs="`labels`" pulumi-lang-dotnet="`Labels`" pulumi-lang-go="`labels`" pulumi-lang-python="`labels`" pulumi-lang-yaml="`labels`" pulumi-lang-java="`labels`" pulumi-lang-hcl="`labels`">`labels`</span>.
         :param pulumi.Input[Union['MysteryboxV1SecretMetadataArgs', 'MysteryboxV1SecretMetadataArgsDict', 'outputs.MysteryboxV1SecretMetadata']] metadata: :
@@ -562,15 +673,19 @@ class MysteryboxV1Secret(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
         :param pulumi.Input[_builtins.str] primary_version_id: Specifies the primary version of the secret to update its payload. This parameter should only be provided during update operations.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input[Union['MysteryboxV1SecretSecretVersionArgs', 'MysteryboxV1SecretSecretVersionArgsDict', 'outputs.MysteryboxV1SecretSecretVersion']] secret_version: :
                
                   Secret's version specification, defines the secret version, including its payload. This parameter must be specified only during create
@@ -589,18 +704,56 @@ class MysteryboxV1Secret(pulumi.CustomResource):
 
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["description"] = description
+        __props__.__dict__["kms_key_id"] = kms_key_id
         __props__.__dict__["labels"] = labels
         __props__.__dict__["labels_all"] = labels_all
         __props__.__dict__["metadata"] = metadata
         __props__.__dict__["name"] = name
         __props__.__dict__["parent_id"] = parent_id
         __props__.__dict__["primary_version_id"] = primary_version_id
+        __props__.__dict__["region"] = region
         __props__.__dict__["resource_version"] = resource_version
         __props__.__dict__["secret_version"] = secret_version
         __props__.__dict__["sensitive"] = sensitive
         __props__.__dict__["status"] = status
         __props__.__dict__["updated_at"] = updated_at
         return MysteryboxV1Secret(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            metadata: pulumi.Input[Optional[Union['MysteryboxV1SecretMetadataArgs', 'MysteryboxV1SecretMetadataArgsDict', 'outputs.MysteryboxV1SecretMetadata']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            primary_version_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_version: pulumi.Input[Optional[_builtins.float]] = None,
+            secret_version: pulumi.Input[Optional[Union['MysteryboxV1SecretSecretVersionArgs', 'MysteryboxV1SecretSecretVersionArgsDict', 'outputs.MysteryboxV1SecretSecretVersion']]] = None,
+            sensitive: pulumi.Input[Optional[Union['MysteryboxV1SecretSensitiveArgs', 'MysteryboxV1SecretSensitiveArgsDict', 'outputs.MysteryboxV1SecretSensitive']]] = None,
+            status: pulumi.Input[Optional[Union['MysteryboxV1SecretStatusArgs', 'MysteryboxV1SecretStatusArgsDict', 'outputs.MysteryboxV1SecretStatus']]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["createdAt"] = created_at
+        __props__["description"] = description
+        __props__["kmsKeyId"] = kms_key_id
+        __props__["labels"] = labels
+        __props__["labelsAll"] = labels_all
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["parentId"] = parent_id
+        __props__["primaryVersionId"] = primary_version_id
+        __props__["region"] = region
+        __props__["resourceVersion"] = resource_version
+        __props__["secretVersion"] = secret_version
+        __props__["sensitive"] = sensitive
+        __props__["status"] = status
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'nebius:index/mysteryboxV1Secret:MysteryboxV1Secret', id, __props__, opts or pulumi.ResourceOptions(), package_ref=_utilities.get_package())
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -621,6 +774,17 @@ class MysteryboxV1Secret(pulumi.CustomResource):
         Description of the secret.
         """
         return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="kmsKeyId")
+    def kms_key_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        :
+
+           The KMS key to be used for encrypting the secret's payload. If not specified, the default KMS key will be used. This parameter must be
+           specified only during create operations.
+        """
+        return pulumi.get(self, "kms_key_id")
 
     @_builtins.property
     @pulumi.getter
@@ -654,7 +818,7 @@ class MysteryboxV1Secret(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -675,6 +839,18 @@ class MysteryboxV1Secret(pulumi.CustomResource):
         return pulumi.get(self, "primary_version_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Output[_builtins.str]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Output[_builtins.float]:
         """
@@ -683,7 +859,6 @@ class MysteryboxV1Secret(pulumi.CustomResource):
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 
