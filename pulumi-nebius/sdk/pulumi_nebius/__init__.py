@@ -6,6 +6,7 @@ import builtins as _builtins
 from . import _utilities
 import typing
 # Export this package's modules as members:
+from .ai_v1_endpoint import *
 from .applications_v1alpha1_k8s_release import *
 from .billing_v1_pricing_policy import *
 from .capacity_v1_capacity_allowance import *
@@ -17,6 +18,7 @@ from .compute_v1_instance import *
 from .compute_v1_nvl_instance_group import *
 from .dns_v1_record import *
 from .dns_v1_zone import *
+from .get_ai_v1_endpoint import *
 from .get_applications_v1alpha1_k8s_release import *
 from .get_billing_v1_pricing_policy import *
 from .get_capacity_v1_capacity_allowance import *
@@ -47,6 +49,7 @@ from .get_iam_v2_project import *
 from .get_iam_v2_tenant import *
 from .get_kms_v1_asymmetric_key import *
 from .get_kms_v1_symmetric_key import *
+from .get_logging_v1_stream import *
 from .get_mk8s_v1_cluster import *
 from .get_mk8s_v1_node_group import *
 from .get_mk8s_v1alpha1_cluster import *
@@ -59,12 +62,17 @@ from .get_mysterybox_v1_secret_version import *
 from .get_parent_id import *
 from .get_quotas_v1_quota_allowance import *
 from .get_registry_v1_registry import *
+from .get_secretstash_v1_secret import *
+from .get_secretstash_v1_secret_payload_entry import *
+from .get_secretstash_v1_secret_version import *
 from .get_storage_v1_bucket import *
 from .get_storage_v1_inventory import *
+from .get_storage_v1_smart_cache import *
 from .get_storage_v1_transfer import *
 from .get_storage_v1alpha1_transfer import *
 from .get_tunnel_v1_tunnel import *
 from .get_vpc_v1_allocation import *
+from .get_vpc_v1_default_network import *
 from .get_vpc_v1_network import *
 from .get_vpc_v1_pool import *
 from .get_vpc_v1_route import *
@@ -91,6 +99,7 @@ from .iam_v2_access_key import *
 from .iam_v2_project import *
 from .kms_v1_asymmetric_key import *
 from .kms_v1_symmetric_key import *
+from .logging_v1_stream import *
 from .mk8s_v1_cluster import *
 from .mk8s_v1_node_group import *
 from .mk8s_v1alpha1_cluster import *
@@ -102,8 +111,11 @@ from .mysterybox_v1_secret_version import *
 from .provider import *
 from .quotas_v1_quota_allowance import *
 from .registry_v1_registry import *
+from .secretstash_v1_secret import *
+from .secretstash_v1_secret_version import *
 from .storage_v1_bucket import *
 from .storage_v1_inventory import *
+from .storage_v1_smart_cache import *
 from .storage_v1_transfer import *
 from .storage_v1alpha1_transfer import *
 from .tunnel_v1_tunnel import *
@@ -129,6 +141,14 @@ else:
 _utilities.register(
     resource_modules="""
 [
+ {
+  "pkg": "nebius",
+  "mod": "index/aiV1Endpoint",
+  "fqn": "pulumi_nebius",
+  "classes": {
+   "nebius:index/aiV1Endpoint:AiV1Endpoint": "AiV1Endpoint"
+  }
+ },
  {
   "pkg": "nebius",
   "mod": "index/applicationsV1alpha1K8sRelease",
@@ -331,6 +351,14 @@ _utilities.register(
  },
  {
   "pkg": "nebius",
+  "mod": "index/loggingV1Stream",
+  "fqn": "pulumi_nebius",
+  "classes": {
+   "nebius:index/loggingV1Stream:LoggingV1Stream": "LoggingV1Stream"
+  }
+ },
+ {
+  "pkg": "nebius",
   "mod": "index/mk8sV1Cluster",
   "fqn": "pulumi_nebius",
   "classes": {
@@ -411,6 +439,22 @@ _utilities.register(
  },
  {
   "pkg": "nebius",
+  "mod": "index/secretstashV1Secret",
+  "fqn": "pulumi_nebius",
+  "classes": {
+   "nebius:index/secretstashV1Secret:SecretstashV1Secret": "SecretstashV1Secret"
+  }
+ },
+ {
+  "pkg": "nebius",
+  "mod": "index/secretstashV1SecretVersion",
+  "fqn": "pulumi_nebius",
+  "classes": {
+   "nebius:index/secretstashV1SecretVersion:SecretstashV1SecretVersion": "SecretstashV1SecretVersion"
+  }
+ },
+ {
+  "pkg": "nebius",
   "mod": "index/storageV1Bucket",
   "fqn": "pulumi_nebius",
   "classes": {
@@ -423,6 +467,14 @@ _utilities.register(
   "fqn": "pulumi_nebius",
   "classes": {
    "nebius:index/storageV1Inventory:StorageV1Inventory": "StorageV1Inventory"
+  }
+ },
+ {
+  "pkg": "nebius",
+  "mod": "index/storageV1SmartCache",
+  "fqn": "pulumi_nebius",
+  "classes": {
+   "nebius:index/storageV1SmartCache:StorageV1SmartCache": "StorageV1SmartCache"
   }
  },
  {

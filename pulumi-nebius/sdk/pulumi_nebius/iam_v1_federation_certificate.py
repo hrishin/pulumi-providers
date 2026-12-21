@@ -26,7 +26,8 @@ class IamV1FederationCertificateArgs:
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional['IamV1FederationCertificateMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 parent_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a IamV1FederationCertificate resource.
 
@@ -36,8 +37,13 @@ class IamV1FederationCertificateArgs:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         """
         if data is not None:
             pulumi.set(__self__, "data", data)
@@ -51,6 +57,8 @@ class IamV1FederationCertificateArgs:
             pulumi.set(__self__, "name", name)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
 
     @_builtins.property
     @pulumi.getter
@@ -102,7 +110,7 @@ class IamV1FederationCertificateArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -122,6 +130,22 @@ class IamV1FederationCertificateArgs:
     def parent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_id", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
 
 @pulumi.input_type
 class _IamV1FederationCertificateState:
@@ -134,6 +158,7 @@ class _IamV1FederationCertificateState:
                  metadata: pulumi.Input[Optional['IamV1FederationCertificateMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_version: pulumi.Input[Optional[_builtins.float]] = None,
                  status: pulumi.Input[Optional['IamV1FederationCertificateStatusArgs']] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None):
@@ -152,14 +177,18 @@ class _IamV1FederationCertificateState:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input[_builtins.str] updated_at: :
                
                   Timestamp indicating when the resource was last updated.
@@ -182,6 +211,8 @@ class _IamV1FederationCertificateState:
             pulumi.set(__self__, "name", name)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if resource_version is not None:
             pulumi.set(__self__, "resource_version", resource_version)
         if status is not None:
@@ -267,7 +298,7 @@ class _IamV1FederationCertificateState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -288,6 +319,22 @@ class _IamV1FederationCertificateState:
         pulumi.set(self, "parent_id", value)
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
@@ -296,7 +343,6 @@ class _IamV1FederationCertificateState:
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 
@@ -342,6 +388,7 @@ class IamV1FederationCertificate(pulumi.CustomResource):
                  metadata: pulumi.Input[Optional[Union['IamV1FederationCertificateMetadataArgs', 'IamV1FederationCertificateMetadataArgsDict', 'outputs.IamV1FederationCertificateMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Create a IamV1FederationCertificate resource with the given unique name, props, and options.
@@ -354,8 +401,13 @@ class IamV1FederationCertificate(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         """
         ...
     @overload
@@ -387,6 +439,7 @@ class IamV1FederationCertificate(pulumi.CustomResource):
                  metadata: pulumi.Input[Optional[Union['IamV1FederationCertificateMetadataArgs', 'IamV1FederationCertificateMetadataArgsDict', 'outputs.IamV1FederationCertificateMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -402,6 +455,7 @@ class IamV1FederationCertificate(pulumi.CustomResource):
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["name"] = name
             __props__.__dict__["parent_id"] = parent_id
+            __props__.__dict__["region"] = region
             __props__.__dict__["created_at"] = None
             __props__.__dict__["labels_all"] = None
             __props__.__dict__["resource_version"] = None
@@ -426,6 +480,7 @@ class IamV1FederationCertificate(pulumi.CustomResource):
             metadata: pulumi.Input[Optional[Union['IamV1FederationCertificateMetadataArgs', 'IamV1FederationCertificateMetadataArgsDict', 'outputs.IamV1FederationCertificateMetadata']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
             resource_version: pulumi.Input[Optional[_builtins.float]] = None,
             status: pulumi.Input[Optional[Union['IamV1FederationCertificateStatusArgs', 'IamV1FederationCertificateStatusArgsDict', 'outputs.IamV1FederationCertificateStatus']]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'IamV1FederationCertificate':
@@ -448,14 +503,18 @@ class IamV1FederationCertificate(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input[_builtins.str] updated_at: :
                
                   Timestamp indicating when the resource was last updated.
@@ -474,10 +533,41 @@ class IamV1FederationCertificate(pulumi.CustomResource):
         __props__.__dict__["metadata"] = metadata
         __props__.__dict__["name"] = name
         __props__.__dict__["parent_id"] = parent_id
+        __props__.__dict__["region"] = region
         __props__.__dict__["resource_version"] = resource_version
         __props__.__dict__["status"] = status
         __props__.__dict__["updated_at"] = updated_at
         return IamV1FederationCertificate(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            data: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            metadata: pulumi.Input[Optional[Union['IamV1FederationCertificateMetadataArgs', 'IamV1FederationCertificateMetadataArgsDict', 'outputs.IamV1FederationCertificateMetadata']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_version: pulumi.Input[Optional[_builtins.float]] = None,
+            status: pulumi.Input[Optional[Union['IamV1FederationCertificateStatusArgs', 'IamV1FederationCertificateStatusArgsDict', 'outputs.IamV1FederationCertificateStatus']]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["createdAt"] = created_at
+        __props__["data"] = data
+        __props__["description"] = description
+        __props__["labels"] = labels
+        __props__["labelsAll"] = labels_all
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["parentId"] = parent_id
+        __props__["region"] = region
+        __props__["resourceVersion"] = resource_version
+        __props__["status"] = status
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'nebius:index/iamV1FederationCertificate:IamV1FederationCertificate', id, __props__, opts or pulumi.ResourceOptions(), package_ref=_utilities.get_package())
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -533,7 +623,7 @@ class IamV1FederationCertificate(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -546,6 +636,18 @@ class IamV1FederationCertificate(pulumi.CustomResource):
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Output[_builtins.str]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Output[_builtins.float]:
         """
@@ -554,7 +656,6 @@ class IamV1FederationCertificate(pulumi.CustomResource):
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 

@@ -23,10 +23,12 @@ class KmsV1SymmetricKeyArgs:
     def __init__(__self__, *,
                  algorithm: pulumi.Input[_builtins.str],
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_material_provisioning: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional['KmsV1SymmetricKeyMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  rotation_period: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a KmsV1SymmetricKey resource.
@@ -48,23 +50,45 @@ class KmsV1SymmetricKeyArgs:
                
                   - `AES_256` - AES algorithm with 256-bit keys.
         :param pulumi.Input[_builtins.str] description: Description of the key.
+        :param pulumi.Input[_builtins.str] key_material_provisioning: :
+               
+                  Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+                  Imported keys start in PENDING_IMPORT and rotate only through material import.
+                  Cannot be updated.
+               
+               #### Supported values
+               
+                  Source of the cryptographic material in a KMS key.
+                  Possible values:
+               
+                  - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+                  - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+                  - `IMPORTED` - The customer imports externally generated key material.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input['KmsV1SymmetricKeyMetadataArgs'] metadata: :
                
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.str] rotation_period: :
                
                   Key rotation period.
+                  Omit this field for imported keys.
                
                   Duration as a string: possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as <span pulumi-lang-nodejs="`300ms`" pulumi-lang-dotnet="`300ms`" pulumi-lang-go="`300ms`" pulumi-lang-python="`300ms`" pulumi-lang-yaml="`300ms`" pulumi-lang-java="`300ms`" pulumi-lang-hcl="`300ms`">`300ms`</span>, `-1.5h` or <span pulumi-lang-nodejs="`2h45m`" pulumi-lang-dotnet="`2h45m`" pulumi-lang-go="`2h45m`" pulumi-lang-python="`2h45m`" pulumi-lang-yaml="`2h45m`" pulumi-lang-java="`2h45m`" pulumi-lang-hcl="`2h45m`">`2h45m`</span>. Valid time units are <span pulumi-lang-nodejs="`ns`" pulumi-lang-dotnet="`Ns`" pulumi-lang-go="`ns`" pulumi-lang-python="`ns`" pulumi-lang-yaml="`ns`" pulumi-lang-java="`ns`" pulumi-lang-hcl="`ns`">`ns`</span>, <span pulumi-lang-nodejs="`us`" pulumi-lang-dotnet="`Us`" pulumi-lang-go="`us`" pulumi-lang-python="`us`" pulumi-lang-yaml="`us`" pulumi-lang-java="`us`" pulumi-lang-hcl="`us`">`us`</span> (or `µs`), <span pulumi-lang-nodejs="`ms`" pulumi-lang-dotnet="`Ms`" pulumi-lang-go="`ms`" pulumi-lang-python="`ms`" pulumi-lang-yaml="`ms`" pulumi-lang-java="`ms`" pulumi-lang-hcl="`ms`">`ms`</span>, <span pulumi-lang-nodejs="`s`" pulumi-lang-dotnet="`S`" pulumi-lang-go="`s`" pulumi-lang-python="`s`" pulumi-lang-yaml="`s`" pulumi-lang-java="`s`" pulumi-lang-hcl="`s`">`s`</span>, <span pulumi-lang-nodejs="`m`" pulumi-lang-dotnet="`M`" pulumi-lang-go="`m`" pulumi-lang-python="`m`" pulumi-lang-yaml="`m`" pulumi-lang-java="`m`" pulumi-lang-hcl="`m`">`m`</span>, <span pulumi-lang-nodejs="`h`" pulumi-lang-dotnet="`H`" pulumi-lang-go="`h`" pulumi-lang-python="`h`" pulumi-lang-yaml="`h`" pulumi-lang-java="`h`" pulumi-lang-hcl="`h`">`h`</span>, <span pulumi-lang-nodejs="`d`" pulumi-lang-dotnet="`D`" pulumi-lang-go="`d`" pulumi-lang-python="`d`" pulumi-lang-yaml="`d`" pulumi-lang-java="`d`" pulumi-lang-hcl="`d`">`d`</span>.
         """
         pulumi.set(__self__, "algorithm", algorithm)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if key_material_provisioning is not None:
+            pulumi.set(__self__, "key_material_provisioning", key_material_provisioning)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
         if metadata is not None:
@@ -73,6 +97,8 @@ class KmsV1SymmetricKeyArgs:
             pulumi.set(__self__, "name", name)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if rotation_period is not None:
             pulumi.set(__self__, "rotation_period", rotation_period)
 
@@ -116,6 +142,31 @@ class KmsV1SymmetricKeyArgs:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="keyMaterialProvisioning")
+    def key_material_provisioning(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+           Imported keys start in PENDING_IMPORT and rotate only through material import.
+           Cannot be updated.
+
+        #### Supported values
+
+           Source of the cryptographic material in a KMS key.
+           Possible values:
+
+           - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+           - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+           - `IMPORTED` - The customer imports externally generated key material.
+        """
+        return pulumi.get(self, "key_material_provisioning")
+
+    @key_material_provisioning.setter
+    def key_material_provisioning(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_material_provisioning", value)
+
+    @_builtins.property
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -147,7 +198,7 @@ class KmsV1SymmetricKeyArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -168,12 +219,29 @@ class KmsV1SymmetricKeyArgs:
         pulumi.set(self, "parent_id", value)
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
     @pulumi.getter(name="rotationPeriod")
     def rotation_period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         :
 
            Key rotation period.
+           Omit this field for imported keys.
 
            Duration as a string: possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as <span pulumi-lang-nodejs="`300ms`" pulumi-lang-dotnet="`300ms`" pulumi-lang-go="`300ms`" pulumi-lang-python="`300ms`" pulumi-lang-yaml="`300ms`" pulumi-lang-java="`300ms`" pulumi-lang-hcl="`300ms`">`300ms`</span>, `-1.5h` or <span pulumi-lang-nodejs="`2h45m`" pulumi-lang-dotnet="`2h45m`" pulumi-lang-go="`2h45m`" pulumi-lang-python="`2h45m`" pulumi-lang-yaml="`2h45m`" pulumi-lang-java="`2h45m`" pulumi-lang-hcl="`2h45m`">`2h45m`</span>. Valid time units are <span pulumi-lang-nodejs="`ns`" pulumi-lang-dotnet="`Ns`" pulumi-lang-go="`ns`" pulumi-lang-python="`ns`" pulumi-lang-yaml="`ns`" pulumi-lang-java="`ns`" pulumi-lang-hcl="`ns`">`ns`</span>, <span pulumi-lang-nodejs="`us`" pulumi-lang-dotnet="`Us`" pulumi-lang-go="`us`" pulumi-lang-python="`us`" pulumi-lang-yaml="`us`" pulumi-lang-java="`us`" pulumi-lang-hcl="`us`">`us`</span> (or `µs`), <span pulumi-lang-nodejs="`ms`" pulumi-lang-dotnet="`Ms`" pulumi-lang-go="`ms`" pulumi-lang-python="`ms`" pulumi-lang-yaml="`ms`" pulumi-lang-java="`ms`" pulumi-lang-hcl="`ms`">`ms`</span>, <span pulumi-lang-nodejs="`s`" pulumi-lang-dotnet="`S`" pulumi-lang-go="`s`" pulumi-lang-python="`s`" pulumi-lang-yaml="`s`" pulumi-lang-java="`s`" pulumi-lang-hcl="`s`">`s`</span>, <span pulumi-lang-nodejs="`m`" pulumi-lang-dotnet="`M`" pulumi-lang-go="`m`" pulumi-lang-python="`m`" pulumi-lang-yaml="`m`" pulumi-lang-java="`m`" pulumi-lang-hcl="`m`">`m`</span>, <span pulumi-lang-nodejs="`h`" pulumi-lang-dotnet="`H`" pulumi-lang-go="`h`" pulumi-lang-python="`h`" pulumi-lang-yaml="`h`" pulumi-lang-java="`h`" pulumi-lang-hcl="`h`">`h`</span>, <span pulumi-lang-nodejs="`d`" pulumi-lang-dotnet="`D`" pulumi-lang-go="`d`" pulumi-lang-python="`d`" pulumi-lang-yaml="`d`" pulumi-lang-java="`d`" pulumi-lang-hcl="`d`">`d`</span>.
         """
@@ -190,11 +258,13 @@ class _KmsV1SymmetricKeyState:
                  algorithm: pulumi.Input[Optional[_builtins.str]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_material_provisioning: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional['KmsV1SymmetricKeyMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_version: pulumi.Input[Optional[_builtins.float]] = None,
                  rotation_period: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional['KmsV1SymmetricKeyStatusArgs']] = None,
@@ -224,6 +294,20 @@ class _KmsV1SymmetricKeyState:
                
                   A string representing a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.SSS±HH:MM`
         :param pulumi.Input[_builtins.str] description: Description of the key.
+        :param pulumi.Input[_builtins.str] key_material_provisioning: :
+               
+                  Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+                  Imported keys start in PENDING_IMPORT and rotate only through material import.
+                  Cannot be updated.
+               
+               #### Supported values
+               
+                  Source of the cryptographic material in a KMS key.
+                  Possible values:
+               
+                  - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+                  - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+                  - `IMPORTED` - The customer imports externally generated key material.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels_all: Effective labels sent to the API after merging provider <span pulumi-lang-nodejs="`defaultLabels`" pulumi-lang-dotnet="`DefaultLabels`" pulumi-lang-go="`defaultLabels`" pulumi-lang-python="`default_labels`" pulumi-lang-yaml="`defaultLabels`" pulumi-lang-java="`defaultLabels`" pulumi-lang-hcl="`default_labels`">`defaultLabels`</span> with resource <span pulumi-lang-nodejs="`labels`" pulumi-lang-dotnet="`Labels`" pulumi-lang-go="`labels`" pulumi-lang-python="`labels`" pulumi-lang-yaml="`labels`" pulumi-lang-java="`labels`" pulumi-lang-hcl="`labels`">`labels`</span>.
         :param pulumi.Input['KmsV1SymmetricKeyMetadataArgs'] metadata: :
@@ -231,17 +315,22 @@ class _KmsV1SymmetricKeyState:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input[_builtins.str] rotation_period: :
                
                   Key rotation period.
+                  Omit this field for imported keys.
                
                   Duration as a string: possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as <span pulumi-lang-nodejs="`300ms`" pulumi-lang-dotnet="`300ms`" pulumi-lang-go="`300ms`" pulumi-lang-python="`300ms`" pulumi-lang-yaml="`300ms`" pulumi-lang-java="`300ms`" pulumi-lang-hcl="`300ms`">`300ms`</span>, `-1.5h` or <span pulumi-lang-nodejs="`2h45m`" pulumi-lang-dotnet="`2h45m`" pulumi-lang-go="`2h45m`" pulumi-lang-python="`2h45m`" pulumi-lang-yaml="`2h45m`" pulumi-lang-java="`2h45m`" pulumi-lang-hcl="`2h45m`">`2h45m`</span>. Valid time units are <span pulumi-lang-nodejs="`ns`" pulumi-lang-dotnet="`Ns`" pulumi-lang-go="`ns`" pulumi-lang-python="`ns`" pulumi-lang-yaml="`ns`" pulumi-lang-java="`ns`" pulumi-lang-hcl="`ns`">`ns`</span>, <span pulumi-lang-nodejs="`us`" pulumi-lang-dotnet="`Us`" pulumi-lang-go="`us`" pulumi-lang-python="`us`" pulumi-lang-yaml="`us`" pulumi-lang-java="`us`" pulumi-lang-hcl="`us`">`us`</span> (or `µs`), <span pulumi-lang-nodejs="`ms`" pulumi-lang-dotnet="`Ms`" pulumi-lang-go="`ms`" pulumi-lang-python="`ms`" pulumi-lang-yaml="`ms`" pulumi-lang-java="`ms`" pulumi-lang-hcl="`ms`">`ms`</span>, <span pulumi-lang-nodejs="`s`" pulumi-lang-dotnet="`S`" pulumi-lang-go="`s`" pulumi-lang-python="`s`" pulumi-lang-yaml="`s`" pulumi-lang-java="`s`" pulumi-lang-hcl="`s`">`s`</span>, <span pulumi-lang-nodejs="`m`" pulumi-lang-dotnet="`M`" pulumi-lang-go="`m`" pulumi-lang-python="`m`" pulumi-lang-yaml="`m`" pulumi-lang-java="`m`" pulumi-lang-hcl="`m`">`m`</span>, <span pulumi-lang-nodejs="`h`" pulumi-lang-dotnet="`H`" pulumi-lang-go="`h`" pulumi-lang-python="`h`" pulumi-lang-yaml="`h`" pulumi-lang-java="`h`" pulumi-lang-hcl="`h`">`h`</span>, <span pulumi-lang-nodejs="`d`" pulumi-lang-dotnet="`D`" pulumi-lang-go="`d`" pulumi-lang-python="`d`" pulumi-lang-yaml="`d`" pulumi-lang-java="`d`" pulumi-lang-hcl="`d`">`d`</span>.
         :param pulumi.Input['KmsV1SymmetricKeyStatusArgs'] status: The current status of the symmetric key.
@@ -257,6 +346,8 @@ class _KmsV1SymmetricKeyState:
             pulumi.set(__self__, "created_at", created_at)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if key_material_provisioning is not None:
+            pulumi.set(__self__, "key_material_provisioning", key_material_provisioning)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
         if labels_all is not None:
@@ -267,6 +358,8 @@ class _KmsV1SymmetricKeyState:
             pulumi.set(__self__, "name", name)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if resource_version is not None:
             pulumi.set(__self__, "resource_version", resource_version)
         if rotation_period is not None:
@@ -332,6 +425,31 @@ class _KmsV1SymmetricKeyState:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="keyMaterialProvisioning")
+    def key_material_provisioning(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+           Imported keys start in PENDING_IMPORT and rotate only through material import.
+           Cannot be updated.
+
+        #### Supported values
+
+           Source of the cryptographic material in a KMS key.
+           Possible values:
+
+           - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+           - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+           - `IMPORTED` - The customer imports externally generated key material.
+        """
+        return pulumi.get(self, "key_material_provisioning")
+
+    @key_material_provisioning.setter
+    def key_material_provisioning(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_material_provisioning", value)
+
+    @_builtins.property
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -375,7 +493,7 @@ class _KmsV1SymmetricKeyState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -396,6 +514,22 @@ class _KmsV1SymmetricKeyState:
         pulumi.set(self, "parent_id", value)
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
@@ -404,7 +538,6 @@ class _KmsV1SymmetricKeyState:
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 
@@ -419,6 +552,7 @@ class _KmsV1SymmetricKeyState:
         :
 
            Key rotation period.
+           Omit this field for imported keys.
 
            Duration as a string: possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as <span pulumi-lang-nodejs="`300ms`" pulumi-lang-dotnet="`300ms`" pulumi-lang-go="`300ms`" pulumi-lang-python="`300ms`" pulumi-lang-yaml="`300ms`" pulumi-lang-java="`300ms`" pulumi-lang-hcl="`300ms`">`300ms`</span>, `-1.5h` or <span pulumi-lang-nodejs="`2h45m`" pulumi-lang-dotnet="`2h45m`" pulumi-lang-go="`2h45m`" pulumi-lang-python="`2h45m`" pulumi-lang-yaml="`2h45m`" pulumi-lang-java="`2h45m`" pulumi-lang-hcl="`2h45m`">`2h45m`</span>. Valid time units are <span pulumi-lang-nodejs="`ns`" pulumi-lang-dotnet="`Ns`" pulumi-lang-go="`ns`" pulumi-lang-python="`ns`" pulumi-lang-yaml="`ns`" pulumi-lang-java="`ns`" pulumi-lang-hcl="`ns`">`ns`</span>, <span pulumi-lang-nodejs="`us`" pulumi-lang-dotnet="`Us`" pulumi-lang-go="`us`" pulumi-lang-python="`us`" pulumi-lang-yaml="`us`" pulumi-lang-java="`us`" pulumi-lang-hcl="`us`">`us`</span> (or `µs`), <span pulumi-lang-nodejs="`ms`" pulumi-lang-dotnet="`Ms`" pulumi-lang-go="`ms`" pulumi-lang-python="`ms`" pulumi-lang-yaml="`ms`" pulumi-lang-java="`ms`" pulumi-lang-hcl="`ms`">`ms`</span>, <span pulumi-lang-nodejs="`s`" pulumi-lang-dotnet="`S`" pulumi-lang-go="`s`" pulumi-lang-python="`s`" pulumi-lang-yaml="`s`" pulumi-lang-java="`s`" pulumi-lang-hcl="`s`">`s`</span>, <span pulumi-lang-nodejs="`m`" pulumi-lang-dotnet="`M`" pulumi-lang-go="`m`" pulumi-lang-python="`m`" pulumi-lang-yaml="`m`" pulumi-lang-java="`m`" pulumi-lang-hcl="`m`">`m`</span>, <span pulumi-lang-nodejs="`h`" pulumi-lang-dotnet="`H`" pulumi-lang-go="`h`" pulumi-lang-python="`h`" pulumi-lang-yaml="`h`" pulumi-lang-java="`h`" pulumi-lang-hcl="`h`">`h`</span>, <span pulumi-lang-nodejs="`d`" pulumi-lang-dotnet="`D`" pulumi-lang-go="`d`" pulumi-lang-python="`d`" pulumi-lang-yaml="`d`" pulumi-lang-java="`d`" pulumi-lang-hcl="`d`">`d`</span>.
         """
@@ -465,10 +599,12 @@ class KmsV1SymmetricKey(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  algorithm: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_material_provisioning: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional[Union['KmsV1SymmetricKeyMetadataArgs', 'KmsV1SymmetricKeyMetadataArgsDict', 'outputs.KmsV1SymmetricKeyMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  rotation_period: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -493,17 +629,37 @@ class KmsV1SymmetricKey(pulumi.CustomResource):
                
                   - `AES_256` - AES algorithm with 256-bit keys.
         :param pulumi.Input[_builtins.str] description: Description of the key.
+        :param pulumi.Input[_builtins.str] key_material_provisioning: :
+               
+                  Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+                  Imported keys start in PENDING_IMPORT and rotate only through material import.
+                  Cannot be updated.
+               
+               #### Supported values
+               
+                  Source of the cryptographic material in a KMS key.
+                  Possible values:
+               
+                  - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+                  - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+                  - `IMPORTED` - The customer imports externally generated key material.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Union['KmsV1SymmetricKeyMetadataArgs', 'KmsV1SymmetricKeyMetadataArgsDict', 'outputs.KmsV1SymmetricKeyMetadata']] metadata: :
                
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.str] rotation_period: :
                
                   Key rotation period.
+                  Omit this field for imported keys.
                
                   Duration as a string: possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as <span pulumi-lang-nodejs="`300ms`" pulumi-lang-dotnet="`300ms`" pulumi-lang-go="`300ms`" pulumi-lang-python="`300ms`" pulumi-lang-yaml="`300ms`" pulumi-lang-java="`300ms`" pulumi-lang-hcl="`300ms`">`300ms`</span>, `-1.5h` or <span pulumi-lang-nodejs="`2h45m`" pulumi-lang-dotnet="`2h45m`" pulumi-lang-go="`2h45m`" pulumi-lang-python="`2h45m`" pulumi-lang-yaml="`2h45m`" pulumi-lang-java="`2h45m`" pulumi-lang-hcl="`2h45m`">`2h45m`</span>. Valid time units are <span pulumi-lang-nodejs="`ns`" pulumi-lang-dotnet="`Ns`" pulumi-lang-go="`ns`" pulumi-lang-python="`ns`" pulumi-lang-yaml="`ns`" pulumi-lang-java="`ns`" pulumi-lang-hcl="`ns`">`ns`</span>, <span pulumi-lang-nodejs="`us`" pulumi-lang-dotnet="`Us`" pulumi-lang-go="`us`" pulumi-lang-python="`us`" pulumi-lang-yaml="`us`" pulumi-lang-java="`us`" pulumi-lang-hcl="`us`">`us`</span> (or `µs`), <span pulumi-lang-nodejs="`ms`" pulumi-lang-dotnet="`Ms`" pulumi-lang-go="`ms`" pulumi-lang-python="`ms`" pulumi-lang-yaml="`ms`" pulumi-lang-java="`ms`" pulumi-lang-hcl="`ms`">`ms`</span>, <span pulumi-lang-nodejs="`s`" pulumi-lang-dotnet="`S`" pulumi-lang-go="`s`" pulumi-lang-python="`s`" pulumi-lang-yaml="`s`" pulumi-lang-java="`s`" pulumi-lang-hcl="`s`">`s`</span>, <span pulumi-lang-nodejs="`m`" pulumi-lang-dotnet="`M`" pulumi-lang-go="`m`" pulumi-lang-python="`m`" pulumi-lang-yaml="`m`" pulumi-lang-java="`m`" pulumi-lang-hcl="`m`">`m`</span>, <span pulumi-lang-nodejs="`h`" pulumi-lang-dotnet="`H`" pulumi-lang-go="`h`" pulumi-lang-python="`h`" pulumi-lang-yaml="`h`" pulumi-lang-java="`h`" pulumi-lang-hcl="`h`">`h`</span>, <span pulumi-lang-nodejs="`d`" pulumi-lang-dotnet="`D`" pulumi-lang-go="`d`" pulumi-lang-python="`d`" pulumi-lang-yaml="`d`" pulumi-lang-java="`d`" pulumi-lang-hcl="`d`">`d`</span>.
         """
@@ -533,10 +689,12 @@ class KmsV1SymmetricKey(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  algorithm: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_material_provisioning: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional[Union['KmsV1SymmetricKeyMetadataArgs', 'KmsV1SymmetricKeyMetadataArgsDict', 'outputs.KmsV1SymmetricKeyMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  rotation_period: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -551,10 +709,12 @@ class KmsV1SymmetricKey(pulumi.CustomResource):
                 raise TypeError("Missing required property 'algorithm'")
             __props__.__dict__["algorithm"] = algorithm
             __props__.__dict__["description"] = description
+            __props__.__dict__["key_material_provisioning"] = key_material_provisioning
             __props__.__dict__["labels"] = labels
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["name"] = name
             __props__.__dict__["parent_id"] = parent_id
+            __props__.__dict__["region"] = region
             __props__.__dict__["rotation_period"] = rotation_period
             __props__.__dict__["created_at"] = None
             __props__.__dict__["labels_all"] = None
@@ -575,11 +735,13 @@ class KmsV1SymmetricKey(pulumi.CustomResource):
             algorithm: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            key_material_provisioning: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             metadata: pulumi.Input[Optional[Union['KmsV1SymmetricKeyMetadataArgs', 'KmsV1SymmetricKeyMetadataArgsDict', 'outputs.KmsV1SymmetricKeyMetadata']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
             resource_version: pulumi.Input[Optional[_builtins.float]] = None,
             rotation_period: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[Union['KmsV1SymmetricKeyStatusArgs', 'KmsV1SymmetricKeyStatusArgsDict', 'outputs.KmsV1SymmetricKeyStatus']]] = None,
@@ -613,6 +775,20 @@ class KmsV1SymmetricKey(pulumi.CustomResource):
                
                   A string representing a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.SSS±HH:MM`
         :param pulumi.Input[_builtins.str] description: Description of the key.
+        :param pulumi.Input[_builtins.str] key_material_provisioning: :
+               
+                  Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+                  Imported keys start in PENDING_IMPORT and rotate only through material import.
+                  Cannot be updated.
+               
+               #### Supported values
+               
+                  Source of the cryptographic material in a KMS key.
+                  Possible values:
+               
+                  - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+                  - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+                  - `IMPORTED` - The customer imports externally generated key material.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels_all: Effective labels sent to the API after merging provider <span pulumi-lang-nodejs="`defaultLabels`" pulumi-lang-dotnet="`DefaultLabels`" pulumi-lang-go="`defaultLabels`" pulumi-lang-python="`default_labels`" pulumi-lang-yaml="`defaultLabels`" pulumi-lang-java="`defaultLabels`" pulumi-lang-hcl="`default_labels`">`defaultLabels`</span> with resource <span pulumi-lang-nodejs="`labels`" pulumi-lang-dotnet="`Labels`" pulumi-lang-go="`labels`" pulumi-lang-python="`labels`" pulumi-lang-yaml="`labels`" pulumi-lang-java="`labels`" pulumi-lang-hcl="`labels`">`labels`</span>.
         :param pulumi.Input[Union['KmsV1SymmetricKeyMetadataArgs', 'KmsV1SymmetricKeyMetadataArgsDict', 'outputs.KmsV1SymmetricKeyMetadata']] metadata: :
@@ -620,17 +796,22 @@ class KmsV1SymmetricKey(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input[_builtins.str] rotation_period: :
                
                   Key rotation period.
+                  Omit this field for imported keys.
                
                   Duration as a string: possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as <span pulumi-lang-nodejs="`300ms`" pulumi-lang-dotnet="`300ms`" pulumi-lang-go="`300ms`" pulumi-lang-python="`300ms`" pulumi-lang-yaml="`300ms`" pulumi-lang-java="`300ms`" pulumi-lang-hcl="`300ms`">`300ms`</span>, `-1.5h` or <span pulumi-lang-nodejs="`2h45m`" pulumi-lang-dotnet="`2h45m`" pulumi-lang-go="`2h45m`" pulumi-lang-python="`2h45m`" pulumi-lang-yaml="`2h45m`" pulumi-lang-java="`2h45m`" pulumi-lang-hcl="`2h45m`">`2h45m`</span>. Valid time units are <span pulumi-lang-nodejs="`ns`" pulumi-lang-dotnet="`Ns`" pulumi-lang-go="`ns`" pulumi-lang-python="`ns`" pulumi-lang-yaml="`ns`" pulumi-lang-java="`ns`" pulumi-lang-hcl="`ns`">`ns`</span>, <span pulumi-lang-nodejs="`us`" pulumi-lang-dotnet="`Us`" pulumi-lang-go="`us`" pulumi-lang-python="`us`" pulumi-lang-yaml="`us`" pulumi-lang-java="`us`" pulumi-lang-hcl="`us`">`us`</span> (or `µs`), <span pulumi-lang-nodejs="`ms`" pulumi-lang-dotnet="`Ms`" pulumi-lang-go="`ms`" pulumi-lang-python="`ms`" pulumi-lang-yaml="`ms`" pulumi-lang-java="`ms`" pulumi-lang-hcl="`ms`">`ms`</span>, <span pulumi-lang-nodejs="`s`" pulumi-lang-dotnet="`S`" pulumi-lang-go="`s`" pulumi-lang-python="`s`" pulumi-lang-yaml="`s`" pulumi-lang-java="`s`" pulumi-lang-hcl="`s`">`s`</span>, <span pulumi-lang-nodejs="`m`" pulumi-lang-dotnet="`M`" pulumi-lang-go="`m`" pulumi-lang-python="`m`" pulumi-lang-yaml="`m`" pulumi-lang-java="`m`" pulumi-lang-hcl="`m`">`m`</span>, <span pulumi-lang-nodejs="`h`" pulumi-lang-dotnet="`H`" pulumi-lang-go="`h`" pulumi-lang-python="`h`" pulumi-lang-yaml="`h`" pulumi-lang-java="`h`" pulumi-lang-hcl="`h`">`h`</span>, <span pulumi-lang-nodejs="`d`" pulumi-lang-dotnet="`D`" pulumi-lang-go="`d`" pulumi-lang-python="`d`" pulumi-lang-yaml="`d`" pulumi-lang-java="`d`" pulumi-lang-hcl="`d`">`d`</span>.
         :param pulumi.Input[Union['KmsV1SymmetricKeyStatusArgs', 'KmsV1SymmetricKeyStatusArgsDict', 'outputs.KmsV1SymmetricKeyStatus']] status: The current status of the symmetric key.
@@ -647,16 +828,52 @@ class KmsV1SymmetricKey(pulumi.CustomResource):
         __props__.__dict__["algorithm"] = algorithm
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["description"] = description
+        __props__.__dict__["key_material_provisioning"] = key_material_provisioning
         __props__.__dict__["labels"] = labels
         __props__.__dict__["labels_all"] = labels_all
         __props__.__dict__["metadata"] = metadata
         __props__.__dict__["name"] = name
         __props__.__dict__["parent_id"] = parent_id
+        __props__.__dict__["region"] = region
         __props__.__dict__["resource_version"] = resource_version
         __props__.__dict__["rotation_period"] = rotation_period
         __props__.__dict__["status"] = status
         __props__.__dict__["updated_at"] = updated_at
         return KmsV1SymmetricKey(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            algorithm: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            key_material_provisioning: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            metadata: pulumi.Input[Optional[Union['KmsV1SymmetricKeyMetadataArgs', 'KmsV1SymmetricKeyMetadataArgsDict', 'outputs.KmsV1SymmetricKeyMetadata']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_version: pulumi.Input[Optional[_builtins.float]] = None,
+            rotation_period: pulumi.Input[Optional[_builtins.str]] = None,
+            status: pulumi.Input[Optional[Union['KmsV1SymmetricKeyStatusArgs', 'KmsV1SymmetricKeyStatusArgsDict', 'outputs.KmsV1SymmetricKeyStatus']]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["algorithm"] = algorithm
+        __props__["createdAt"] = created_at
+        __props__["description"] = description
+        __props__["keyMaterialProvisioning"] = key_material_provisioning
+        __props__["labels"] = labels
+        __props__["labelsAll"] = labels_all
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["parentId"] = parent_id
+        __props__["region"] = region
+        __props__["resourceVersion"] = resource_version
+        __props__["rotationPeriod"] = rotation_period
+        __props__["status"] = status
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'nebius:index/kmsV1SymmetricKey:KmsV1SymmetricKey', id, __props__, opts or pulumi.ResourceOptions(), package_ref=_utilities.get_package())
 
     @_builtins.property
     @pulumi.getter
@@ -702,6 +919,27 @@ class KmsV1SymmetricKey(pulumi.CustomResource):
         return pulumi.get(self, "description")
 
     @_builtins.property
+    @pulumi.getter(name="keyMaterialProvisioning")
+    def key_material_provisioning(self) -> pulumi.Output[_builtins.str]:
+        """
+        :
+
+           Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+           Imported keys start in PENDING_IMPORT and rotate only through material import.
+           Cannot be updated.
+
+        #### Supported values
+
+           Source of the cryptographic material in a KMS key.
+           Possible values:
+
+           - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+           - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+           - `IMPORTED` - The customer imports externally generated key material.
+        """
+        return pulumi.get(self, "key_material_provisioning")
+
+    @_builtins.property
     @pulumi.getter
     def labels(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
@@ -733,7 +971,7 @@ class KmsV1SymmetricKey(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -746,6 +984,18 @@ class KmsV1SymmetricKey(pulumi.CustomResource):
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Output[_builtins.str]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Output[_builtins.float]:
         """
@@ -754,7 +1004,6 @@ class KmsV1SymmetricKey(pulumi.CustomResource):
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 
@@ -765,6 +1014,7 @@ class KmsV1SymmetricKey(pulumi.CustomResource):
         :
 
            Key rotation period.
+           Omit this field for imported keys.
 
            Duration as a string: possibly signed sequence of decimal numbers, each with optional fraction and a unit suffix, such as <span pulumi-lang-nodejs="`300ms`" pulumi-lang-dotnet="`300ms`" pulumi-lang-go="`300ms`" pulumi-lang-python="`300ms`" pulumi-lang-yaml="`300ms`" pulumi-lang-java="`300ms`" pulumi-lang-hcl="`300ms`">`300ms`</span>, `-1.5h` or <span pulumi-lang-nodejs="`2h45m`" pulumi-lang-dotnet="`2h45m`" pulumi-lang-go="`2h45m`" pulumi-lang-python="`2h45m`" pulumi-lang-yaml="`2h45m`" pulumi-lang-java="`2h45m`" pulumi-lang-hcl="`2h45m`">`2h45m`</span>. Valid time units are <span pulumi-lang-nodejs="`ns`" pulumi-lang-dotnet="`Ns`" pulumi-lang-go="`ns`" pulumi-lang-python="`ns`" pulumi-lang-yaml="`ns`" pulumi-lang-java="`ns`" pulumi-lang-hcl="`ns`">`ns`</span>, <span pulumi-lang-nodejs="`us`" pulumi-lang-dotnet="`Us`" pulumi-lang-go="`us`" pulumi-lang-python="`us`" pulumi-lang-yaml="`us`" pulumi-lang-java="`us`" pulumi-lang-hcl="`us`">`us`</span> (or `µs`), <span pulumi-lang-nodejs="`ms`" pulumi-lang-dotnet="`Ms`" pulumi-lang-go="`ms`" pulumi-lang-python="`ms`" pulumi-lang-yaml="`ms`" pulumi-lang-java="`ms`" pulumi-lang-hcl="`ms`">`ms`</span>, <span pulumi-lang-nodejs="`s`" pulumi-lang-dotnet="`S`" pulumi-lang-go="`s`" pulumi-lang-python="`s`" pulumi-lang-yaml="`s`" pulumi-lang-java="`s`" pulumi-lang-hcl="`s`">`s`</span>, <span pulumi-lang-nodejs="`m`" pulumi-lang-dotnet="`M`" pulumi-lang-go="`m`" pulumi-lang-python="`m`" pulumi-lang-yaml="`m`" pulumi-lang-java="`m`" pulumi-lang-hcl="`m`">`m`</span>, <span pulumi-lang-nodejs="`h`" pulumi-lang-dotnet="`H`" pulumi-lang-go="`h`" pulumi-lang-python="`h`" pulumi-lang-yaml="`h`" pulumi-lang-java="`h`" pulumi-lang-hcl="`h`">`h`</span>, <span pulumi-lang-nodejs="`d`" pulumi-lang-dotnet="`D`" pulumi-lang-go="`d`" pulumi-lang-python="`d`" pulumi-lang-yaml="`d`" pulumi-lang-java="`d`" pulumi-lang-hcl="`d`">`d`</span>.
         """

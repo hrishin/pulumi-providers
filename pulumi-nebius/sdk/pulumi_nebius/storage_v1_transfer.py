@@ -34,6 +34,7 @@ class StorageV1TransferArgs:
                  metadata: pulumi.Input[Optional['StorageV1TransferMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  sensitive: pulumi.Input[Optional['StorageV1TransferSensitiveArgs']] = None,
                  touch_unmanaged: pulumi.Input[Optional[_builtins.bool]] = None):
         """
@@ -92,8 +93,13 @@ class StorageV1TransferArgs:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input['StorageV1TransferSensitiveArgs'] sensitive: This object mirrors the structure of the resource, providing view on the resource's [write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) fields. It is a preferred way to define such fields as they are not stored in the state file. To use any field in write-only mode, do not set it in the main resource, instead set it in the <span pulumi-lang-nodejs="`sensitive`" pulumi-lang-dotnet="`Sensitive`" pulumi-lang-go="`sensitive`" pulumi-lang-python="`sensitive`" pulumi-lang-yaml="`sensitive`" pulumi-lang-java="`sensitive`" pulumi-lang-hcl="`sensitive`">`sensitive`</span> object. Setting the field in the main resource will overwrite the field in the <span pulumi-lang-nodejs="`sensitive`" pulumi-lang-dotnet="`Sensitive`" pulumi-lang-go="`sensitive`" pulumi-lang-python="`sensitive`" pulumi-lang-yaml="`sensitive`" pulumi-lang-java="`sensitive`" pulumi-lang-hcl="`sensitive`">`sensitive`</span> object at merging.
         :param pulumi.Input[_builtins.bool] touch_unmanaged: :
                
@@ -124,6 +130,8 @@ class StorageV1TransferArgs:
             pulumi.set(__self__, "name", name)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if sensitive is not None:
             pulumi.set(__self__, "sensitive", sensitive)
         if touch_unmanaged is not None:
@@ -307,7 +315,7 @@ class StorageV1TransferArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -326,6 +334,22 @@ class StorageV1TransferArgs:
     @parent_id.setter
     def parent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter
@@ -373,6 +397,7 @@ class _StorageV1TransferState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  overwrite_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_version: pulumi.Input[Optional[_builtins.float]] = None,
                  sensitive: pulumi.Input[Optional['StorageV1TransferSensitiveArgs']] = None,
                  source: pulumi.Input[Optional['StorageV1TransferSourceArgs']] = None,
@@ -421,7 +446,7 @@ class _StorageV1TransferState:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] overwrite_strategy: :
                
                   Overwrite strategy set logic of overwrite already existed objects in destination bucket.
@@ -442,12 +467,16 @@ class _StorageV1TransferState:
                 Recommended for incremental sync scenarios.
                 If<span pulumi-lang-nodejs=" touchUnmanaged " pulumi-lang-dotnet=" TouchUnmanaged " pulumi-lang-go=" touchUnmanaged " pulumi-lang-python=" touch_unmanaged " pulumi-lang-yaml=" touchUnmanaged " pulumi-lang-java=" touchUnmanaged " pulumi-lang-hcl=" touch_unmanaged "> touchUnmanaged </span>flag isn't set, we do not overwrite objects that haven't been created by Data Transfer service.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input['StorageV1TransferSensitiveArgs'] sensitive: This object mirrors the structure of the resource, providing view on the resource's [write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) fields. It is a preferred way to define such fields as they are not stored in the state file. To use any field in write-only mode, do not set it in the main resource, instead set it in the <span pulumi-lang-nodejs="`sensitive`" pulumi-lang-dotnet="`Sensitive`" pulumi-lang-go="`sensitive`" pulumi-lang-python="`sensitive`" pulumi-lang-yaml="`sensitive`" pulumi-lang-java="`sensitive`" pulumi-lang-hcl="`sensitive`">`sensitive`</span> object. Setting the field in the main resource will overwrite the field in the <span pulumi-lang-nodejs="`sensitive`" pulumi-lang-dotnet="`Sensitive`" pulumi-lang-go="`sensitive`" pulumi-lang-python="`sensitive`" pulumi-lang-yaml="`sensitive`" pulumi-lang-java="`sensitive`" pulumi-lang-hcl="`sensitive`">`sensitive`</span> object at merging.
         :param pulumi.Input['StorageV1TransferSourceArgs'] source: Source from which the transfer reads data.
         :param pulumi.Input[_builtins.bool] touch_unmanaged: :
@@ -489,6 +518,8 @@ class _StorageV1TransferState:
             pulumi.set(__self__, "overwrite_strategy", overwrite_strategy)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if resource_version is not None:
             pulumi.set(__self__, "resource_version", resource_version)
         if sensitive is not None:
@@ -666,7 +697,7 @@ class _StorageV1TransferState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -717,6 +748,22 @@ class _StorageV1TransferState:
         pulumi.set(self, "parent_id", value)
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
@@ -725,7 +772,6 @@ class _StorageV1TransferState:
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 
@@ -817,6 +863,7 @@ class StorageV1Transfer(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  overwrite_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  sensitive: pulumi.Input[Optional[Union['StorageV1TransferSensitiveArgs', 'StorageV1TransferSensitiveArgsDict', 'outputs.StorageV1TransferSensitive']]] = None,
                  source: pulumi.Input[Optional[Union['StorageV1TransferSourceArgs', 'StorageV1TransferSourceArgsDict', 'outputs.StorageV1TransferSource']]] = None,
                  touch_unmanaged: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -859,7 +906,7 @@ class StorageV1Transfer(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] overwrite_strategy: :
                
                   Overwrite strategy set logic of overwrite already existed objects in destination bucket.
@@ -880,6 +927,11 @@ class StorageV1Transfer(pulumi.CustomResource):
                 Recommended for incremental sync scenarios.
                 If<span pulumi-lang-nodejs=" touchUnmanaged " pulumi-lang-dotnet=" TouchUnmanaged " pulumi-lang-go=" touchUnmanaged " pulumi-lang-python=" touch_unmanaged " pulumi-lang-yaml=" touchUnmanaged " pulumi-lang-java=" touchUnmanaged " pulumi-lang-hcl=" touch_unmanaged "> touchUnmanaged </span>flag isn't set, we do not overwrite objects that haven't been created by Data Transfer service.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[Union['StorageV1TransferSensitiveArgs', 'StorageV1TransferSensitiveArgsDict', 'outputs.StorageV1TransferSensitive']] sensitive: This object mirrors the structure of the resource, providing view on the resource's [write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) fields. It is a preferred way to define such fields as they are not stored in the state file. To use any field in write-only mode, do not set it in the main resource, instead set it in the <span pulumi-lang-nodejs="`sensitive`" pulumi-lang-dotnet="`Sensitive`" pulumi-lang-go="`sensitive`" pulumi-lang-python="`sensitive`" pulumi-lang-yaml="`sensitive`" pulumi-lang-java="`sensitive`" pulumi-lang-hcl="`sensitive`">`sensitive`</span> object. Setting the field in the main resource will overwrite the field in the <span pulumi-lang-nodejs="`sensitive`" pulumi-lang-dotnet="`Sensitive`" pulumi-lang-go="`sensitive`" pulumi-lang-python="`sensitive`" pulumi-lang-yaml="`sensitive`" pulumi-lang-java="`sensitive`" pulumi-lang-hcl="`sensitive`">`sensitive`</span> object at merging.
         :param pulumi.Input[Union['StorageV1TransferSourceArgs', 'StorageV1TransferSourceArgsDict', 'outputs.StorageV1TransferSource']] source: Source from which the transfer reads data.
         :param pulumi.Input[_builtins.bool] touch_unmanaged: :
@@ -924,6 +976,7 @@ class StorageV1Transfer(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  overwrite_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  sensitive: pulumi.Input[Optional[Union['StorageV1TransferSensitiveArgs', 'StorageV1TransferSensitiveArgsDict', 'outputs.StorageV1TransferSensitive']]] = None,
                  source: pulumi.Input[Optional[Union['StorageV1TransferSourceArgs', 'StorageV1TransferSourceArgsDict', 'outputs.StorageV1TransferSource']]] = None,
                  touch_unmanaged: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -952,6 +1005,7 @@ class StorageV1Transfer(pulumi.CustomResource):
                 raise TypeError("Missing required property 'overwrite_strategy'")
             __props__.__dict__["overwrite_strategy"] = overwrite_strategy
             __props__.__dict__["parent_id"] = parent_id
+            __props__.__dict__["region"] = region
             __props__.__dict__["sensitive"] = None if sensitive is None else pulumi.Output.secret(sensitive)
             if source is None and not opts.urn:
                 raise TypeError("Missing required property 'source'")
@@ -989,6 +1043,7 @@ class StorageV1Transfer(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             overwrite_strategy: pulumi.Input[Optional[_builtins.str]] = None,
             parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
             resource_version: pulumi.Input[Optional[_builtins.float]] = None,
             sensitive: pulumi.Input[Optional[Union['StorageV1TransferSensitiveArgs', 'StorageV1TransferSensitiveArgsDict', 'outputs.StorageV1TransferSensitive']]] = None,
             source: pulumi.Input[Optional[Union['StorageV1TransferSourceArgs', 'StorageV1TransferSourceArgsDict', 'outputs.StorageV1TransferSource']]] = None,
@@ -1041,7 +1096,7 @@ class StorageV1Transfer(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] overwrite_strategy: :
                
                   Overwrite strategy set logic of overwrite already existed objects in destination bucket.
@@ -1062,12 +1117,16 @@ class StorageV1Transfer(pulumi.CustomResource):
                 Recommended for incremental sync scenarios.
                 If<span pulumi-lang-nodejs=" touchUnmanaged " pulumi-lang-dotnet=" TouchUnmanaged " pulumi-lang-go=" touchUnmanaged " pulumi-lang-python=" touch_unmanaged " pulumi-lang-yaml=" touchUnmanaged " pulumi-lang-java=" touchUnmanaged " pulumi-lang-hcl=" touch_unmanaged "> touchUnmanaged </span>flag isn't set, we do not overwrite objects that haven't been created by Data Transfer service.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input[Union['StorageV1TransferSensitiveArgs', 'StorageV1TransferSensitiveArgsDict', 'outputs.StorageV1TransferSensitive']] sensitive: This object mirrors the structure of the resource, providing view on the resource's [write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only) fields. It is a preferred way to define such fields as they are not stored in the state file. To use any field in write-only mode, do not set it in the main resource, instead set it in the <span pulumi-lang-nodejs="`sensitive`" pulumi-lang-dotnet="`Sensitive`" pulumi-lang-go="`sensitive`" pulumi-lang-python="`sensitive`" pulumi-lang-yaml="`sensitive`" pulumi-lang-java="`sensitive`" pulumi-lang-hcl="`sensitive`">`sensitive`</span> object. Setting the field in the main resource will overwrite the field in the <span pulumi-lang-nodejs="`sensitive`" pulumi-lang-dotnet="`Sensitive`" pulumi-lang-go="`sensitive`" pulumi-lang-python="`sensitive`" pulumi-lang-yaml="`sensitive`" pulumi-lang-java="`sensitive`" pulumi-lang-hcl="`sensitive`">`sensitive`</span> object at merging.
         :param pulumi.Input[Union['StorageV1TransferSourceArgs', 'StorageV1TransferSourceArgsDict', 'outputs.StorageV1TransferSource']] source: Source from which the transfer reads data.
         :param pulumi.Input[_builtins.bool] touch_unmanaged: :
@@ -1099,6 +1158,7 @@ class StorageV1Transfer(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["overwrite_strategy"] = overwrite_strategy
         __props__.__dict__["parent_id"] = parent_id
+        __props__.__dict__["region"] = region
         __props__.__dict__["resource_version"] = resource_version
         __props__.__dict__["sensitive"] = sensitive
         __props__.__dict__["source"] = source
@@ -1106,6 +1166,54 @@ class StorageV1Transfer(pulumi.CustomResource):
         __props__.__dict__["touch_unmanaged"] = touch_unmanaged
         __props__.__dict__["updated_at"] = updated_at
         return StorageV1Transfer(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            after_n_empty_iterations: pulumi.Input[Optional[Union['StorageV1TransferAfterNEmptyIterationsArgs', 'StorageV1TransferAfterNEmptyIterationsArgsDict', 'outputs.StorageV1TransferAfterNEmptyIterations']]] = None,
+            after_one_iteration: pulumi.Input[Optional[Union['StorageV1TransferAfterOneIterationArgs', 'StorageV1TransferAfterOneIterationArgsDict', 'outputs.StorageV1TransferAfterOneIteration']]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            destination: pulumi.Input[Optional[Union['StorageV1TransferDestinationArgs', 'StorageV1TransferDestinationArgsDict', 'outputs.StorageV1TransferDestination']]] = None,
+            enable_deletes_in_destination: pulumi.Input[Optional[_builtins.bool]] = None,
+            infinite: pulumi.Input[Optional[Union['StorageV1TransferInfiniteArgs', 'StorageV1TransferInfiniteArgsDict', 'outputs.StorageV1TransferInfinite']]] = None,
+            inter_iteration_interval: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            limiters: pulumi.Input[Optional[Union['StorageV1TransferLimitersArgs', 'StorageV1TransferLimitersArgsDict', 'outputs.StorageV1TransferLimiters']]] = None,
+            metadata: pulumi.Input[Optional[Union['StorageV1TransferMetadataArgs', 'StorageV1TransferMetadataArgsDict', 'outputs.StorageV1TransferMetadata']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            overwrite_strategy: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_version: pulumi.Input[Optional[_builtins.float]] = None,
+            sensitive: pulumi.Input[Optional[Union['StorageV1TransferSensitiveArgs', 'StorageV1TransferSensitiveArgsDict', 'outputs.StorageV1TransferSensitive']]] = None,
+            source: pulumi.Input[Optional[Union['StorageV1TransferSourceArgs', 'StorageV1TransferSourceArgsDict', 'outputs.StorageV1TransferSource']]] = None,
+            status: pulumi.Input[Optional[Union['StorageV1TransferStatusArgs', 'StorageV1TransferStatusArgsDict', 'outputs.StorageV1TransferStatus']]] = None,
+            touch_unmanaged: pulumi.Input[Optional[_builtins.bool]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["afterNEmptyIterations"] = after_n_empty_iterations
+        __props__["afterOneIteration"] = after_one_iteration
+        __props__["createdAt"] = created_at
+        __props__["destination"] = destination
+        __props__["enableDeletesInDestination"] = enable_deletes_in_destination
+        __props__["infinite"] = infinite
+        __props__["interIterationInterval"] = inter_iteration_interval
+        __props__["labels"] = labels
+        __props__["labelsAll"] = labels_all
+        __props__["limiters"] = limiters
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["overwriteStrategy"] = overwrite_strategy
+        __props__["parentId"] = parent_id
+        __props__["region"] = region
+        __props__["resourceVersion"] = resource_version
+        __props__["sensitive"] = sensitive
+        __props__["source"] = source
+        __props__["status"] = status
+        __props__["touchUnmanaged"] = touch_unmanaged
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'nebius:index/storageV1Transfer:StorageV1Transfer', id, __props__, opts or pulumi.ResourceOptions(), package_ref=_utilities.get_package())
 
     @_builtins.property
     @pulumi.getter(name="afterNEmptyIterations")
@@ -1227,7 +1335,7 @@ class StorageV1Transfer(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -1266,6 +1374,18 @@ class StorageV1Transfer(pulumi.CustomResource):
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Output[_builtins.str]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Output[_builtins.float]:
         """
@@ -1274,7 +1394,6 @@ class StorageV1Transfer(pulumi.CustomResource):
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 

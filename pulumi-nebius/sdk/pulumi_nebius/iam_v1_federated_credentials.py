@@ -27,7 +27,8 @@ class IamV1FederatedCredentialsArgs:
                  metadata: pulumi.Input[Optional['IamV1FederatedCredentialsMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  oidc_provider: pulumi.Input[Optional['IamV1FederatedCredentialsOidcProviderArgs']] = None,
-                 parent_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a IamV1FederatedCredentials resource.
 
@@ -44,7 +45,7 @@ class IamV1FederatedCredentialsArgs:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input['IamV1FederatedCredentialsOidcProviderArgs'] oidc_provider: :
                
                #### Inner value description
@@ -54,7 +55,21 @@ class IamV1FederatedCredentialsArgs:
                   The discovery metadata must contain <span pulumi-lang-nodejs=""jwksUri"" pulumi-lang-dotnet=""JwksUri"" pulumi-lang-go=""jwksUri"" pulumi-lang-python=""jwks_uri"" pulumi-lang-yaml=""jwksUri"" pulumi-lang-java=""jwksUri"" pulumi-lang-hcl=""jwks_uri"">"jwksUri"</span>, which points to the JSON Web
                   Key Set (JWKS). The JWKS contains public keys used to verify JSON
                   Web Tokens (JWTs) issued by the identity provider.
+               
+                  JWKS limits depend on how the keys are provided:
+                  - Fetched from jwks_uri: responses must not exceed 1 MB.
+                    The service retains the first 100 keys and discards the rest.
+                  - Supplied in jwk_set_json: the JSON must not exceed 1 MB
+                    or contain more than 20 keys.
+               
+                  For either source, the service verifies JWT signatures using only
+                  RS256 with RSA keys at least 2048 bits.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         """
         pulumi.set(__self__, "subject_id", subject_id)
         if federated_subject_id is not None:
@@ -69,6 +84,8 @@ class IamV1FederatedCredentialsArgs:
             pulumi.set(__self__, "oidc_provider", oidc_provider)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
 
     @_builtins.property
     @pulumi.getter(name="subjectId")
@@ -131,7 +148,7 @@ class IamV1FederatedCredentialsArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -152,6 +169,15 @@ class IamV1FederatedCredentialsArgs:
            The discovery metadata must contain <span pulumi-lang-nodejs=""jwksUri"" pulumi-lang-dotnet=""JwksUri"" pulumi-lang-go=""jwksUri"" pulumi-lang-python=""jwks_uri"" pulumi-lang-yaml=""jwksUri"" pulumi-lang-java=""jwksUri"" pulumi-lang-hcl=""jwks_uri"">"jwksUri"</span>, which points to the JSON Web
            Key Set (JWKS). The JWKS contains public keys used to verify JSON
            Web Tokens (JWTs) issued by the identity provider.
+
+           JWKS limits depend on how the keys are provided:
+           - Fetched from jwks_uri: responses must not exceed 1 MB.
+             The service retains the first 100 keys and discards the rest.
+           - Supplied in jwk_set_json: the JSON must not exceed 1 MB
+             or contain more than 20 keys.
+
+           For either source, the service verifies JWT signatures using only
+           RS256 with RSA keys at least 2048 bits.
         """
         return pulumi.get(self, "oidc_provider")
 
@@ -171,6 +197,22 @@ class IamV1FederatedCredentialsArgs:
     def parent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_id", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
 
 @pulumi.input_type
 class _IamV1FederatedCredentialsState:
@@ -183,6 +225,7 @@ class _IamV1FederatedCredentialsState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  oidc_provider: pulumi.Input[Optional['IamV1FederatedCredentialsOidcProviderArgs']] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_version: pulumi.Input[Optional[_builtins.float]] = None,
                  status: pulumi.Input[Optional['IamV1FederatedCredentialsStatusArgs']] = None,
                  subject_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -208,7 +251,7 @@ class _IamV1FederatedCredentialsState:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input['IamV1FederatedCredentialsOidcProviderArgs'] oidc_provider: :
                
                #### Inner value description
@@ -218,13 +261,26 @@ class _IamV1FederatedCredentialsState:
                   The discovery metadata must contain <span pulumi-lang-nodejs=""jwksUri"" pulumi-lang-dotnet=""JwksUri"" pulumi-lang-go=""jwksUri"" pulumi-lang-python=""jwks_uri"" pulumi-lang-yaml=""jwksUri"" pulumi-lang-java=""jwksUri"" pulumi-lang-hcl=""jwks_uri"">"jwksUri"</span>, which points to the JSON Web
                   Key Set (JWKS). The JWKS contains public keys used to verify JSON
                   Web Tokens (JWTs) issued by the identity provider.
+               
+                  JWKS limits depend on how the keys are provided:
+                  - Fetched from jwks_uri: responses must not exceed 1 MB.
+                    The service retains the first 100 keys and discards the rest.
+                  - Supplied in jwk_set_json: the JSON must not exceed 1 MB
+                    or contain more than 20 keys.
+               
+                  For either source, the service verifies JWT signatures using only
+                  RS256 with RSA keys at least 2048 bits.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input['IamV1FederatedCredentialsStatusArgs'] status: Federated credentials resource status.
         :param pulumi.Input[_builtins.str] subject_id: IAM subject (service account) that the federated subject impersonates.
         :param pulumi.Input[_builtins.str] updated_at: :
@@ -249,6 +305,8 @@ class _IamV1FederatedCredentialsState:
             pulumi.set(__self__, "oidc_provider", oidc_provider)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if resource_version is not None:
             pulumi.set(__self__, "resource_version", resource_version)
         if status is not None:
@@ -335,7 +393,7 @@ class _IamV1FederatedCredentialsState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -356,6 +414,15 @@ class _IamV1FederatedCredentialsState:
            The discovery metadata must contain <span pulumi-lang-nodejs=""jwksUri"" pulumi-lang-dotnet=""JwksUri"" pulumi-lang-go=""jwksUri"" pulumi-lang-python=""jwks_uri"" pulumi-lang-yaml=""jwksUri"" pulumi-lang-java=""jwksUri"" pulumi-lang-hcl=""jwks_uri"">"jwksUri"</span>, which points to the JSON Web
            Key Set (JWKS). The JWKS contains public keys used to verify JSON
            Web Tokens (JWTs) issued by the identity provider.
+
+           JWKS limits depend on how the keys are provided:
+           - Fetched from jwks_uri: responses must not exceed 1 MB.
+             The service retains the first 100 keys and discards the rest.
+           - Supplied in jwk_set_json: the JSON must not exceed 1 MB
+             or contain more than 20 keys.
+
+           For either source, the service verifies JWT signatures using only
+           RS256 with RSA keys at least 2048 bits.
         """
         return pulumi.get(self, "oidc_provider")
 
@@ -376,6 +443,22 @@ class _IamV1FederatedCredentialsState:
         pulumi.set(self, "parent_id", value)
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
@@ -384,7 +467,6 @@ class _IamV1FederatedCredentialsState:
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 
@@ -445,6 +527,7 @@ class IamV1FederatedCredentials(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  oidc_provider: pulumi.Input[Optional[Union['IamV1FederatedCredentialsOidcProviderArgs', 'IamV1FederatedCredentialsOidcProviderArgsDict', 'outputs.IamV1FederatedCredentialsOidcProvider']]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  subject_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -464,7 +547,7 @@ class IamV1FederatedCredentials(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[Union['IamV1FederatedCredentialsOidcProviderArgs', 'IamV1FederatedCredentialsOidcProviderArgsDict', 'outputs.IamV1FederatedCredentialsOidcProvider']] oidc_provider: :
                
                #### Inner value description
@@ -474,7 +557,21 @@ class IamV1FederatedCredentials(pulumi.CustomResource):
                   The discovery metadata must contain <span pulumi-lang-nodejs=""jwksUri"" pulumi-lang-dotnet=""JwksUri"" pulumi-lang-go=""jwksUri"" pulumi-lang-python=""jwks_uri"" pulumi-lang-yaml=""jwksUri"" pulumi-lang-java=""jwksUri"" pulumi-lang-hcl=""jwks_uri"">"jwksUri"</span>, which points to the JSON Web
                   Key Set (JWKS). The JWKS contains public keys used to verify JSON
                   Web Tokens (JWTs) issued by the identity provider.
+               
+                  JWKS limits depend on how the keys are provided:
+                  - Fetched from jwks_uri: responses must not exceed 1 MB.
+                    The service retains the first 100 keys and discards the rest.
+                  - Supplied in jwk_set_json: the JSON must not exceed 1 MB
+                    or contain more than 20 keys.
+               
+                  For either source, the service verifies JWT signatures using only
+                  RS256 with RSA keys at least 2048 bits.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.str] subject_id: IAM subject (service account) that the federated subject impersonates.
         """
         ...
@@ -507,6 +604,7 @@ class IamV1FederatedCredentials(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  oidc_provider: pulumi.Input[Optional[Union['IamV1FederatedCredentialsOidcProviderArgs', 'IamV1FederatedCredentialsOidcProviderArgsDict', 'outputs.IamV1FederatedCredentialsOidcProvider']]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  subject_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -523,6 +621,7 @@ class IamV1FederatedCredentials(pulumi.CustomResource):
             __props__.__dict__["name"] = name
             __props__.__dict__["oidc_provider"] = oidc_provider
             __props__.__dict__["parent_id"] = parent_id
+            __props__.__dict__["region"] = region
             if subject_id is None and not opts.urn:
                 raise TypeError("Missing required property 'subject_id'")
             __props__.__dict__["subject_id"] = subject_id
@@ -550,6 +649,7 @@ class IamV1FederatedCredentials(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             oidc_provider: pulumi.Input[Optional[Union['IamV1FederatedCredentialsOidcProviderArgs', 'IamV1FederatedCredentialsOidcProviderArgsDict', 'outputs.IamV1FederatedCredentialsOidcProvider']]] = None,
             parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
             resource_version: pulumi.Input[Optional[_builtins.float]] = None,
             status: pulumi.Input[Optional[Union['IamV1FederatedCredentialsStatusArgs', 'IamV1FederatedCredentialsStatusArgsDict', 'outputs.IamV1FederatedCredentialsStatus']]] = None,
             subject_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -579,7 +679,7 @@ class IamV1FederatedCredentials(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[Union['IamV1FederatedCredentialsOidcProviderArgs', 'IamV1FederatedCredentialsOidcProviderArgsDict', 'outputs.IamV1FederatedCredentialsOidcProvider']] oidc_provider: :
                
                #### Inner value description
@@ -589,13 +689,26 @@ class IamV1FederatedCredentials(pulumi.CustomResource):
                   The discovery metadata must contain <span pulumi-lang-nodejs=""jwksUri"" pulumi-lang-dotnet=""JwksUri"" pulumi-lang-go=""jwksUri"" pulumi-lang-python=""jwks_uri"" pulumi-lang-yaml=""jwksUri"" pulumi-lang-java=""jwksUri"" pulumi-lang-hcl=""jwks_uri"">"jwksUri"</span>, which points to the JSON Web
                   Key Set (JWKS). The JWKS contains public keys used to verify JSON
                   Web Tokens (JWTs) issued by the identity provider.
+               
+                  JWKS limits depend on how the keys are provided:
+                  - Fetched from jwks_uri: responses must not exceed 1 MB.
+                    The service retains the first 100 keys and discards the rest.
+                  - Supplied in jwk_set_json: the JSON must not exceed 1 MB
+                    or contain more than 20 keys.
+               
+                  For either source, the service verifies JWT signatures using only
+                  RS256 with RSA keys at least 2048 bits.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input[Union['IamV1FederatedCredentialsStatusArgs', 'IamV1FederatedCredentialsStatusArgsDict', 'outputs.IamV1FederatedCredentialsStatus']] status: Federated credentials resource status.
         :param pulumi.Input[_builtins.str] subject_id: IAM subject (service account) that the federated subject impersonates.
         :param pulumi.Input[_builtins.str] updated_at: :
@@ -616,11 +729,44 @@ class IamV1FederatedCredentials(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["oidc_provider"] = oidc_provider
         __props__.__dict__["parent_id"] = parent_id
+        __props__.__dict__["region"] = region
         __props__.__dict__["resource_version"] = resource_version
         __props__.__dict__["status"] = status
         __props__.__dict__["subject_id"] = subject_id
         __props__.__dict__["updated_at"] = updated_at
         return IamV1FederatedCredentials(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            federated_subject_id: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            metadata: pulumi.Input[Optional[Union['IamV1FederatedCredentialsMetadataArgs', 'IamV1FederatedCredentialsMetadataArgsDict', 'outputs.IamV1FederatedCredentialsMetadata']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            oidc_provider: pulumi.Input[Optional[Union['IamV1FederatedCredentialsOidcProviderArgs', 'IamV1FederatedCredentialsOidcProviderArgsDict', 'outputs.IamV1FederatedCredentialsOidcProvider']]] = None,
+            parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_version: pulumi.Input[Optional[_builtins.float]] = None,
+            status: pulumi.Input[Optional[Union['IamV1FederatedCredentialsStatusArgs', 'IamV1FederatedCredentialsStatusArgsDict', 'outputs.IamV1FederatedCredentialsStatus']]] = None,
+            subject_id: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["createdAt"] = created_at
+        __props__["federatedSubjectId"] = federated_subject_id
+        __props__["labels"] = labels
+        __props__["labelsAll"] = labels_all
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["oidcProvider"] = oidc_provider
+        __props__["parentId"] = parent_id
+        __props__["region"] = region
+        __props__["resourceVersion"] = resource_version
+        __props__["status"] = status
+        __props__["subjectId"] = subject_id
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'nebius:index/iamV1FederatedCredentials:IamV1FederatedCredentials', id, __props__, opts or pulumi.ResourceOptions(), package_ref=_utilities.get_package())
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -679,7 +825,7 @@ class IamV1FederatedCredentials(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -696,6 +842,15 @@ class IamV1FederatedCredentials(pulumi.CustomResource):
            The discovery metadata must contain <span pulumi-lang-nodejs=""jwksUri"" pulumi-lang-dotnet=""JwksUri"" pulumi-lang-go=""jwksUri"" pulumi-lang-python=""jwks_uri"" pulumi-lang-yaml=""jwksUri"" pulumi-lang-java=""jwksUri"" pulumi-lang-hcl=""jwks_uri"">"jwksUri"</span>, which points to the JSON Web
            Key Set (JWKS). The JWKS contains public keys used to verify JSON
            Web Tokens (JWTs) issued by the identity provider.
+
+           JWKS limits depend on how the keys are provided:
+           - Fetched from jwks_uri: responses must not exceed 1 MB.
+             The service retains the first 100 keys and discards the rest.
+           - Supplied in jwk_set_json: the JSON must not exceed 1 MB
+             or contain more than 20 keys.
+
+           For either source, the service verifies JWT signatures using only
+           RS256 with RSA keys at least 2048 bits.
         """
         return pulumi.get(self, "oidc_provider")
 
@@ -708,6 +863,18 @@ class IamV1FederatedCredentials(pulumi.CustomResource):
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Output[_builtins.str]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Output[_builtins.float]:
         """
@@ -716,7 +883,6 @@ class IamV1FederatedCredentials(pulumi.CustomResource):
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 

@@ -27,7 +27,7 @@ class GetDnsV1ZoneResult:
     """
     A collection of values returned by getDnsV1Zone.
     """
-    def __init__(__self__, created_at=None, domain_name=None, id=None, labels=None, metadata=None, name=None, parent_id=None, resource_version=None, soa_spec=None, status=None, updated_at=None, vpc=None):
+    def __init__(__self__, created_at=None, domain_name=None, id=None, labels=None, metadata=None, name=None, parent_id=None, region=None, resource_version=None, soa_spec=None, status=None, updated_at=None, vpc=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -49,6 +49,9 @@ class GetDnsV1ZoneResult:
         if parent_id and not isinstance(parent_id, str):
             raise TypeError("Expected argument 'parent_id' to be a str")
         pulumi.set(__self__, "parent_id", parent_id)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if resource_version and not isinstance(resource_version, float):
             raise TypeError("Expected argument 'resource_version' to be a float")
         pulumi.set(__self__, "resource_version", resource_version)
@@ -101,6 +104,11 @@ class GetDnsV1ZoneResult:
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> _builtins.float:
         return pulumi.get(self, "resource_version")
@@ -139,6 +147,7 @@ class AwaitableGetDnsV1ZoneResult(GetDnsV1ZoneResult):
             metadata=self.metadata,
             name=self.name,
             parent_id=self.parent_id,
+            region=self.region,
             resource_version=self.resource_version,
             soa_spec=self.soa_spec,
             status=self.status,
@@ -149,6 +158,7 @@ class AwaitableGetDnsV1ZoneResult(GetDnsV1ZoneResult):
 def get_dns_v1_zone(id: Optional[_builtins.str] = None,
                     name: Optional[_builtins.str] = None,
                     parent_id: Optional[_builtins.str] = None,
+                    region: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDnsV1ZoneResult:
     """
     Use this data source to access information about an existing resource.
@@ -157,6 +167,7 @@ def get_dns_v1_zone(id: Optional[_builtins.str] = None,
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getDnsV1Zone:getDnsV1Zone', __args__, opts=opts, typ=GetDnsV1ZoneResult, package_ref=_utilities.get_package()).value
 
@@ -168,6 +179,7 @@ def get_dns_v1_zone(id: Optional[_builtins.str] = None,
         metadata=pulumi.get(__ret__, 'metadata'),
         name=pulumi.get(__ret__, 'name'),
         parent_id=pulumi.get(__ret__, 'parent_id'),
+        region=pulumi.get(__ret__, 'region'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         soa_spec=pulumi.get(__ret__, 'soa_spec'),
         status=pulumi.get(__ret__, 'status'),
@@ -176,6 +188,7 @@ def get_dns_v1_zone(id: Optional[_builtins.str] = None,
 def get_dns_v1_zone_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDnsV1ZoneResult]:
     """
     Use this data source to access information about an existing resource.
@@ -184,6 +197,7 @@ def get_dns_v1_zone_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] =
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getDnsV1Zone:getDnsV1Zone', __args__, opts=opts, typ=GetDnsV1ZoneResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetDnsV1ZoneResult(
@@ -194,6 +208,7 @@ def get_dns_v1_zone_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] =
         metadata=pulumi.get(__response__, 'metadata'),
         name=pulumi.get(__response__, 'name'),
         parent_id=pulumi.get(__response__, 'parent_id'),
+        region=pulumi.get(__response__, 'region'),
         resource_version=pulumi.get(__response__, 'resource_version'),
         soa_spec=pulumi.get(__response__, 'soa_spec'),
         status=pulumi.get(__response__, 'status'),

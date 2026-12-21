@@ -23,10 +23,12 @@ class KmsV1AsymmetricKeyArgs:
     def __init__(__self__, *,
                  algorithm: pulumi.Input[_builtins.str],
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_material_provisioning: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional['KmsV1AsymmetricKeyMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 parent_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a KmsV1AsymmetricKey resource.
 
@@ -45,18 +47,39 @@ class KmsV1AsymmetricKeyArgs:
                   - `ECDSA_NIST_P384_SHA_384` - ECDSA signature with NIST P-384 curve and SHA-384
                   - `RSA_4096_ENC_OAEP_SHA_256` - RSA encryption with RSA-4096 key, OAEP padding and SHA-256.
         :param pulumi.Input[_builtins.str] description: Description of the key.
+        :param pulumi.Input[_builtins.str] key_material_provisioning: :
+               
+                  Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+                  Imported keys start in PENDING_IMPORT. After destruction, only the same pair can be restored.
+                  Cannot be updated.
+               
+               #### Supported values
+               
+                  Source of the cryptographic material in a KMS key.
+                  Possible values:
+               
+                  - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+                  - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+                  - `IMPORTED` - The customer imports externally generated key material.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input['KmsV1AsymmetricKeyMetadataArgs'] metadata: :
                
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         """
         pulumi.set(__self__, "algorithm", algorithm)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if key_material_provisioning is not None:
+            pulumi.set(__self__, "key_material_provisioning", key_material_provisioning)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
         if metadata is not None:
@@ -65,6 +88,8 @@ class KmsV1AsymmetricKeyArgs:
             pulumi.set(__self__, "name", name)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
 
     @_builtins.property
     @pulumi.getter
@@ -104,6 +129,31 @@ class KmsV1AsymmetricKeyArgs:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="keyMaterialProvisioning")
+    def key_material_provisioning(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+           Imported keys start in PENDING_IMPORT. After destruction, only the same pair can be restored.
+           Cannot be updated.
+
+        #### Supported values
+
+           Source of the cryptographic material in a KMS key.
+           Possible values:
+
+           - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+           - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+           - `IMPORTED` - The customer imports externally generated key material.
+        """
+        return pulumi.get(self, "key_material_provisioning")
+
+    @key_material_provisioning.setter
+    def key_material_provisioning(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_material_provisioning", value)
+
+    @_builtins.property
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -135,7 +185,7 @@ class KmsV1AsymmetricKeyArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -155,6 +205,22 @@ class KmsV1AsymmetricKeyArgs:
     def parent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_id", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
 
 @pulumi.input_type
 class _KmsV1AsymmetricKeyState:
@@ -162,11 +228,13 @@ class _KmsV1AsymmetricKeyState:
                  algorithm: pulumi.Input[Optional[_builtins.str]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_material_provisioning: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional['KmsV1AsymmetricKeyMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_version: pulumi.Input[Optional[_builtins.float]] = None,
                  status: pulumi.Input[Optional['KmsV1AsymmetricKeyStatusArgs']] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None):
@@ -193,6 +261,20 @@ class _KmsV1AsymmetricKeyState:
                
                   A string representing a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.SSS±HH:MM`
         :param pulumi.Input[_builtins.str] description: Description of the key.
+        :param pulumi.Input[_builtins.str] key_material_provisioning: :
+               
+                  Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+                  Imported keys start in PENDING_IMPORT. After destruction, only the same pair can be restored.
+                  Cannot be updated.
+               
+               #### Supported values
+               
+                  Source of the cryptographic material in a KMS key.
+                  Possible values:
+               
+                  - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+                  - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+                  - `IMPORTED` - The customer imports externally generated key material.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels_all: Effective labels sent to the API after merging provider <span pulumi-lang-nodejs="`defaultLabels`" pulumi-lang-dotnet="`DefaultLabels`" pulumi-lang-go="`defaultLabels`" pulumi-lang-python="`default_labels`" pulumi-lang-yaml="`defaultLabels`" pulumi-lang-java="`defaultLabels`" pulumi-lang-hcl="`default_labels`">`defaultLabels`</span> with resource <span pulumi-lang-nodejs="`labels`" pulumi-lang-dotnet="`Labels`" pulumi-lang-go="`labels`" pulumi-lang-python="`labels`" pulumi-lang-yaml="`labels`" pulumi-lang-java="`labels`" pulumi-lang-hcl="`labels`">`labels`</span>.
         :param pulumi.Input['KmsV1AsymmetricKeyMetadataArgs'] metadata: :
@@ -200,14 +282,18 @@ class _KmsV1AsymmetricKeyState:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input['KmsV1AsymmetricKeyStatusArgs'] status: The current status of the asymmetric key.
         :param pulumi.Input[_builtins.str] updated_at: :
                
@@ -221,6 +307,8 @@ class _KmsV1AsymmetricKeyState:
             pulumi.set(__self__, "created_at", created_at)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if key_material_provisioning is not None:
+            pulumi.set(__self__, "key_material_provisioning", key_material_provisioning)
         if labels is not None:
             pulumi.set(__self__, "labels", labels)
         if labels_all is not None:
@@ -231,6 +319,8 @@ class _KmsV1AsymmetricKeyState:
             pulumi.set(__self__, "name", name)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if resource_version is not None:
             pulumi.set(__self__, "resource_version", resource_version)
         if status is not None:
@@ -292,6 +382,31 @@ class _KmsV1AsymmetricKeyState:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="keyMaterialProvisioning")
+    def key_material_provisioning(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+           Imported keys start in PENDING_IMPORT. After destruction, only the same pair can be restored.
+           Cannot be updated.
+
+        #### Supported values
+
+           Source of the cryptographic material in a KMS key.
+           Possible values:
+
+           - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+           - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+           - `IMPORTED` - The customer imports externally generated key material.
+        """
+        return pulumi.get(self, "key_material_provisioning")
+
+    @key_material_provisioning.setter
+    def key_material_provisioning(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_material_provisioning", value)
+
+    @_builtins.property
     @pulumi.getter
     def labels(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -335,7 +450,7 @@ class _KmsV1AsymmetricKeyState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -356,6 +471,22 @@ class _KmsV1AsymmetricKeyState:
         pulumi.set(self, "parent_id", value)
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
@@ -364,7 +495,6 @@ class _KmsV1AsymmetricKeyState:
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 
@@ -409,10 +539,12 @@ class KmsV1AsymmetricKey(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  algorithm: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_material_provisioning: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional[Union['KmsV1AsymmetricKeyMetadataArgs', 'KmsV1AsymmetricKeyMetadataArgsDict', 'outputs.KmsV1AsymmetricKeyMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Create a KmsV1AsymmetricKey resource with the given unique name, props, and options.
@@ -434,14 +566,33 @@ class KmsV1AsymmetricKey(pulumi.CustomResource):
                   - `ECDSA_NIST_P384_SHA_384` - ECDSA signature with NIST P-384 curve and SHA-384
                   - `RSA_4096_ENC_OAEP_SHA_256` - RSA encryption with RSA-4096 key, OAEP padding and SHA-256.
         :param pulumi.Input[_builtins.str] description: Description of the key.
+        :param pulumi.Input[_builtins.str] key_material_provisioning: :
+               
+                  Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+                  Imported keys start in PENDING_IMPORT. After destruction, only the same pair can be restored.
+                  Cannot be updated.
+               
+               #### Supported values
+               
+                  Source of the cryptographic material in a KMS key.
+                  Possible values:
+               
+                  - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+                  - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+                  - `IMPORTED` - The customer imports externally generated key material.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Union['KmsV1AsymmetricKeyMetadataArgs', 'KmsV1AsymmetricKeyMetadataArgsDict', 'outputs.KmsV1AsymmetricKeyMetadata']] metadata: :
                
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         """
         ...
     @overload
@@ -469,10 +620,12 @@ class KmsV1AsymmetricKey(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  algorithm: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_material_provisioning: pulumi.Input[Optional[_builtins.str]] = None,
                  labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  metadata: pulumi.Input[Optional[Union['KmsV1AsymmetricKeyMetadataArgs', 'KmsV1AsymmetricKeyMetadataArgsDict', 'outputs.KmsV1AsymmetricKeyMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -486,10 +639,12 @@ class KmsV1AsymmetricKey(pulumi.CustomResource):
                 raise TypeError("Missing required property 'algorithm'")
             __props__.__dict__["algorithm"] = algorithm
             __props__.__dict__["description"] = description
+            __props__.__dict__["key_material_provisioning"] = key_material_provisioning
             __props__.__dict__["labels"] = labels
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["name"] = name
             __props__.__dict__["parent_id"] = parent_id
+            __props__.__dict__["region"] = region
             __props__.__dict__["created_at"] = None
             __props__.__dict__["labels_all"] = None
             __props__.__dict__["resource_version"] = None
@@ -509,11 +664,13 @@ class KmsV1AsymmetricKey(pulumi.CustomResource):
             algorithm: pulumi.Input[Optional[_builtins.str]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            key_material_provisioning: pulumi.Input[Optional[_builtins.str]] = None,
             labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             metadata: pulumi.Input[Optional[Union['KmsV1AsymmetricKeyMetadataArgs', 'KmsV1AsymmetricKeyMetadataArgsDict', 'outputs.KmsV1AsymmetricKeyMetadata']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
             resource_version: pulumi.Input[Optional[_builtins.float]] = None,
             status: pulumi.Input[Optional[Union['KmsV1AsymmetricKeyStatusArgs', 'KmsV1AsymmetricKeyStatusArgsDict', 'outputs.KmsV1AsymmetricKeyStatus']]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> 'KmsV1AsymmetricKey':
@@ -544,6 +701,20 @@ class KmsV1AsymmetricKey(pulumi.CustomResource):
                
                   A string representing a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ` or `YYYY-MM-DDTHH:MM:SS.SSS±HH:MM`
         :param pulumi.Input[_builtins.str] description: Description of the key.
+        :param pulumi.Input[_builtins.str] key_material_provisioning: :
+               
+                  Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+                  Imported keys start in PENDING_IMPORT. After destruction, only the same pair can be restored.
+                  Cannot be updated.
+               
+               #### Supported values
+               
+                  Source of the cryptographic material in a KMS key.
+                  Possible values:
+               
+                  - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+                  - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+                  - `IMPORTED` - The customer imports externally generated key material.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels: Labels associated with the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] labels_all: Effective labels sent to the API after merging provider <span pulumi-lang-nodejs="`defaultLabels`" pulumi-lang-dotnet="`DefaultLabels`" pulumi-lang-go="`defaultLabels`" pulumi-lang-python="`default_labels`" pulumi-lang-yaml="`defaultLabels`" pulumi-lang-java="`defaultLabels`" pulumi-lang-hcl="`default_labels`">`defaultLabels`</span> with resource <span pulumi-lang-nodejs="`labels`" pulumi-lang-dotnet="`Labels`" pulumi-lang-go="`labels`" pulumi-lang-python="`labels`" pulumi-lang-yaml="`labels`" pulumi-lang-java="`labels`" pulumi-lang-hcl="`labels`">`labels`</span>.
         :param pulumi.Input[Union['KmsV1AsymmetricKeyMetadataArgs', 'KmsV1AsymmetricKeyMetadataArgsDict', 'outputs.KmsV1AsymmetricKeyMetadata']] metadata: :
@@ -551,14 +722,18 @@ class KmsV1AsymmetricKey(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input[Union['KmsV1AsymmetricKeyStatusArgs', 'KmsV1AsymmetricKeyStatusArgsDict', 'outputs.KmsV1AsymmetricKeyStatus']] status: The current status of the asymmetric key.
         :param pulumi.Input[_builtins.str] updated_at: :
                
@@ -573,15 +748,49 @@ class KmsV1AsymmetricKey(pulumi.CustomResource):
         __props__.__dict__["algorithm"] = algorithm
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["description"] = description
+        __props__.__dict__["key_material_provisioning"] = key_material_provisioning
         __props__.__dict__["labels"] = labels
         __props__.__dict__["labels_all"] = labels_all
         __props__.__dict__["metadata"] = metadata
         __props__.__dict__["name"] = name
         __props__.__dict__["parent_id"] = parent_id
+        __props__.__dict__["region"] = region
         __props__.__dict__["resource_version"] = resource_version
         __props__.__dict__["status"] = status
         __props__.__dict__["updated_at"] = updated_at
         return KmsV1AsymmetricKey(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            algorithm: pulumi.Input[Optional[_builtins.str]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            description: pulumi.Input[Optional[_builtins.str]] = None,
+            key_material_provisioning: pulumi.Input[Optional[_builtins.str]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            metadata: pulumi.Input[Optional[Union['KmsV1AsymmetricKeyMetadataArgs', 'KmsV1AsymmetricKeyMetadataArgsDict', 'outputs.KmsV1AsymmetricKeyMetadata']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_version: pulumi.Input[Optional[_builtins.float]] = None,
+            status: pulumi.Input[Optional[Union['KmsV1AsymmetricKeyStatusArgs', 'KmsV1AsymmetricKeyStatusArgsDict', 'outputs.KmsV1AsymmetricKeyStatus']]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["algorithm"] = algorithm
+        __props__["createdAt"] = created_at
+        __props__["description"] = description
+        __props__["keyMaterialProvisioning"] = key_material_provisioning
+        __props__["labels"] = labels
+        __props__["labelsAll"] = labels_all
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["parentId"] = parent_id
+        __props__["region"] = region
+        __props__["resourceVersion"] = resource_version
+        __props__["status"] = status
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'nebius:index/kmsV1AsymmetricKey:KmsV1AsymmetricKey', id, __props__, opts or pulumi.ResourceOptions(), package_ref=_utilities.get_package())
 
     @_builtins.property
     @pulumi.getter
@@ -625,6 +834,27 @@ class KmsV1AsymmetricKey(pulumi.CustomResource):
         return pulumi.get(self, "description")
 
     @_builtins.property
+    @pulumi.getter(name="keyMaterialProvisioning")
+    def key_material_provisioning(self) -> pulumi.Output[_builtins.str]:
+        """
+        :
+
+           Source of the key material. Defaults to NEBIUS_GENERATED on creation.
+           Imported keys start in PENDING_IMPORT. After destruction, only the same pair can be restored.
+           Cannot be updated.
+
+        #### Supported values
+
+           Source of the cryptographic material in a KMS key.
+           Possible values:
+
+           - `KEY_MATERIAL_PROVISIONING_UNSPECIFIED` - Uses NEBIUS_GENERATED when the field is omitted during key creation.
+           - `NEBIUS_GENERATED` - Nebius generates and rotates the key material.
+           - `IMPORTED` - The customer imports externally generated key material.
+        """
+        return pulumi.get(self, "key_material_provisioning")
+
+    @_builtins.property
     @pulumi.getter
     def labels(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
@@ -656,7 +886,7 @@ class KmsV1AsymmetricKey(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -669,6 +899,18 @@ class KmsV1AsymmetricKey(pulumi.CustomResource):
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Output[_builtins.str]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Output[_builtins.float]:
         """
@@ -677,7 +919,6 @@ class KmsV1AsymmetricKey(pulumi.CustomResource):
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 

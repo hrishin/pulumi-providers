@@ -27,7 +27,7 @@ class GetBillingV1PricingPolicyResult:
     """
     A collection of values returned by getBillingV1PricingPolicy.
     """
-    def __init__(__self__, compute_instance_spec=None, created_at=None, id=None, labels=None, metadata=None, name=None, parent_id=None, pricing=None, resource_version=None, status=None, updated_at=None):
+    def __init__(__self__, compute_instance_spec=None, created_at=None, id=None, labels=None, metadata=None, name=None, parent_id=None, pricing=None, region=None, resource_version=None, status=None, updated_at=None):
         if compute_instance_spec and not isinstance(compute_instance_spec, dict):
             raise TypeError("Expected argument 'compute_instance_spec' to be a dict")
         pulumi.set(__self__, "compute_instance_spec", compute_instance_spec)
@@ -52,6 +52,9 @@ class GetBillingV1PricingPolicyResult:
         if pricing and not isinstance(pricing, dict):
             raise TypeError("Expected argument 'pricing' to be a dict")
         pulumi.set(__self__, "pricing", pricing)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if resource_version and not isinstance(resource_version, float):
             raise TypeError("Expected argument 'resource_version' to be a float")
         pulumi.set(__self__, "resource_version", resource_version)
@@ -103,6 +106,11 @@ class GetBillingV1PricingPolicyResult:
         return pulumi.get(self, "pricing")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> _builtins.float:
         return pulumi.get(self, "resource_version")
@@ -132,6 +140,7 @@ class AwaitableGetBillingV1PricingPolicyResult(GetBillingV1PricingPolicyResult):
             name=self.name,
             parent_id=self.parent_id,
             pricing=self.pricing,
+            region=self.region,
             resource_version=self.resource_version,
             status=self.status,
             updated_at=self.updated_at)
@@ -140,6 +149,7 @@ class AwaitableGetBillingV1PricingPolicyResult(GetBillingV1PricingPolicyResult):
 def get_billing_v1_pricing_policy(id: Optional[_builtins.str] = None,
                                   name: Optional[_builtins.str] = None,
                                   parent_id: Optional[_builtins.str] = None,
+                                  region: Optional[_builtins.str] = None,
                                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetBillingV1PricingPolicyResult:
     """
     Use this data source to access information about an existing resource.
@@ -148,6 +158,7 @@ def get_billing_v1_pricing_policy(id: Optional[_builtins.str] = None,
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getBillingV1PricingPolicy:getBillingV1PricingPolicy', __args__, opts=opts, typ=GetBillingV1PricingPolicyResult, package_ref=_utilities.get_package()).value
 
@@ -160,12 +171,14 @@ def get_billing_v1_pricing_policy(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         parent_id=pulumi.get(__ret__, 'parent_id'),
         pricing=pulumi.get(__ret__, 'pricing'),
+        region=pulumi.get(__ret__, 'region'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         status=pulumi.get(__ret__, 'status'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_billing_v1_pricing_policy_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                          name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                          parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBillingV1PricingPolicyResult]:
     """
     Use this data source to access information about an existing resource.
@@ -174,6 +187,7 @@ def get_billing_v1_pricing_policy_output(id: pulumi.Input[Optional[Optional[_bui
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getBillingV1PricingPolicy:getBillingV1PricingPolicy', __args__, opts=opts, typ=GetBillingV1PricingPolicyResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetBillingV1PricingPolicyResult(
@@ -185,6 +199,7 @@ def get_billing_v1_pricing_policy_output(id: pulumi.Input[Optional[Optional[_bui
         name=pulumi.get(__response__, 'name'),
         parent_id=pulumi.get(__response__, 'parent_id'),
         pricing=pulumi.get(__response__, 'pricing'),
+        region=pulumi.get(__response__, 'region'),
         resource_version=pulumi.get(__response__, 'resource_version'),
         status=pulumi.get(__response__, 'status'),
         updated_at=pulumi.get(__response__, 'updated_at')))

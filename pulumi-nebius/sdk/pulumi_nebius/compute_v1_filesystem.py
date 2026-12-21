@@ -28,6 +28,7 @@ class ComputeV1FilesystemArgs:
                  metadata: pulumi.Input[Optional['ComputeV1FilesystemMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  size_bytes: pulumi.Input[Optional[_builtins.float]] = None,
                  size_gibibytes: pulumi.Input[Optional[_builtins.float]] = None,
                  size_kibibytes: pulumi.Input[Optional[_builtins.float]] = None,
@@ -61,8 +62,13 @@ class ComputeV1FilesystemArgs:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] size_bytes: *Cannot be set alongside size_kibibytes,<span pulumi-lang-nodejs=" sizeMebibytes " pulumi-lang-dotnet=" SizeMebibytes " pulumi-lang-go=" sizeMebibytes " pulumi-lang-python=" size_mebibytes " pulumi-lang-yaml=" sizeMebibytes " pulumi-lang-java=" sizeMebibytes " pulumi-lang-hcl=" size_mebibytes "> sizeMebibytes </span>or size_gibibytes.*
         :param pulumi.Input[_builtins.float] size_gibibytes: *Cannot be set alongside size_bytes,<span pulumi-lang-nodejs=" sizeKibibytes " pulumi-lang-dotnet=" SizeKibibytes " pulumi-lang-go=" sizeKibibytes " pulumi-lang-python=" size_kibibytes " pulumi-lang-yaml=" sizeKibibytes " pulumi-lang-java=" sizeKibibytes " pulumi-lang-hcl=" size_kibibytes "> sizeKibibytes </span>or size_mebibytes.*
         :param pulumi.Input[_builtins.float] size_kibibytes: *Cannot be set alongside size_bytes,<span pulumi-lang-nodejs=" sizeMebibytes " pulumi-lang-dotnet=" SizeMebibytes " pulumi-lang-go=" sizeMebibytes " pulumi-lang-python=" size_mebibytes " pulumi-lang-yaml=" sizeMebibytes " pulumi-lang-java=" sizeMebibytes " pulumi-lang-hcl=" size_mebibytes "> sizeMebibytes </span>or size_gibibytes.*
@@ -81,6 +87,8 @@ class ComputeV1FilesystemArgs:
             pulumi.set(__self__, "name", name)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if size_bytes is not None:
             pulumi.set(__self__, "size_bytes", size_bytes)
         if size_gibibytes is not None:
@@ -175,7 +183,7 @@ class ComputeV1FilesystemArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -194,6 +202,22 @@ class ComputeV1FilesystemArgs:
     @parent_id.setter
     def parent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter(name="sizeBytes")
@@ -255,6 +279,7 @@ class _ComputeV1FilesystemState:
                  metadata: pulumi.Input[Optional['ComputeV1FilesystemMetadataArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_version: pulumi.Input[Optional[_builtins.float]] = None,
                  size_bytes: pulumi.Input[Optional[_builtins.float]] = None,
                  size_gibibytes: pulumi.Input[Optional[_builtins.float]] = None,
@@ -284,14 +309,18 @@ class _ComputeV1FilesystemState:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input[_builtins.float] size_bytes: *Cannot be set alongside size_kibibytes,<span pulumi-lang-nodejs=" sizeMebibytes " pulumi-lang-dotnet=" SizeMebibytes " pulumi-lang-go=" sizeMebibytes " pulumi-lang-python=" size_mebibytes " pulumi-lang-yaml=" sizeMebibytes " pulumi-lang-java=" sizeMebibytes " pulumi-lang-hcl=" size_mebibytes "> sizeMebibytes </span>or size_gibibytes.*
         :param pulumi.Input[_builtins.float] size_gibibytes: *Cannot be set alongside size_bytes,<span pulumi-lang-nodejs=" sizeKibibytes " pulumi-lang-dotnet=" SizeKibibytes " pulumi-lang-go=" sizeKibibytes " pulumi-lang-python=" size_kibibytes " pulumi-lang-yaml=" sizeKibibytes " pulumi-lang-java=" sizeKibibytes " pulumi-lang-hcl=" size_kibibytes "> sizeKibibytes </span>or size_mebibytes.*
         :param pulumi.Input[_builtins.float] size_kibibytes: *Cannot be set alongside size_bytes,<span pulumi-lang-nodejs=" sizeMebibytes " pulumi-lang-dotnet=" SizeMebibytes " pulumi-lang-go=" sizeMebibytes " pulumi-lang-python=" size_mebibytes " pulumi-lang-yaml=" sizeMebibytes " pulumi-lang-java=" sizeMebibytes " pulumi-lang-hcl=" size_mebibytes "> sizeMebibytes </span>or size_gibibytes.*
@@ -332,6 +361,8 @@ class _ComputeV1FilesystemState:
             pulumi.set(__self__, "name", name)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if resource_version is not None:
             pulumi.set(__self__, "resource_version", resource_version)
         if size_bytes is not None:
@@ -437,7 +468,7 @@ class _ComputeV1FilesystemState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -458,6 +489,22 @@ class _ComputeV1FilesystemState:
         pulumi.set(self, "parent_id", value)
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
@@ -466,7 +513,6 @@ class _ComputeV1FilesystemState:
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 
@@ -585,6 +631,7 @@ class ComputeV1Filesystem(pulumi.CustomResource):
                  metadata: pulumi.Input[Optional[Union['ComputeV1FilesystemMetadataArgs', 'ComputeV1FilesystemMetadataArgsDict', 'outputs.ComputeV1FilesystemMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  size_bytes: pulumi.Input[Optional[_builtins.float]] = None,
                  size_gibibytes: pulumi.Input[Optional[_builtins.float]] = None,
                  size_kibibytes: pulumi.Input[Optional[_builtins.float]] = None,
@@ -608,8 +655,13 @@ class ComputeV1Filesystem(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] size_bytes: *Cannot be set alongside size_kibibytes,<span pulumi-lang-nodejs=" sizeMebibytes " pulumi-lang-dotnet=" SizeMebibytes " pulumi-lang-go=" sizeMebibytes " pulumi-lang-python=" size_mebibytes " pulumi-lang-yaml=" sizeMebibytes " pulumi-lang-java=" sizeMebibytes " pulumi-lang-hcl=" size_mebibytes "> sizeMebibytes </span>or size_gibibytes.*
         :param pulumi.Input[_builtins.float] size_gibibytes: *Cannot be set alongside size_bytes,<span pulumi-lang-nodejs=" sizeKibibytes " pulumi-lang-dotnet=" SizeKibibytes " pulumi-lang-go=" sizeKibibytes " pulumi-lang-python=" size_kibibytes " pulumi-lang-yaml=" sizeKibibytes " pulumi-lang-java=" sizeKibibytes " pulumi-lang-hcl=" size_kibibytes "> sizeKibibytes </span>or size_mebibytes.*
         :param pulumi.Input[_builtins.float] size_kibibytes: *Cannot be set alongside size_bytes,<span pulumi-lang-nodejs=" sizeMebibytes " pulumi-lang-dotnet=" SizeMebibytes " pulumi-lang-go=" sizeMebibytes " pulumi-lang-python=" size_mebibytes " pulumi-lang-yaml=" sizeMebibytes " pulumi-lang-java=" sizeMebibytes " pulumi-lang-hcl=" size_mebibytes "> sizeMebibytes </span>or size_gibibytes.*
@@ -659,6 +711,7 @@ class ComputeV1Filesystem(pulumi.CustomResource):
                  metadata: pulumi.Input[Optional[Union['ComputeV1FilesystemMetadataArgs', 'ComputeV1FilesystemMetadataArgsDict', 'outputs.ComputeV1FilesystemMetadata']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  size_bytes: pulumi.Input[Optional[_builtins.float]] = None,
                  size_gibibytes: pulumi.Input[Optional[_builtins.float]] = None,
                  size_kibibytes: pulumi.Input[Optional[_builtins.float]] = None,
@@ -679,6 +732,7 @@ class ComputeV1Filesystem(pulumi.CustomResource):
             __props__.__dict__["metadata"] = metadata
             __props__.__dict__["name"] = name
             __props__.__dict__["parent_id"] = parent_id
+            __props__.__dict__["region"] = region
             __props__.__dict__["size_bytes"] = size_bytes
             __props__.__dict__["size_gibibytes"] = size_gibibytes
             __props__.__dict__["size_kibibytes"] = size_kibibytes
@@ -710,6 +764,7 @@ class ComputeV1Filesystem(pulumi.CustomResource):
             metadata: pulumi.Input[Optional[Union['ComputeV1FilesystemMetadataArgs', 'ComputeV1FilesystemMetadataArgsDict', 'outputs.ComputeV1FilesystemMetadata']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
             resource_version: pulumi.Input[Optional[_builtins.float]] = None,
             size_bytes: pulumi.Input[Optional[_builtins.float]] = None,
             size_gibibytes: pulumi.Input[Optional[_builtins.float]] = None,
@@ -743,14 +798,18 @@ class ComputeV1Filesystem(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
         :param pulumi.Input[_builtins.float] size_bytes: *Cannot be set alongside size_kibibytes,<span pulumi-lang-nodejs=" sizeMebibytes " pulumi-lang-dotnet=" SizeMebibytes " pulumi-lang-go=" sizeMebibytes " pulumi-lang-python=" size_mebibytes " pulumi-lang-yaml=" sizeMebibytes " pulumi-lang-java=" sizeMebibytes " pulumi-lang-hcl=" size_mebibytes "> sizeMebibytes </span>or size_gibibytes.*
         :param pulumi.Input[_builtins.float] size_gibibytes: *Cannot be set alongside size_bytes,<span pulumi-lang-nodejs=" sizeKibibytes " pulumi-lang-dotnet=" SizeKibibytes " pulumi-lang-go=" sizeKibibytes " pulumi-lang-python=" size_kibibytes " pulumi-lang-yaml=" sizeKibibytes " pulumi-lang-java=" sizeKibibytes " pulumi-lang-hcl=" size_kibibytes "> sizeKibibytes </span>or size_mebibytes.*
         :param pulumi.Input[_builtins.float] size_kibibytes: *Cannot be set alongside size_bytes,<span pulumi-lang-nodejs=" sizeMebibytes " pulumi-lang-dotnet=" SizeMebibytes " pulumi-lang-go=" sizeMebibytes " pulumi-lang-python=" size_mebibytes " pulumi-lang-yaml=" sizeMebibytes " pulumi-lang-java=" sizeMebibytes " pulumi-lang-hcl=" size_mebibytes "> sizeMebibytes </span>or size_gibibytes.*
@@ -787,6 +846,7 @@ class ComputeV1Filesystem(pulumi.CustomResource):
         __props__.__dict__["metadata"] = metadata
         __props__.__dict__["name"] = name
         __props__.__dict__["parent_id"] = parent_id
+        __props__.__dict__["region"] = region
         __props__.__dict__["resource_version"] = resource_version
         __props__.__dict__["size_bytes"] = size_bytes
         __props__.__dict__["size_gibibytes"] = size_gibibytes
@@ -796,6 +856,46 @@ class ComputeV1Filesystem(pulumi.CustomResource):
         __props__.__dict__["type"] = type
         __props__.__dict__["updated_at"] = updated_at
         return ComputeV1Filesystem(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            block_size_bytes: pulumi.Input[Optional[_builtins.float]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            forbid_deletion: pulumi.Input[Optional[_builtins.bool]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            metadata: pulumi.Input[Optional[Union['ComputeV1FilesystemMetadataArgs', 'ComputeV1FilesystemMetadataArgsDict', 'outputs.ComputeV1FilesystemMetadata']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_version: pulumi.Input[Optional[_builtins.float]] = None,
+            size_bytes: pulumi.Input[Optional[_builtins.float]] = None,
+            size_gibibytes: pulumi.Input[Optional[_builtins.float]] = None,
+            size_kibibytes: pulumi.Input[Optional[_builtins.float]] = None,
+            size_mebibytes: pulumi.Input[Optional[_builtins.float]] = None,
+            status: pulumi.Input[Optional[Union['ComputeV1FilesystemStatusArgs', 'ComputeV1FilesystemStatusArgsDict', 'outputs.ComputeV1FilesystemStatus']]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["blockSizeBytes"] = block_size_bytes
+        __props__["createdAt"] = created_at
+        __props__["forbidDeletion"] = forbid_deletion
+        __props__["labels"] = labels
+        __props__["labelsAll"] = labels_all
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["parentId"] = parent_id
+        __props__["region"] = region
+        __props__["resourceVersion"] = resource_version
+        __props__["sizeBytes"] = size_bytes
+        __props__["sizeGibibytes"] = size_gibibytes
+        __props__["sizeKibibytes"] = size_kibibytes
+        __props__["sizeMebibytes"] = size_mebibytes
+        __props__["status"] = status
+        __props__["type"] = type
+        __props__["updatedAt"] = updated_at
+        return pulumi.runtime.exists_resource(None, 'nebius:index/computeV1Filesystem:ComputeV1Filesystem', id, __props__, opts or pulumi.ResourceOptions(), package_ref=_utilities.get_package())
 
     @_builtins.property
     @pulumi.getter(name="blockSizeBytes")
@@ -861,7 +961,7 @@ class ComputeV1Filesystem(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -874,6 +974,18 @@ class ComputeV1Filesystem(pulumi.CustomResource):
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Output[_builtins.str]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Output[_builtins.float]:
         """
@@ -882,7 +994,6 @@ class ComputeV1Filesystem(pulumi.CustomResource):
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 

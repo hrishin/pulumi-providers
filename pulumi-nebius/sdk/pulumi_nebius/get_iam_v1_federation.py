@@ -27,13 +27,16 @@ class GetIamV1FederationResult:
     """
     A collection of values returned by getIamV1Federation.
     """
-    def __init__(__self__, active=None, created_at=None, id=None, labels=None, metadata=None, name=None, parent_id=None, resource_version=None, saml_settings=None, status=None, updated_at=None, user_account_auto_creation=None):
+    def __init__(__self__, active=None, created_at=None, default_group_ids=None, id=None, labels=None, metadata=None, name=None, parent_id=None, region=None, resource_version=None, saml_settings=None, status=None, updated_at=None, user_account_auto_creation=None):
         if active and not isinstance(active, bool):
             raise TypeError("Expected argument 'active' to be a bool")
         pulumi.set(__self__, "active", active)
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
+        if default_group_ids and not isinstance(default_group_ids, list):
+            raise TypeError("Expected argument 'default_group_ids' to be a list")
+        pulumi.set(__self__, "default_group_ids", default_group_ids)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
@@ -49,6 +52,9 @@ class GetIamV1FederationResult:
         if parent_id and not isinstance(parent_id, str):
             raise TypeError("Expected argument 'parent_id' to be a str")
         pulumi.set(__self__, "parent_id", parent_id)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if resource_version and not isinstance(resource_version, float):
             raise TypeError("Expected argument 'resource_version' to be a float")
         pulumi.set(__self__, "resource_version", resource_version)
@@ -77,6 +83,11 @@ class GetIamV1FederationResult:
         return pulumi.get(self, "created_at")
 
     @_builtins.property
+    @pulumi.getter(name="defaultGroupIds")
+    def default_group_ids(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "default_group_ids")
+
+    @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         return pulumi.get(self, "id")
@@ -100,6 +111,11 @@ class GetIamV1FederationResult:
     @pulumi.getter(name="parentId")
     def parent_id(self) -> _builtins.str:
         return pulumi.get(self, "parent_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
 
     @_builtins.property
     @pulumi.getter(name="resourceVersion")
@@ -135,11 +151,13 @@ class AwaitableGetIamV1FederationResult(GetIamV1FederationResult):
         return GetIamV1FederationResult(
             active=self.active,
             created_at=self.created_at,
+            default_group_ids=self.default_group_ids,
             id=self.id,
             labels=self.labels,
             metadata=self.metadata,
             name=self.name,
             parent_id=self.parent_id,
+            region=self.region,
             resource_version=self.resource_version,
             saml_settings=self.saml_settings,
             status=self.status,
@@ -150,6 +168,7 @@ class AwaitableGetIamV1FederationResult(GetIamV1FederationResult):
 def get_iam_v1_federation(id: Optional[_builtins.str] = None,
                           name: Optional[_builtins.str] = None,
                           parent_id: Optional[_builtins.str] = None,
+                          region: Optional[_builtins.str] = None,
                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIamV1FederationResult:
     """
     Use this data source to access information about an existing resource.
@@ -158,17 +177,20 @@ def get_iam_v1_federation(id: Optional[_builtins.str] = None,
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getIamV1Federation:getIamV1Federation', __args__, opts=opts, typ=GetIamV1FederationResult, package_ref=_utilities.get_package()).value
 
     return AwaitableGetIamV1FederationResult(
         active=pulumi.get(__ret__, 'active'),
         created_at=pulumi.get(__ret__, 'created_at'),
+        default_group_ids=pulumi.get(__ret__, 'default_group_ids'),
         id=pulumi.get(__ret__, 'id'),
         labels=pulumi.get(__ret__, 'labels'),
         metadata=pulumi.get(__ret__, 'metadata'),
         name=pulumi.get(__ret__, 'name'),
         parent_id=pulumi.get(__ret__, 'parent_id'),
+        region=pulumi.get(__ret__, 'region'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         saml_settings=pulumi.get(__ret__, 'saml_settings'),
         status=pulumi.get(__ret__, 'status'),
@@ -177,6 +199,7 @@ def get_iam_v1_federation(id: Optional[_builtins.str] = None,
 def get_iam_v1_federation_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                  parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIamV1FederationResult]:
     """
     Use this data source to access information about an existing resource.
@@ -185,16 +208,19 @@ def get_iam_v1_federation_output(id: pulumi.Input[Optional[Optional[_builtins.st
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getIamV1Federation:getIamV1Federation', __args__, opts=opts, typ=GetIamV1FederationResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetIamV1FederationResult(
         active=pulumi.get(__response__, 'active'),
         created_at=pulumi.get(__response__, 'created_at'),
+        default_group_ids=pulumi.get(__response__, 'default_group_ids'),
         id=pulumi.get(__response__, 'id'),
         labels=pulumi.get(__response__, 'labels'),
         metadata=pulumi.get(__response__, 'metadata'),
         name=pulumi.get(__response__, 'name'),
         parent_id=pulumi.get(__response__, 'parent_id'),
+        region=pulumi.get(__response__, 'region'),
         resource_version=pulumi.get(__response__, 'resource_version'),
         saml_settings=pulumi.get(__response__, 'saml_settings'),
         status=pulumi.get(__response__, 'status'),

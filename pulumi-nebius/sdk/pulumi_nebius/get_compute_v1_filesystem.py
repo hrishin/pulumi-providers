@@ -27,7 +27,7 @@ class GetComputeV1FilesystemResult:
     """
     A collection of values returned by getComputeV1Filesystem.
     """
-    def __init__(__self__, block_size_bytes=None, created_at=None, forbid_deletion=None, id=None, labels=None, metadata=None, name=None, parent_id=None, resource_version=None, size_bytes=None, size_gibibytes=None, size_kibibytes=None, size_mebibytes=None, status=None, type=None, updated_at=None):
+    def __init__(__self__, block_size_bytes=None, created_at=None, forbid_deletion=None, id=None, labels=None, metadata=None, name=None, parent_id=None, region=None, resource_version=None, size_bytes=None, size_gibibytes=None, size_kibibytes=None, size_mebibytes=None, status=None, type=None, updated_at=None):
         if block_size_bytes and not isinstance(block_size_bytes, float):
             raise TypeError("Expected argument 'block_size_bytes' to be a float")
         pulumi.set(__self__, "block_size_bytes", block_size_bytes)
@@ -52,6 +52,9 @@ class GetComputeV1FilesystemResult:
         if parent_id and not isinstance(parent_id, str):
             raise TypeError("Expected argument 'parent_id' to be a str")
         pulumi.set(__self__, "parent_id", parent_id)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if resource_version and not isinstance(resource_version, float):
             raise TypeError("Expected argument 'resource_version' to be a float")
         pulumi.set(__self__, "resource_version", resource_version)
@@ -118,6 +121,11 @@ class GetComputeV1FilesystemResult:
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> _builtins.float:
         return pulumi.get(self, "resource_version")
@@ -172,6 +180,7 @@ class AwaitableGetComputeV1FilesystemResult(GetComputeV1FilesystemResult):
             metadata=self.metadata,
             name=self.name,
             parent_id=self.parent_id,
+            region=self.region,
             resource_version=self.resource_version,
             size_bytes=self.size_bytes,
             size_gibibytes=self.size_gibibytes,
@@ -185,6 +194,7 @@ class AwaitableGetComputeV1FilesystemResult(GetComputeV1FilesystemResult):
 def get_compute_v1_filesystem(id: Optional[_builtins.str] = None,
                               name: Optional[_builtins.str] = None,
                               parent_id: Optional[_builtins.str] = None,
+                              region: Optional[_builtins.str] = None,
                               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetComputeV1FilesystemResult:
     """
     Use this data source to access information about an existing resource.
@@ -193,6 +203,7 @@ def get_compute_v1_filesystem(id: Optional[_builtins.str] = None,
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getComputeV1Filesystem:getComputeV1Filesystem', __args__, opts=opts, typ=GetComputeV1FilesystemResult, package_ref=_utilities.get_package()).value
 
@@ -205,6 +216,7 @@ def get_compute_v1_filesystem(id: Optional[_builtins.str] = None,
         metadata=pulumi.get(__ret__, 'metadata'),
         name=pulumi.get(__ret__, 'name'),
         parent_id=pulumi.get(__ret__, 'parent_id'),
+        region=pulumi.get(__ret__, 'region'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         size_bytes=pulumi.get(__ret__, 'size_bytes'),
         size_gibibytes=pulumi.get(__ret__, 'size_gibibytes'),
@@ -216,6 +228,7 @@ def get_compute_v1_filesystem(id: Optional[_builtins.str] = None,
 def get_compute_v1_filesystem_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                      parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeV1FilesystemResult]:
     """
     Use this data source to access information about an existing resource.
@@ -224,6 +237,7 @@ def get_compute_v1_filesystem_output(id: pulumi.Input[Optional[Optional[_builtin
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getComputeV1Filesystem:getComputeV1Filesystem', __args__, opts=opts, typ=GetComputeV1FilesystemResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetComputeV1FilesystemResult(
@@ -235,6 +249,7 @@ def get_compute_v1_filesystem_output(id: pulumi.Input[Optional[Optional[_builtin
         metadata=pulumi.get(__response__, 'metadata'),
         name=pulumi.get(__response__, 'name'),
         parent_id=pulumi.get(__response__, 'parent_id'),
+        region=pulumi.get(__response__, 'region'),
         resource_version=pulumi.get(__response__, 'resource_version'),
         size_bytes=pulumi.get(__response__, 'size_bytes'),
         size_gibibytes=pulumi.get(__response__, 'size_gibibytes'),

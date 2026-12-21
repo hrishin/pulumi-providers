@@ -498,8 +498,10 @@ class Provider(pulumi.ProviderResource):
             __props__.__dict__["retries"] = pulumi.Output.from_input(retries).apply(pulumi.runtime.to_json) if retries is not None else None
             __props__.__dict__["service_account"] = pulumi.Output.from_input(service_account).apply(pulumi.runtime.to_json) if service_account is not None else None
             __props__.__dict__["timeout"] = timeout
-            __props__.__dict__["token"] = token
+            __props__.__dict__["token"] = None if token is None else pulumi.Output.secret(token)
             __props__.__dict__["versioned_ephemeral_values"] = pulumi.Output.secret(versioned_ephemeral_values).apply(pulumi.runtime.to_json) if versioned_ephemeral_values is not None else None
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["token"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Provider, __self__).__init__(
             'nebius',
             resource_name,

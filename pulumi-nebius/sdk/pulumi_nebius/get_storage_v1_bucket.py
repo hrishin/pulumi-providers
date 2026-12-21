@@ -27,7 +27,7 @@ class GetStorageV1BucketResult:
     """
     A collection of values returned by getStorageV1Bucket.
     """
-    def __init__(__self__, bucket_policy=None, cors=None, created_at=None, default_storage_class=None, filesystem_bucket=None, force_storage_class=None, id=None, labels=None, last_access=None, lifecycle_configuration=None, max_size_bytes=None, metadata=None, name=None, object_audit_logging=None, parent_id=None, resource_version=None, status=None, updated_at=None, versioning_policy=None):
+    def __init__(__self__, bucket_policy=None, cors=None, created_at=None, default_storage_class=None, filesystem_bucket=None, force_storage_class=None, id=None, labels=None, last_access=None, lifecycle_configuration=None, max_size_bytes=None, metadata=None, name=None, object_audit_logging=None, parent_id=None, read_optimized=None, region=None, resource_version=None, smart_cache=None, status=None, updated_at=None, versioning_policy=None):
         if bucket_policy and not isinstance(bucket_policy, dict):
             raise TypeError("Expected argument 'bucket_policy' to be a dict")
         pulumi.set(__self__, "bucket_policy", bucket_policy)
@@ -73,9 +73,18 @@ class GetStorageV1BucketResult:
         if parent_id and not isinstance(parent_id, str):
             raise TypeError("Expected argument 'parent_id' to be a str")
         pulumi.set(__self__, "parent_id", parent_id)
+        if read_optimized and not isinstance(read_optimized, dict):
+            raise TypeError("Expected argument 'read_optimized' to be a dict")
+        pulumi.set(__self__, "read_optimized", read_optimized)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if resource_version and not isinstance(resource_version, float):
             raise TypeError("Expected argument 'resource_version' to be a float")
         pulumi.set(__self__, "resource_version", resource_version)
+        if smart_cache and not isinstance(smart_cache, dict):
+            raise TypeError("Expected argument 'smart_cache' to be a dict")
+        pulumi.set(__self__, "smart_cache", smart_cache)
         if status and not isinstance(status, dict):
             raise TypeError("Expected argument 'status' to be a dict")
         pulumi.set(__self__, "status", status)
@@ -162,9 +171,24 @@ class GetStorageV1BucketResult:
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter(name="readOptimized")
+    def read_optimized(self) -> 'outputs.GetStorageV1BucketReadOptimizedResult':
+        return pulumi.get(self, "read_optimized")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> _builtins.float:
         return pulumi.get(self, "resource_version")
+
+    @_builtins.property
+    @pulumi.getter(name="smartCache")
+    def smart_cache(self) -> 'outputs.GetStorageV1BucketSmartCacheResult':
+        return pulumi.get(self, "smart_cache")
 
     @_builtins.property
     @pulumi.getter
@@ -203,7 +227,10 @@ class AwaitableGetStorageV1BucketResult(GetStorageV1BucketResult):
             name=self.name,
             object_audit_logging=self.object_audit_logging,
             parent_id=self.parent_id,
+            read_optimized=self.read_optimized,
+            region=self.region,
             resource_version=self.resource_version,
+            smart_cache=self.smart_cache,
             status=self.status,
             updated_at=self.updated_at,
             versioning_policy=self.versioning_policy)
@@ -212,6 +239,7 @@ class AwaitableGetStorageV1BucketResult(GetStorageV1BucketResult):
 def get_storage_v1_bucket(id: Optional[_builtins.str] = None,
                           name: Optional[_builtins.str] = None,
                           parent_id: Optional[_builtins.str] = None,
+                          region: Optional[_builtins.str] = None,
                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetStorageV1BucketResult:
     """
     Use this data source to access information about an existing resource.
@@ -220,6 +248,7 @@ def get_storage_v1_bucket(id: Optional[_builtins.str] = None,
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getStorageV1Bucket:getStorageV1Bucket', __args__, opts=opts, typ=GetStorageV1BucketResult, package_ref=_utilities.get_package()).value
 
@@ -239,13 +268,17 @@ def get_storage_v1_bucket(id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         object_audit_logging=pulumi.get(__ret__, 'object_audit_logging'),
         parent_id=pulumi.get(__ret__, 'parent_id'),
+        read_optimized=pulumi.get(__ret__, 'read_optimized'),
+        region=pulumi.get(__ret__, 'region'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
+        smart_cache=pulumi.get(__ret__, 'smart_cache'),
         status=pulumi.get(__ret__, 'status'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
         versioning_policy=pulumi.get(__ret__, 'versioning_policy'))
 def get_storage_v1_bucket_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                  parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStorageV1BucketResult]:
     """
     Use this data source to access information about an existing resource.
@@ -254,6 +287,7 @@ def get_storage_v1_bucket_output(id: pulumi.Input[Optional[Optional[_builtins.st
     __args__['id'] = id
     __args__['name'] = name
     __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getStorageV1Bucket:getStorageV1Bucket', __args__, opts=opts, typ=GetStorageV1BucketResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetStorageV1BucketResult(
@@ -272,7 +306,10 @@ def get_storage_v1_bucket_output(id: pulumi.Input[Optional[Optional[_builtins.st
         name=pulumi.get(__response__, 'name'),
         object_audit_logging=pulumi.get(__response__, 'object_audit_logging'),
         parent_id=pulumi.get(__response__, 'parent_id'),
+        read_optimized=pulumi.get(__response__, 'read_optimized'),
+        region=pulumi.get(__response__, 'region'),
         resource_version=pulumi.get(__response__, 'resource_version'),
+        smart_cache=pulumi.get(__response__, 'smart_cache'),
         status=pulumi.get(__response__, 'status'),
         updated_at=pulumi.get(__response__, 'updated_at'),
         versioning_policy=pulumi.get(__response__, 'versioning_policy')))

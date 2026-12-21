@@ -27,7 +27,7 @@ class GetIamV1AuthPublicKeyResult:
     """
     A collection of values returned by getIamV1AuthPublicKey.
     """
-    def __init__(__self__, account=None, created_at=None, data=None, description=None, expires_at=None, id=None, labels=None, metadata=None, name=None, parent_id=None, resource_version=None, status=None, updated_at=None):
+    def __init__(__self__, account=None, created_at=None, data=None, description=None, expires_at=None, id=None, labels=None, metadata=None, name=None, parent_id=None, region=None, resource_version=None, status=None, updated_at=None):
         if account and not isinstance(account, dict):
             raise TypeError("Expected argument 'account' to be a dict")
         pulumi.set(__self__, "account", account)
@@ -58,6 +58,9 @@ class GetIamV1AuthPublicKeyResult:
         if parent_id and not isinstance(parent_id, str):
             raise TypeError("Expected argument 'parent_id' to be a str")
         pulumi.set(__self__, "parent_id", parent_id)
+        if region and not isinstance(region, str):
+            raise TypeError("Expected argument 'region' to be a str")
+        pulumi.set(__self__, "region", region)
         if resource_version and not isinstance(resource_version, float):
             raise TypeError("Expected argument 'resource_version' to be a float")
         pulumi.set(__self__, "resource_version", resource_version)
@@ -119,6 +122,11 @@ class GetIamV1AuthPublicKeyResult:
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> _builtins.float:
         return pulumi.get(self, "resource_version")
@@ -150,18 +158,25 @@ class AwaitableGetIamV1AuthPublicKeyResult(GetIamV1AuthPublicKeyResult):
             metadata=self.metadata,
             name=self.name,
             parent_id=self.parent_id,
+            region=self.region,
             resource_version=self.resource_version,
             status=self.status,
             updated_at=self.updated_at)
 
 
 def get_iam_v1_auth_public_key(id: Optional[_builtins.str] = None,
+                               name: Optional[_builtins.str] = None,
+                               parent_id: Optional[_builtins.str] = None,
+                               region: Optional[_builtins.str] = None,
                                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetIamV1AuthPublicKeyResult:
     """
     Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['id'] = id
+    __args__['name'] = name
+    __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('nebius:index/getIamV1AuthPublicKey:getIamV1AuthPublicKey', __args__, opts=opts, typ=GetIamV1AuthPublicKeyResult, package_ref=_utilities.get_package()).value
 
@@ -176,16 +191,23 @@ def get_iam_v1_auth_public_key(id: Optional[_builtins.str] = None,
         metadata=pulumi.get(__ret__, 'metadata'),
         name=pulumi.get(__ret__, 'name'),
         parent_id=pulumi.get(__ret__, 'parent_id'),
+        region=pulumi.get(__ret__, 'region'),
         resource_version=pulumi.get(__ret__, 'resource_version'),
         status=pulumi.get(__ret__, 'status'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_iam_v1_auth_public_key_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+def get_iam_v1_auth_public_key_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      parent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIamV1AuthPublicKeyResult]:
     """
     Use this data source to access information about an existing resource.
     """
     __args__ = dict()
     __args__['id'] = id
+    __args__['name'] = name
+    __args__['parentId'] = parent_id
+    __args__['region'] = region
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('nebius:index/getIamV1AuthPublicKey:getIamV1AuthPublicKey', __args__, opts=opts, typ=GetIamV1AuthPublicKeyResult, package_ref=_utilities.get_package())
     return __ret__.apply(lambda __response__: GetIamV1AuthPublicKeyResult(
@@ -199,6 +221,7 @@ def get_iam_v1_auth_public_key_output(id: pulumi.Input[Optional[_builtins.str]] 
         metadata=pulumi.get(__response__, 'metadata'),
         name=pulumi.get(__response__, 'name'),
         parent_id=pulumi.get(__response__, 'parent_id'),
+        region=pulumi.get(__response__, 'region'),
         resource_version=pulumi.get(__response__, 'resource_version'),
         status=pulumi.get(__response__, 'status'),
         updated_at=pulumi.get(__response__, 'updated_at')))

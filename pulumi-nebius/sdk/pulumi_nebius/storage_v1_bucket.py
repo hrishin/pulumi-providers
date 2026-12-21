@@ -34,6 +34,9 @@ class StorageV1BucketArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  object_audit_logging: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 read_optimized: pulumi.Input[Optional['StorageV1BucketReadOptimizedArgs']] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 smart_cache: pulumi.Input[Optional['StorageV1BucketSmartCacheArgs']] = None,
                  versioning_policy: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a StorageV1Bucket resource.
@@ -104,7 +107,7 @@ class StorageV1BucketArgs:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] object_audit_logging: :
                
                   Object audit logging specifies which requests must be logged - none, all or mutational only.
@@ -118,6 +121,16 @@ class StorageV1BucketArgs:
                   - `MUTATE_ONLY` - Logging enabled only for mutating requests.
                   - `ALL` - Logging enabled for all requests.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input['StorageV1BucketReadOptimizedArgs'] read_optimized: Configuration to optimize buckets for high read load.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
+        :param pulumi.Input['StorageV1BucketSmartCacheArgs'] smart_cache: :
+               
+                  Smart cache configuration for a bucket. Defines which cache to use and a rule to determine whether object
+                  must be cached at all.
         :param pulumi.Input[_builtins.str] versioning_policy: :
                
                   Supports transitions:
@@ -160,6 +173,12 @@ class StorageV1BucketArgs:
             pulumi.set(__self__, "object_audit_logging", object_audit_logging)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if read_optimized is not None:
+            pulumi.set(__self__, "read_optimized", read_optimized)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
+        if smart_cache is not None:
+            pulumi.set(__self__, "smart_cache", smart_cache)
         if versioning_policy is not None:
             pulumi.set(__self__, "versioning_policy", versioning_policy)
 
@@ -343,7 +362,7 @@ class StorageV1BucketArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -385,6 +404,49 @@ class StorageV1BucketArgs:
     @parent_id.setter
     def parent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "parent_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="readOptimized")
+    def read_optimized(self) -> pulumi.Input[Optional['StorageV1BucketReadOptimizedArgs']]:
+        """
+        Configuration to optimize buckets for high read load.
+        """
+        return pulumi.get(self, "read_optimized")
+
+    @read_optimized.setter
+    def read_optimized(self, value: pulumi.Input[Optional['StorageV1BucketReadOptimizedArgs']]):
+        pulumi.set(self, "read_optimized", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="smartCache")
+    def smart_cache(self) -> pulumi.Input[Optional['StorageV1BucketSmartCacheArgs']]:
+        """
+        :
+
+           Smart cache configuration for a bucket. Defines which cache to use and a rule to determine whether object
+           must be cached at all.
+        """
+        return pulumi.get(self, "smart_cache")
+
+    @smart_cache.setter
+    def smart_cache(self, value: pulumi.Input[Optional['StorageV1BucketSmartCacheArgs']]):
+        pulumi.set(self, "smart_cache", value)
 
     @_builtins.property
     @pulumi.getter(name="versioningPolicy")
@@ -431,7 +493,10 @@ class _StorageV1BucketState:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  object_audit_logging: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 read_optimized: pulumi.Input[Optional['StorageV1BucketReadOptimizedArgs']] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_version: pulumi.Input[Optional[_builtins.float]] = None,
+                 smart_cache: pulumi.Input[Optional['StorageV1BucketSmartCacheArgs']] = None,
                  status: pulumi.Input[Optional['StorageV1BucketStatusArgs']] = None,
                  updated_at: pulumi.Input[Optional[_builtins.str]] = None,
                  versioning_policy: pulumi.Input[Optional[_builtins.str]] = None):
@@ -510,7 +575,7 @@ class _StorageV1BucketState:
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] object_audit_logging: :
                
                   Object audit logging specifies which requests must be logged - none, all or mutational only.
@@ -524,12 +589,21 @@ class _StorageV1BucketState:
                   - `MUTATE_ONLY` - Logging enabled only for mutating requests.
                   - `ALL` - Logging enabled for all requests.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input['StorageV1BucketReadOptimizedArgs'] read_optimized: Configuration to optimize buckets for high read load.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
+        :param pulumi.Input['StorageV1BucketSmartCacheArgs'] smart_cache: :
+               
+                  Smart cache configuration for a bucket. Defines which cache to use and a rule to determine whether object
+                  must be cached at all.
         :param pulumi.Input[_builtins.str] updated_at: :
                
                   Timestamp indicating when the resource was last updated.
@@ -581,8 +655,14 @@ class _StorageV1BucketState:
             pulumi.set(__self__, "object_audit_logging", object_audit_logging)
         if parent_id is not None:
             pulumi.set(__self__, "parent_id", parent_id)
+        if read_optimized is not None:
+            pulumi.set(__self__, "read_optimized", read_optimized)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
         if resource_version is not None:
             pulumi.set(__self__, "resource_version", resource_version)
+        if smart_cache is not None:
+            pulumi.set(__self__, "smart_cache", smart_cache)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if updated_at is not None:
@@ -798,7 +878,7 @@ class _StorageV1BucketState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -842,6 +922,34 @@ class _StorageV1BucketState:
         pulumi.set(self, "parent_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="readOptimized")
+    def read_optimized(self) -> pulumi.Input[Optional['StorageV1BucketReadOptimizedArgs']]:
+        """
+        Configuration to optimize buckets for high read load.
+        """
+        return pulumi.get(self, "read_optimized")
+
+    @read_optimized.setter
+    def read_optimized(self, value: pulumi.Input[Optional['StorageV1BucketReadOptimizedArgs']]):
+        pulumi.set(self, "read_optimized", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
@@ -850,13 +958,27 @@ class _StorageV1BucketState:
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
 
     @resource_version.setter
     def resource_version(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "resource_version", value)
+
+    @_builtins.property
+    @pulumi.getter(name="smartCache")
+    def smart_cache(self) -> pulumi.Input[Optional['StorageV1BucketSmartCacheArgs']]:
+        """
+        :
+
+           Smart cache configuration for a bucket. Defines which cache to use and a rule to determine whether object
+           must be cached at all.
+        """
+        return pulumi.get(self, "smart_cache")
+
+    @smart_cache.setter
+    def smart_cache(self, value: pulumi.Input[Optional['StorageV1BucketSmartCacheArgs']]):
+        pulumi.set(self, "smart_cache", value)
 
     @_builtins.property
     @pulumi.getter
@@ -929,6 +1051,9 @@ class StorageV1Bucket(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  object_audit_logging: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 read_optimized: pulumi.Input[Optional[Union['StorageV1BucketReadOptimizedArgs', 'StorageV1BucketReadOptimizedArgsDict', 'outputs.StorageV1BucketReadOptimized']]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 smart_cache: pulumi.Input[Optional[Union['StorageV1BucketSmartCacheArgs', 'StorageV1BucketSmartCacheArgsDict', 'outputs.StorageV1BucketSmartCache']]] = None,
                  versioning_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -1002,7 +1127,7 @@ class StorageV1Bucket(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] object_audit_logging: :
                
                   Object audit logging specifies which requests must be logged - none, all or mutational only.
@@ -1016,6 +1141,16 @@ class StorageV1Bucket(pulumi.CustomResource):
                   - `MUTATE_ONLY` - Logging enabled only for mutating requests.
                   - `ALL` - Logging enabled for all requests.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[Union['StorageV1BucketReadOptimizedArgs', 'StorageV1BucketReadOptimizedArgsDict', 'outputs.StorageV1BucketReadOptimized']] read_optimized: Configuration to optimize buckets for high read load.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
+        :param pulumi.Input[Union['StorageV1BucketSmartCacheArgs', 'StorageV1BucketSmartCacheArgsDict', 'outputs.StorageV1BucketSmartCache']] smart_cache: :
+               
+                  Smart cache configuration for a bucket. Defines which cache to use and a rule to determine whether object
+                  must be cached at all.
         :param pulumi.Input[_builtins.str] versioning_policy: :
                
                   Supports transitions:
@@ -1069,6 +1204,9 @@ class StorageV1Bucket(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  object_audit_logging: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 read_optimized: pulumi.Input[Optional[Union['StorageV1BucketReadOptimizedArgs', 'StorageV1BucketReadOptimizedArgsDict', 'outputs.StorageV1BucketReadOptimized']]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 smart_cache: pulumi.Input[Optional[Union['StorageV1BucketSmartCacheArgs', 'StorageV1BucketSmartCacheArgsDict', 'outputs.StorageV1BucketSmartCache']]] = None,
                  versioning_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -1092,6 +1230,9 @@ class StorageV1Bucket(pulumi.CustomResource):
             __props__.__dict__["name"] = name
             __props__.__dict__["object_audit_logging"] = object_audit_logging
             __props__.__dict__["parent_id"] = parent_id
+            __props__.__dict__["read_optimized"] = read_optimized
+            __props__.__dict__["region"] = region
+            __props__.__dict__["smart_cache"] = smart_cache
             __props__.__dict__["versioning_policy"] = versioning_policy
             __props__.__dict__["created_at"] = None
             __props__.__dict__["labels_all"] = None
@@ -1124,7 +1265,10 @@ class StorageV1Bucket(pulumi.CustomResource):
             name: pulumi.Input[Optional[_builtins.str]] = None,
             object_audit_logging: pulumi.Input[Optional[_builtins.str]] = None,
             parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            read_optimized: pulumi.Input[Optional[Union['StorageV1BucketReadOptimizedArgs', 'StorageV1BucketReadOptimizedArgsDict', 'outputs.StorageV1BucketReadOptimized']]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
             resource_version: pulumi.Input[Optional[_builtins.float]] = None,
+            smart_cache: pulumi.Input[Optional[Union['StorageV1BucketSmartCacheArgs', 'StorageV1BucketSmartCacheArgsDict', 'outputs.StorageV1BucketSmartCache']]] = None,
             status: pulumi.Input[Optional[Union['StorageV1BucketStatusArgs', 'StorageV1BucketStatusArgsDict', 'outputs.StorageV1BucketStatus']]] = None,
             updated_at: pulumi.Input[Optional[_builtins.str]] = None,
             versioning_policy: pulumi.Input[Optional[_builtins.str]] = None) -> 'StorageV1Bucket':
@@ -1207,7 +1351,7 @@ class StorageV1Bucket(pulumi.CustomResource):
                #### Inner value description
                
                   Common resource metadata.
-        :param pulumi.Input[_builtins.str] name: Human readable name for the resource.
+        :param pulumi.Input[_builtins.str] name: Human-readable name for the resource.
         :param pulumi.Input[_builtins.str] object_audit_logging: :
                
                   Object audit logging specifies which requests must be logged - none, all or mutational only.
@@ -1221,12 +1365,21 @@ class StorageV1Bucket(pulumi.CustomResource):
                   - `MUTATE_ONLY` - Logging enabled only for mutating requests.
                   - `ALL` - Logging enabled for all requests.
         :param pulumi.Input[_builtins.str] parent_id: Identifier of the parent resource to which the resource belongs.
+        :param pulumi.Input[Union['StorageV1BucketReadOptimizedArgs', 'StorageV1BucketReadOptimizedArgsDict', 'outputs.StorageV1BucketReadOptimized']] read_optimized: Configuration to optimize buckets for high read load.
+        :param pulumi.Input[_builtins.str] region: :
+               
+                  Resource region, such as `eu-north1` or `us-central1`.
+                  Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+                  If omitted, the project's default region is used.
         :param pulumi.Input[_builtins.float] resource_version: :
                
                   Version of the resource for safe concurrent modifications and consistent reads.
                   Positive and monotonically increases on each resource spec change (but *not* on each change of the
                   resource's container(s) or status).
-                  Service allows zero value or current.
+        :param pulumi.Input[Union['StorageV1BucketSmartCacheArgs', 'StorageV1BucketSmartCacheArgsDict', 'outputs.StorageV1BucketSmartCache']] smart_cache: :
+               
+                  Smart cache configuration for a bucket. Defines which cache to use and a rule to determine whether object
+                  must be cached at all.
         :param pulumi.Input[_builtins.str] updated_at: :
                
                   Timestamp indicating when the resource was last updated.
@@ -1267,11 +1420,64 @@ class StorageV1Bucket(pulumi.CustomResource):
         __props__.__dict__["name"] = name
         __props__.__dict__["object_audit_logging"] = object_audit_logging
         __props__.__dict__["parent_id"] = parent_id
+        __props__.__dict__["read_optimized"] = read_optimized
+        __props__.__dict__["region"] = region
         __props__.__dict__["resource_version"] = resource_version
+        __props__.__dict__["smart_cache"] = smart_cache
         __props__.__dict__["status"] = status
         __props__.__dict__["updated_at"] = updated_at
         __props__.__dict__["versioning_policy"] = versioning_policy
         return StorageV1Bucket(resource_name, opts=opts, __props__=__props__)
+
+    @staticmethod
+    def exists(id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            bucket_policy: pulumi.Input[Optional[Union['StorageV1BucketBucketPolicyArgs', 'StorageV1BucketBucketPolicyArgsDict', 'outputs.StorageV1BucketBucketPolicy']]] = None,
+            cors: pulumi.Input[Optional[Union['StorageV1BucketCorsArgs', 'StorageV1BucketCorsArgsDict', 'outputs.StorageV1BucketCors']]] = None,
+            created_at: pulumi.Input[Optional[_builtins.str]] = None,
+            default_storage_class: pulumi.Input[Optional[_builtins.str]] = None,
+            filesystem_bucket: pulumi.Input[Optional[Union['StorageV1BucketFilesystemBucketArgs', 'StorageV1BucketFilesystemBucketArgsDict', 'outputs.StorageV1BucketFilesystemBucket']]] = None,
+            force_storage_class: pulumi.Input[Optional[_builtins.bool]] = None,
+            labels: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            labels_all: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            last_access: pulumi.Input[Optional[Union['StorageV1BucketLastAccessArgs', 'StorageV1BucketLastAccessArgsDict', 'outputs.StorageV1BucketLastAccess']]] = None,
+            lifecycle_configuration: pulumi.Input[Optional[Union['StorageV1BucketLifecycleConfigurationArgs', 'StorageV1BucketLifecycleConfigurationArgsDict', 'outputs.StorageV1BucketLifecycleConfiguration']]] = None,
+            max_size_bytes: pulumi.Input[Optional[_builtins.float]] = None,
+            metadata: pulumi.Input[Optional[Union['StorageV1BucketMetadataArgs', 'StorageV1BucketMetadataArgsDict', 'outputs.StorageV1BucketMetadata']]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            object_audit_logging: pulumi.Input[Optional[_builtins.str]] = None,
+            parent_id: pulumi.Input[Optional[_builtins.str]] = None,
+            read_optimized: pulumi.Input[Optional[Union['StorageV1BucketReadOptimizedArgs', 'StorageV1BucketReadOptimizedArgsDict', 'outputs.StorageV1BucketReadOptimized']]] = None,
+            region: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_version: pulumi.Input[Optional[_builtins.float]] = None,
+            smart_cache: pulumi.Input[Optional[Union['StorageV1BucketSmartCacheArgs', 'StorageV1BucketSmartCacheArgsDict', 'outputs.StorageV1BucketSmartCache']]] = None,
+            status: pulumi.Input[Optional[Union['StorageV1BucketStatusArgs', 'StorageV1BucketStatusArgsDict', 'outputs.StorageV1BucketStatus']]] = None,
+            updated_at: pulumi.Input[Optional[_builtins.str]] = None,
+            versioning_policy: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+        __props__: dict = {}
+        __props__["bucketPolicy"] = bucket_policy
+        __props__["cors"] = cors
+        __props__["createdAt"] = created_at
+        __props__["defaultStorageClass"] = default_storage_class
+        __props__["filesystemBucket"] = filesystem_bucket
+        __props__["forceStorageClass"] = force_storage_class
+        __props__["labels"] = labels
+        __props__["labelsAll"] = labels_all
+        __props__["lastAccess"] = last_access
+        __props__["lifecycleConfiguration"] = lifecycle_configuration
+        __props__["maxSizeBytes"] = max_size_bytes
+        __props__["metadata"] = metadata
+        __props__["name"] = name
+        __props__["objectAuditLogging"] = object_audit_logging
+        __props__["parentId"] = parent_id
+        __props__["readOptimized"] = read_optimized
+        __props__["region"] = region
+        __props__["resourceVersion"] = resource_version
+        __props__["smartCache"] = smart_cache
+        __props__["status"] = status
+        __props__["updatedAt"] = updated_at
+        __props__["versioningPolicy"] = versioning_policy
+        return pulumi.runtime.exists_resource(None, 'nebius:index/storageV1Bucket:StorageV1Bucket', id, __props__, opts or pulumi.ResourceOptions(), package_ref=_utilities.get_package())
 
     @_builtins.property
     @pulumi.getter(name="bucketPolicy")
@@ -1433,7 +1639,7 @@ class StorageV1Bucket(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Human readable name for the resource.
+        Human-readable name for the resource.
         """
         return pulumi.get(self, "name")
 
@@ -1465,6 +1671,26 @@ class StorageV1Bucket(pulumi.CustomResource):
         return pulumi.get(self, "parent_id")
 
     @_builtins.property
+    @pulumi.getter(name="readOptimized")
+    def read_optimized(self) -> pulumi.Output[Optional['outputs.StorageV1BucketReadOptimized']]:
+        """
+        Configuration to optimize buckets for high read load.
+        """
+        return pulumi.get(self, "read_optimized")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Output[_builtins.str]:
+        """
+        :
+
+           Resource region, such as `eu-north1` or `us-central1`.
+           Applicable when <span pulumi-lang-nodejs="`parentId`" pulumi-lang-dotnet="`ParentId`" pulumi-lang-go="`parentId`" pulumi-lang-python="`parent_id`" pulumi-lang-yaml="`parentId`" pulumi-lang-java="`parentId`" pulumi-lang-hcl="`parent_id`">`parentId`</span> is a project ID.
+           If omitted, the project's default region is used.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
     @pulumi.getter(name="resourceVersion")
     def resource_version(self) -> pulumi.Output[_builtins.float]:
         """
@@ -1473,9 +1699,19 @@ class StorageV1Bucket(pulumi.CustomResource):
            Version of the resource for safe concurrent modifications and consistent reads.
            Positive and monotonically increases on each resource spec change (but *not* on each change of the
            resource's container(s) or status).
-           Service allows zero value or current.
         """
         return pulumi.get(self, "resource_version")
+
+    @_builtins.property
+    @pulumi.getter(name="smartCache")
+    def smart_cache(self) -> pulumi.Output[Optional['outputs.StorageV1BucketSmartCache']]:
+        """
+        :
+
+           Smart cache configuration for a bucket. Defines which cache to use and a rule to determine whether object
+           must be cached at all.
+        """
+        return pulumi.get(self, "smart_cache")
 
     @_builtins.property
     @pulumi.getter
